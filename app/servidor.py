@@ -434,6 +434,15 @@ async def _vida(_app):
 app = FastAPI(title="WasteStack — demonstração local", docs_url="/api/docs", openapi_url="/api/openapi.json", lifespan=_vida)
 
 
+@app.middleware("http")
+async def _prototipo_sempre_atual(request, call_next):
+    """O navegador confere a versão do protótipo a cada visita (no-cache), para não mostrar um design antigo guardado."""
+    resposta = await call_next(request)
+    if request.url.path == "/" or request.url.path.startswith("/recife"):
+        resposta.headers["Cache-Control"] = "no-cache"
+    return resposta
+
+
 def usuario_atual(x_sessao: str = Header(default="")):
     s = E.db.um("select u.* from sessoes s join usuarios u on u.id=s.usuario_id where s.token=?", (x_sessao,))
     if not s:
@@ -834,7 +843,10 @@ def _regra(_, e: RegraViolada):
 
 @app.get("/")
 def inicio():
-    """MVP atual: protótipo "Recife em Dados" (design da equipe, servido sem alterações visuais)."""
+    """MVP atual: protótipo "Recife em Dados" v5 ("Caderno cívico", design da equipe).
+
+    Versões anteriores do design: /recife/v2.html (painel com login, 12/11) e /recife/v1.html (abas).
+    """
     return RedirectResponse("/recife/")
 
 
@@ -854,8 +866,8 @@ def main():
     iniciar()
     porta = int(os.environ.get("WASTESTACK_PORTA", "8156"))
     print(f"\nWasteStack — demonstração local em http://127.0.0.1:{porta}")
-    print(f"Protótipo Recife em Dados: http://127.0.0.1:{porta}/  (versão anterior com abas: /recife/v1.html)")
-    print("No login, use 'Usar acesso de demonstração' (perfil Gestor ou Cidadão).")
+    print(f"Protótipo Recife em Dados (v5): http://127.0.0.1:{porta}/  · perfil Gestor ou Cidadão no topo da página")
+    print(f"Versões anteriores do design: /recife/v2.html (painel com login de demonstração) e /recife/v1.html (abas)")
     print(f"Protótipo anterior de reporte (histórico): /prototipo-anterior · PIN do gestor: {E.pin_gestor}\n")
     # No Docker o servidor escuta em 0.0.0.0 dentro do contêiner; o docker-compose publica a porta só em 127.0.0.1.
     uvicorn.run(app, host=os.environ.get("WASTESTACK_HOST", "127.0.0.1"), port=porta, log_level="warning")

@@ -28,7 +28,7 @@ Para rodar tudo sem Jupyter: `python pipeline/executar.py` (ou `python pipeline/
 | 28_gold_dados_publicos | Gold | Resumo por tema da página "Recife em Dados" (`dados_publicos_resumo.json`); só agregados | executado e aprovado (12/11) |
 | 90_validacao_integrada | — | 105 verificações de dados + 17 testes (API, regras e protótipo) | executado e aprovado |
 
-Teste da interface (fora do pytest, precisa do servidor e de um navegador): `tests/e2e_interface.py`, que hoje confere o protótipo "Recife em Dados". `tests/test_prototipo.py` exige que cada número do design seja igual ao do notebook 28. Ver o README da raiz.
+Teste da interface (fora do pytest, precisa do servidor e de um navegador): `tests/e2e_interface.py`, que hoje confere o protótipo "Recife em Dados" (v5, v2 e v1). `tests/test_prototipo.py` exige que cada número do design seja igual ao do pipeline (notebook 28, tabelas Gold e validações gravadas). Ver o README da raiz.
 
 ## Execução registrada
 
