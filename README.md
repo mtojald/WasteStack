@@ -8,27 +8,52 @@ Os dados abertos do Recife (Central 156, Área urbana, Faixas Marginais, CIS, De
 
 > **Versão local de demonstração.** Nada está publicado. O login do protótipo é de demonstração: valida o formato do e-mail e da senha na própria página, não é controle de acesso.
 
-## Como abrir
+## Como rodar o projeto
 
-### Opção 1 — Python (Windows, PowerShell, na raiz do repositório)
-
-```powershell
-.venv\Scripts\activate
-pip install -r requirements.txt            # só na primeira vez
-python -m app.servidor                     # abre em http://127.0.0.1:8156
-```
-
-Na primeira vez no Windows/OneDrive, o carregamento das bibliotecas pode levar alguns minutos: espere a mensagem com o endereço (não aperte Ctrl+C).
-
-### Opção 2 — Docker (Docker Desktop instalado)
+Se você ainda não tem a pasta do projeto, clone o repositório da equipe. Execute os passos seguintes na pasta que contém o `docker-compose.yml`.
 
 ```powershell
-docker compose up --build                  # abre em http://127.0.0.1:8156
-docker compose --profile pipeline run --rm pipeline   # refaz Bronze -> Silver -> Gold -> validação
-docker compose --profile testes run --rm testes       # testes da API e do protótipo
+git clone https://github.com/mtojald/WasteStack.git
+cd WasteStack
 ```
 
-O Docker usa as pastas `data/` e `config/` do seu computador (volume): o que o pipeline gera fica aqui. A porta é publicada só em `127.0.0.1`, então nada fica exposto na rede. As dependências da imagem estão em `requirements-app.txt` (sem Jupyter, Playwright e matplotlib, que são de desenvolvimento).
+### Dados necessários na primeira vez
+
+O servidor precisa dos arquivos Parquet da pasta `data/gold/` e do resumo `data/gold/dados_publicos_resumo.json` para a página e a API. O Git traz apenas o marcador dessa pasta. Peça à equipe, pelo canal interno, uma cópia da pasta Gold já preparada e coloque os arquivos em `data/gold/`.
+
+Se você for gerar a Gold a partir das fontes, siga o [passo do pipeline](#pipeline-de-dados) antes de iniciar o servidor. A execução completa também precisa dos insumos restritos do catálogo, que ficam fora do Git.
+
+### Opção 1 — Docker Desktop
+
+Com o Docker Desktop aberto, execute:
+
+```powershell
+docker compose up -d --build app
+docker compose ps
+```
+
+Abra o [Recife em Dados](http://127.0.0.1:8156/) quando o serviço `app` estiver pronto. Se o container estiver reiniciando ou a página demorar a abrir, veja a saída de `docker compose logs --tail 50 app`. Uma mensagem de arquivo Parquet ausente indica que falta preparar ou copiar a pasta Gold.
+
+O Docker usa as pastas `data/` e `config/` da pasta do projeto e disponibiliza o app em `127.0.0.1:8156`. Para parar, use `docker compose down`. Os arquivos locais em `data/` continuam no computador.
+
+Depois de um `git pull` que altere o código, rode de novo `docker compose up -d --build app`. Se o download das dependências falhar por tempo limite, tente a montagem novamente. Se você já tiver a imagem `wastestack:local` correspondente ao código atual, pode iniciar com `docker compose up -d --no-build --pull never app`.
+
+### Opção 2 — Python no Windows (PowerShell)
+
+Com Python 3.12 instalado, crie o ambiente virtual e instale as dependências na primeira vez:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
+```
+
+Depois de preparar os dados Gold, inicie o servidor:
+
+```powershell
+.\.venv\Scripts\python.exe -m app.servidor
+```
+
+Espere aparecer o endereço e abra o [Recife em Dados](http://127.0.0.1:8156/). Se o Docker estiver usando a mesma porta, pare-o antes de iniciar o servidor pelo Python.
 
 ## Sequência curta para revisar
 
@@ -40,25 +65,48 @@ O Docker usa as pastas `data/` e `config/` do seu computador (volume): o que o p
 
 ## Pipeline de dados
 
+Para refazer Bronze → Silver → Gold, confira os caminhos e os insumos no [catálogo Bronze](data/bronze/_catalogo_bronze.csv). A execução completa exige, entre outros arquivos, os CSVs da Defesa Civil em `data/bronze/_restrito/defesa_civil/2026-11-11/`. Obtenha esses arquivos com a equipe pelo canal interno e mantenha `_restrito/` fora do Git.
+
+Em clones novos, o Git mantém os finais de linha dos CSVs e GeoJSONs conforme o catálogo. Se uma pasta clonada antes desse ajuste falhar na conferência de hash ou tamanho do Bronze, use um clone novo e recoloque os insumos restritos antes de executar o pipeline.
+
+Com Docker Desktop aberto, rode:
+
 ```powershell
-python pipeline\executar.py                # cadeia inteira: notebooks 01 a 28 e 90 (alguns minutos)
-python pipeline\executar.py 28 90          # só o resumo da página e a validação
-python -m pytest tests                     # 19 testes (API, regras, protótipo)
+docker compose --profile pipeline run --rm --build pipeline
 ```
 
-O notebook `28_gold_dados_publicos` gera `data/gold/dados_publicos_resumo.json`, com os números de cada tema. Ele lê a Silver, as Gold e as validações já gravadas pelo pipeline. O teste `tests/test_prototipo.py` exige que cada número escrito no design seja igual ao desse resumo. Se os dados mudarem, o teste falha e avisa que o protótipo precisa ser atualizado.
-
-Teste de ponta a ponta pela tela (opcional; precisa do servidor rodando e do Chromium do Playwright):
+Se estiver usando Python no Windows, rode depois de instalar as dependências:
 
 ```powershell
-python -m playwright install chromium      # só na primeira vez
-python tests\e2e_interface.py http://127.0.0.1:8156
+.\.venv\Scripts\python.exe pipeline\executar.py
+```
+
+O pipeline atualiza as saídas gravadas nos notebooks e gera `data/silver/`, `data/gold/` e `data/validacao/`. O notebook 28 gera `data/gold/dados_publicos_resumo.json`. Para refazer só o resumo e a validação pelo Python, use `.\.venv\Scripts\python.exe pipeline\executar.py 28 90` depois que as etapas anteriores estiverem prontas. Se o servidor já estiver rodando, reinicie-o para carregar os dados atualizados.
+
+## Testes
+
+A suíte usa arquivos de Gold e Silver. Com essas camadas prontas, escolha o comando do seu ambiente:
+
+```powershell
+docker compose --profile testes run --rm --build testes
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests
+```
+
+O teste de ponta a ponta é opcional. Com o servidor rodando, instale o Playwright pelo `requirements.txt` e rode:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+.\.venv\Scripts\python.exe tests\e2e_interface.py http://127.0.0.1:8156
 ```
 
 ## Estrutura
 
 ```
-Waste_Stack/
+WasteStack/
 ├── app/
 │   ├── servidor.py              API local (FastAPI); a raiz abre o protótipo
 │   └── static/recife/           protótipo "Recife em Dados" (design da equipe): index.html (v5), v2.html e v1.html (abas)

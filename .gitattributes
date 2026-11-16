@@ -1,0 +1,4 @@
+# O notebook Bronze confere os bytes originais dos arquivos com o catálogo.
+data/bronze/**/*.csv text eol=lf
+data/bronze/**/*.geojson text eol=lf
+data/bronze/156/*.csv text eol=crlf
