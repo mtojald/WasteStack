@@ -1,0 +1,17 @@
+id;tema;texto;valor;unidade;referencia;fonte
+ecoparque_t_dia;destino;Lixo recebido por dia no Ecoparque Jaboatão (Recife e outras 4 cidades);3500;t/dia;2026;F05
+ecoparque_pessoas;destino;Pessoas atendidas pelo Ecoparque Jaboatão;2500000;pessoas;2026;F05
+candeias_recife_2015;destino;Lixo do Recife que chegava por dia à CTR Candeias;2750;t/dia;2015;F09
+seletiva_prefeitura;reciclagem;Coleta seletiva por ano, segundo a prefeitura;4000;t/ano;2026;F01
+seletiva_diario;reciclagem;Coleta seletiva por ano, segundo o Diario de Pernambuco;3000;t/ano;2026;F02
+seletiva_cobertura;reciclagem;Parte da cidade com rota de coleta seletiva;70;%;2026;F01
+cooperativas;reciclagem;Cooperativas parceiras da Emlurb;11;cooperativas;2026;F01
+catadores_autonomos;reciclagem;Catadores autônomos na cidade (estimativa);8000;pessoas;2026;F02
+reciclagem_recife;reciclagem;Taxa de reciclagem do Recife (média de 2023–2024);1.3;%;2023–2024;F08
+reciclagem_brasil;reciclagem;Média nacional de reciclagem usada pelo TCE-PE;4;%;2023–2024;F08
+ecoestacoes;descarte;Ecoestações em funcionamento;17;unidades;jul/2026;F02
+pevs;descarte;Pontos de entrega voluntária (PEVs);160;unidades;jul/2026;F02
+canais_t;canais;Lixo retirado de 40 canais em 2026 (até abril);21272.77;t;jan–abr/2026;F07
+vale_luz_pontos;programas;Pontos de atendimento do Vale Luz em Pernambuco;29;pontos;set/2026;F10
+vale_luz_t;programas;Recicláveis recolhidos pelo Vale Luz em Pernambuco (jan–jul/2026);694;t;jan–jul/2026;F10
+lote2_r_t;custo;Valor pago por tonelada no lote 2 do contrato de coleta (~70% da cidade);197.68;R$/t;mar/2026;F36

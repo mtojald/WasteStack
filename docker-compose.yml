@@ -25,6 +25,9 @@ services:
       - ./data:/app/data
       - ./notebooks:/app/notebooks
     command: ["python", "pipeline/executar.py"]
+    environment:
+      # Chave da Geoapify (opcional), lida do arquivo .env da raiz; sem ela o notebook 05 pula a coleta.
+      GEOAPIFY_API_KEY: ${GEOAPIFY_API_KEY:-}
 
   testes:
     image: wastestack:local

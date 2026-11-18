@@ -62,6 +62,17 @@ Espere aparecer o endereço e abra o [Recife em Dados](http://127.0.0.1:8156/). 
 3. O gestor vê **Exportar relatório** e a fonte de cada figura ("Fonte · notebooks …").
 4. Clique em **Cidadão**: a mesma página, sem exportação e sem as fontes técnicas.
 5. Versões anteriores do design: http://127.0.0.1:8156/recife/v2.html (painel com login de demonstração) e http://127.0.0.1:8156/recife/v1.html (abas).
+6. **Página 2 · Para onde vai o lixo** (botão no topo ou http://127.0.0.1:8156/recife/destino.html): para onde vai cada tipo de lixo, programas de descarte fora das listas abertas, bairros sem ponto público de descarte (mapa), o 156 nas categorias de Nova York, o teste da prefeitura (Saíra), o projeto da Fundação Ellen MacArthur, outras cidades, o que falta saber e as fontes. Número de fonte externa traz o selo "fonte externa". Os dados vêm de `/api/pagina-destino` (notebook 29).
+
+### Chave da API de mapas (opcional)
+
+A página 2 já está pronta para calcular quantos moradores ficam a até 15 minutos a pé de um ponto de descarte. Para isso:
+
+1. Crie uma conta grátis em https://myprojects.geoapify.com, crie um projeto e copie a API key.
+2. Copie `.env.example` para `.env` na raiz e cole a chave em `GEOAPIFY_API_KEY=`. O `.env` não vai para o GitHub.
+3. Rode `python pipeline/executar.py 05 29` (ou, no Docker, `docker compose --profile pipeline run --rm pipeline`). Sem a chave, o notebook 05 só avisa e segue.
+
+A API só recebe endereços e coordenadas de equipamentos públicos; nada do 156 nem de pessoas. A atribuição exigida ("Powered by Geoapify" e OpenStreetMap) aparece na página.
 
 ## Pipeline de dados
 

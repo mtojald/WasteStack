@@ -7,6 +7,7 @@ Para rodar tudo sem Jupyter: `python pipeline/executar.py` (ou `python pipeline/
 | Notebook | Camada | O que faz | Status (12/11/2026) |
 | --- | --- | --- | --- |
 | 01_bronze_ingestao | Bronze | Confere as entradas do catálogo (hash, bytes, registros, colunas) | executado e aprovado |
+| 05_bronze_geoapify | Bronze (opcional) | Coleta na API da Geoapify só dados públicos (isócronas a pé dos pontos de descarte, reciclagem do OpenStreetMap, coordenadas candidatas); sem a chave `GEOAPIFY_API_KEY` no `.env`, não faz nada. Rodar depois da Silver: `python pipeline/executar.py 05 29` | estrutura pronta; aguardando a chave (18/11) |
 | 10_silver_territorio | Silver | Contorno IBGE × bairros, bairros, logradouros (ruas-rio e nomes ambíguos marcados), água, faces de quadra (sem geometria), grade H3 res. 9 | executado e aprovado |
 | 11_silver_populacao | Silver | Censo 2022 por bairro; `v0001` = Total de pessoas conferido no dicionário oficial; 94/94 bairros, 1.488.920 pessoas, nada sem ligação | executado e aprovado |
 | 12_silver_156 | Silver | Receita da pasta 08 sem NUMERO; 230.491 demandas e 61.790 no recorte (diferença esperada da referência registrada) | executado e aprovado |
@@ -26,6 +27,7 @@ Para rodar tudo sem Jupyter: `python pipeline/executar.py` (ou `python pipeline/
 | 26_gold_paineis | Gold | Painéis C3, C4, C9, C10, C11 (C7 não calculado: coordenadas das unidades novas pendentes) | executado e aprovado |
 | 27_gold_app | Gold | Contexto local, missões e exemplos simulados | executado e aprovado |
 | 28_gold_dados_publicos | Gold | Resumo por tema da página "Recife em Dados" (`dados_publicos_resumo.json`); só agregados | executado e aprovado (12/11) |
+| 29_gold_pagina_destino | Gold | Página 2 (`pagina_destino_resumo.json`): destino por tipo de lixo, programas de descarte, bairros sem ponto, 156 × categorias de Nova York, iniciativas e outras cidades. Junta a Silver com as fontes externas do Bronze `contexto_externo/2026-11-18/` (cada linha com fonte) | executado e aprovado (18/11) |
 | 90_validacao_integrada | — | 105 verificações de dados + 17 testes (API, regras e protótipo) | executado e aprovado |
 
 Teste da interface (fora do pytest, precisa do servidor e de um navegador): `tests/e2e_interface.py`, que hoje confere o protótipo "Recife em Dados" (v5, v2 e v1). `tests/test_prototipo.py` exige que cada número do design seja igual ao do pipeline (notebook 28, tabelas Gold e validações gravadas). Ver o README da raiz.

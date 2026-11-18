@@ -1,0 +1,9 @@
+ordem;dado;quem_tem;como_pedir;para_que
+1;Toneladas por mês por destino e por tipo de coleta (doméstica, seletiva, entulho, volumosos, poda, canais), 2017–2026;Emlurb;Lei de Acesso à Informação (LAI);Mostrar a trajetória completa e calcular a taxa de reciclagem
+2;Para onde vai o que as ecoestações recebem (entulho, volumosos, poda) e quanto pesa;Emlurb;LAI;Completar a tabela de destinos
+3;Pesagens do Recife Limpa + Valor por ecoestação e por material;Emlurb;LAI;Medir o efeito do pagamento aos carroceiros
+4;Toneladas da coleta seletiva por cooperativa e por material, e para quem cada cooperativa vende;Emlurb e cooperativas;LAI e conversa com as cooperativas;Taxa de captura por material
+5;Lista dos pontos do Vale Luz com endereço, coordenada e toneladas por material no Recife;Neoenergia Pernambuco;E-mail;Pôr os pontos no mapa
+6;Quilos comprados por material no Ecoponto da Agamenon e o que o Ecoparque recebe do Recife, por tipo;Orizon;E-mail;Trajetória do reciclável vendido na hora
+7;Coordenadas conferidas das 7 ecoestações sem coordenada;Emlurb ou vistoria de mesa;LAI ou vistoria;Fechar o mapa de pontos
+8;Estudo de composição do lixo do Recife (gravimetria);Emlurb;LAI;Calcular a taxa de captura como faz o Track NYC Trash

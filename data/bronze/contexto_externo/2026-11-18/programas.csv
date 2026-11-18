@@ -1,0 +1,7 @@
+ordem;programa;operador;o_que_recebe;recompensa;pontos;lista_publica;situacao_no_mapa;fontes
+1;Vale Luz;Neoenergia Pernambuco;Recicláveis limpos e secos, inclusive vidro, óleo de cozinha e eletroeletrônicos;Desconto na conta de luz;29 pontos de atendimento em Pernambuco;não;Lista pendente: pedir à Neoenergia;F10|F11|F12
+2;Ecoponto da Av. Agamenon Magalhães;Emlurb, Orizon, Wise Plásticos e O-I Glass;Papel, papelão, alumínio, PET e vidro de catadores autônomos;Pagamento na hora, por PIX;1 ponto (Campo Grande);sim (endereço sem número);Coordenada pendente: geocodificar e conferir;F03|F04
+3;Recife Limpa + Valor;Prefeitura do Recife (Emlurb);Entulho e recicláveis de trabalhadores da coleta alternativa;Pagamento pelo peso entregue;começou na Ecoestação do Arruda (abr/2026), com expansão prevista;sim;No mapa: Ecoestação do Arruda;F13|F14
+4;Agendamento digital de entulho;Emlurb;Entulho e móveis, com foto enviada pelo morador;Retirada na porta, com dia marcado;não se aplica (serviço);não se aplica;Não é ponto: é serviço;F15
+5;Descarte de eletrônicos nos Correios (Circulare);Correios e Circular Brain;Eletroeletrônicos (não aceita pilhas, baterias e lâmpadas);Descarte gratuito;agências dos Correios;não;Lista pendente;F16
+6;LogMed;16 entidades do setor farmacêutico;Remédios vencidos ou em desuso e suas embalagens;Descarte gratuito;farmácias com coletor (6.800 no Brasil);não (busca no site);Lista pendente;F17

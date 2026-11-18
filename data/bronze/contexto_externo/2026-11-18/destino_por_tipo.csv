@@ -1,0 +1,16 @@
+ordem;tipo;onde_entregar;destino;situacao_destino;coluna_material;fontes;observacao
+1;Lixo doméstico (coleta comum);Coleta porta a porta;Ecoparque Jaboatão (Orizon), na Muribeca, em Jaboatão dos Guararapes: aterro sanitário, triagem mecanizada, biogás e biometano;confirmado;;F05|F06|F19;O Ecoparque também recebe o lixo de outras 4 cidades da região.
+2;Recicláveis secos (papel, papelão, plástico, metal e vidro);Coleta seletiva porta a porta, PEVs e ecoestações;11 centrais de triagem de cooperativas parceiras da Emlurb, que separam e vendem o material à indústria;confirmado;reciclaveis;F01|F02;As fontes divergem sobre o volume: 3 mil ou 4 mil toneladas por ano.
+3;Recicláveis vendidos na hora;Ecoponto da Av. Agamenon Magalhães (pagamento por PIX) e pontos do Vale Luz (desconto na conta de luz);Ecoponto: triagem do Ecoparque e volta à indústria. Vale Luz: cooperativas parceiras;confirmado;;F03|F04|F10|F12;Esses pontos não estão nas listas abertas da prefeitura.
+4;Entulho de pequena obra (até 1 m³ por dia);Ecoestações, agendamento digital com foto e carroceiros do Recife Limpa + Valor;Não encontrado em fonte pública: não se sabe para onde vai o que a ecoestação recebe;nao_encontrado;entulho;F13|F14|F15;
+5;Volumosos e móveis;Ecoestações e agendamento digital;Não encontrado em fonte pública;nao_encontrado;volumosos;F14|F15;
+6;Poda;Ecoestações;Não encontrado em fonte pública;nao_encontrado;poda;F14;
+7;Orgânicos (restos de comida);Coleta comum;Aterro: 99% dos condomínios não separam o orgânico (TCE-PE);confirmado;organico;F08;
+8;Eletroeletrônicos;PEVs de eletrônicos, ecoestações e agências dos Correios;Logística reversa dos fabricantes (Green Eletron e Circulare, nos Correios);provavel;eletronicos;F16|F18;A ligação de cada ponto do Recife a uma gestora não foi conferida.
+9;Pilhas e baterias;Pontos específicos;Logística reversa dos fabricantes (Green Eletron);provavel;pilhas;F18;
+10;Lâmpadas;Pontos específicos;Logística reversa (Reciclus). Em 2015 havia uma unidade de tratamento de lâmpadas no aterro de Candeias;provavel;lampadas;F18|F09;
+11;Óleo de cozinha;Pontos específicos e Vale Luz;Não encontrado em fonte pública (provavelmente cooperativas e empresas);nao_encontrado;oleo;F11;
+12;Pneus;Pontos específicos;Logística reversa dos fabricantes (Reciclanip);provavel;pneus;F18;
+13;Remédios;Farmácias com coletor;Logística reversa (LogMed);provavel;medicamentos;F17;
+14;Lixo dos canais;Retirado pela Emlurb;Provavelmente o Ecoparque. Foram 21,3 mil toneladas de 40 canais em 2026, até abril;provavel;;F07;
+15;Lixo das praias;Limpeza da Emlurb;Aterro de Candeias (exemplo do réveillon de 2020);confirmado;;F19;

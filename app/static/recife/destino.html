@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<title>Para onde vai o lixo · Recife em Dados</title>
+<script>/* WasteStack: bibliotecas do runtime servidas localmente (mesmas versões do design) */window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom.production.min.js","https://unpkg.com/@babel/standalone@7.29.0/babel.min.js":"vendor/babel.min.js"};</script>
+<script src="./support.js"></script>
+</head>
+<body>
+
+<x-dc>
+<helmet>
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fontes-caderno-civico/ibm-plex-mono-cyrillic-ext-400-normal.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fontes-caderno-civico/ibm-plex-mono-cyrillic-400-normal.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* symbols2 */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fontes-caderno-civico/ibm-plex-mono-symbols2-400-normal.woff2") format('woff2');
+  unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fontes-caderno-civico/ibm-plex-mono-vietnamese-400-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fontes-caderno-civico/ibm-plex-mono-latin-ext-400-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fontes-caderno-civico/ibm-plex-mono-latin-400-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fontes-caderno-civico/ibm-plex-mono-cyrillic-ext-500-normal.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fontes-caderno-civico/ibm-plex-mono-cyrillic-500-normal.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* symbols2 */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fontes-caderno-civico/ibm-plex-mono-symbols2-500-normal.woff2") format('woff2');
+  unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fontes-caderno-civico/ibm-plex-mono-vietnamese-500-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fontes-caderno-civico/ibm-plex-mono-latin-ext-500-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fontes-caderno-civico/ibm-plex-mono-latin-500-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fontes-caderno-civico/newsreader-vietnamese-var-italic.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fontes-caderno-civico/newsreader-latin-ext-var-italic.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fontes-caderno-civico/newsreader-latin-var-italic.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fontes-caderno-civico/newsreader-vietnamese-var-italic.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fontes-caderno-civico/newsreader-latin-ext-var-italic.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fontes-caderno-civico/newsreader-latin-var-italic.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fontes-caderno-civico/newsreader-vietnamese-var-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fontes-caderno-civico/newsreader-latin-ext-var-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fontes-caderno-civico/newsreader-latin-var-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fontes-caderno-civico/newsreader-vietnamese-var-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fontes-caderno-civico/newsreader-latin-ext-var-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fontes-caderno-civico/newsreader-latin-var-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fontes-caderno-civico/newsreader-vietnamese-var-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fontes-caderno-civico/newsreader-latin-ext-var-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fontes-caderno-civico/newsreader-latin-var-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fontes-caderno-civico/public-sans-vietnamese-var-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fontes-caderno-civico/public-sans-latin-ext-var-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fontes-caderno-civico/public-sans-latin-var-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fontes-caderno-civico/public-sans-vietnamese-var-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fontes-caderno-civico/public-sans-latin-ext-var-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fontes-caderno-civico/public-sans-latin-var-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fontes-caderno-civico/public-sans-vietnamese-var-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fontes-caderno-civico/public-sans-latin-ext-var-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fontes-caderno-civico/public-sans-latin-var-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fontes-caderno-civico/public-sans-vietnamese-var-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fontes-caderno-civico/public-sans-latin-ext-var-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fontes-caderno-civico/public-sans-latin-var-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#F6F2EA;color:#1C1A17;font-family:'Public Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:#9A3F1F;text-underline-offset:3px}a:hover{color:#6E2A14}
+::selection{background:#F0CDB4}
+:focus-visible{outline:2px solid #C4622D;outline-offset:2px}
+input[type=range]{accent-color:#9A3F1F}
+</style>
+</helmet>
+
+<div data-screen-label="Para onde vai o lixo (página 2)" style="min-height:100vh;background:#F6F2EA;color:#1C1A17">
+
+  <header style="position:sticky;top:0;z-index:20;background:rgba(246,242,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid #DDD5C7">
+    <div style="max-width:1400px;margin:0 auto;padding:12px clamp(16px,3vw,40px);display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:12px;margin-right:auto">
+        <div style="position:relative;width:28px;height:28px;flex:none">
+          <div style="position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:#2F5D50"></div>
+          <div style="position:absolute;right:0;top:4px;width:20px;height:20px;border-radius:50%;background:#C4622D;mix-blend-mode:multiply"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;line-height:1.1">
+          <span style="font-family:'Newsreader',Georgia,serif;font-size:21px;font-weight:500;letter-spacing:-.01em">Para onde vai o lixo</span>
+          <span style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6B645A">WasteStack · página 2 · destino, descarte e outras cidades</span>
+        </div>
+      </div>
+      <a href="./" style="font:600 13px 'Public Sans',sans-serif;white-space:nowrap;text-decoration:none;color:#1C1A17;padding:9px 12px;border-radius:6px;border:1px solid #DDD5C7;background:#FBF8F2" style-hover="border-color:#1C1A17">← Recife em Dados</a>
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><span style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11.5px;color:#6B645A;white-space:nowrap">{{ geradoEm }}</span></sc-if>
+      <div role="group" aria-label="Perfil de leitura" style="display:flex;padding:3px;border:1px solid #DDD5C7;border-radius:6px;background:#FBF8F2">
+        <button sc-camel-on-click="{{ pickGestor }}" aria-pressed="{{ isGestor }}" style="border:0;cursor:pointer;font:600 13px 'Public Sans',sans-serif;padding:7px 14px;min-height:34px;border-radius:4px;background:{{ gestorBg }};color:{{ gestorFg }}">Gestor</button>
+        <button sc-camel-on-click="{{ pickCidadao }}" aria-pressed="{{ isCidadao }}" style="border:0;cursor:pointer;font:600 13px 'Public Sans',sans-serif;padding:7px 14px;min-height:34px;border-radius:4px;background:{{ cidadaoBg }};color:{{ cidadaoFg }}">Cidadão</button>
+      </div>
+      <sc-if value="{{ isGestor }}" hint-placeholder-val="{{ true }}">
+        <button sc-camel-on-click="{{ exportar }}" style="white-space:nowrap;cursor:pointer;font:600 13px 'Public Sans',sans-serif;padding:9px 16px;min-height:40px;border-radius:6px;border:1px solid #1C1A17;background:transparent;color:#1C1A17" style-hover="background:#1C1A17;color:#F6F2EA">{{ exportLabel }}</button>
+      </sc-if>
+    </div>
+    <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+      <nav style="display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0 clamp(16px,3vw,40px) 10px">
+        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="10">
+          <a href="#" sc-camel-on-click="{{ n.onClick }}" style="flex:none;white-space:nowrap;display:flex;gap:6px;align-items:center;padding:6px 10px;border-radius:4px;text-decoration:none;font-size:12.5px;font-weight:600;background:{{ n.chipBg }};color:{{ n.chipFg }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;opacity:.7">{{ n.num }}</span>{{ n.label }}</a>
+        </sc-for>
+      </nav>
+    </sc-if>
+  </header>
+
+  <div style="max-width:1400px;margin:0 auto;padding:0 clamp(16px,3vw,40px);display:flex;gap:clamp(24px,3vw,56px);align-items:flex-start">
+
+    <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+    <aside style="position:sticky;top:84px;flex:none;width:196px;padding-top:48px;display:flex;flex-direction:column;gap:2px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#6B645A;padding:0 0 10px 14px">Índice</span>
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="10">
+        <a href="#" sc-camel-on-click="{{ n.onClick }}" style="display:grid;grid-template-columns:26px 1fr;gap:4px;padding:7px 0 7px 12px;border-left:2px solid {{ n.bar }};text-decoration:none;color:{{ n.fg }};font-size:13.5px;font-weight:{{ n.weight }};line-height:1.3" style-hover="color:#1C1A17">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding-top:2px">{{ n.num }}</span><span>{{ n.label }}</span>
+        </a>
+      </sc-for>
+    </aside>
+    </sc-if>
+
+    <main style="flex:1;min-width:0;padding:48px 0 120px;display:flex;flex-direction:column;gap:clamp(72px,9vw,120px)">
+
+      <section id="abertura" data-screen-label="Abertura" style="display:flex;flex-direction:column;gap:22px">
+        <span style="font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9A3F1F">Página 2 — dados públicos e fontes externas</span>
+        <h1 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(38px,4.8vw,70px);line-height:1.02;letter-spacing:-.025em;max-width:18ch;text-wrap:balance">Para onde vai o lixo do Recife <em style="font-style:italic;color:#9A3F1F">e quem está longe de onde descartar.</em></h1>
+        <p style="margin:0;font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:#4A443C;max-width:64ch;text-wrap:pretty">Esta página junta o que a prefeitura publica (dados abertos e pedidos do 156) com notícias, a auditoria do TCE-PE e o que outras cidades fazem. Todo número de fora do nosso processamento traz o selo <b style="font-weight:600;color:#4A3509;background:#F3E7CC;padding:1px 6px;border-radius:3px;font-size:.9em">fonte externa</b> e a fonte.</p>
+        <sc-if value="{{ erroCarga }}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="padding:16px 18px;border-radius:6px;background:#F6E1D2;color:#6E2A14;font-size:15px">{{ erroTexto }}</div>
+        </sc-if>
+        <sc-if value="{{ loaded }}" hint-placeholder-val="{{ true }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border-top:2px solid #1C1A17">
+            <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;gap:6px;padding:16px 16px 4px 0">
+                <span style="font-family:'Newsreader',Georgia,serif;font-size:clamp(34px,3.6vw,48px);line-height:1;color:{{ k.color }}">{{ k.n }}</span>
+                <span style="font-size:14px;color:#4A443C;max-width:28ch">{{ k.t }}</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B645A">{{ k.f }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </section>
+
+      <sc-if value="{{ loaded }}" hint-placeholder-val="{{ true }}">
+
+      <section id="destino" data-screen-label="01 Para onde vai" style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;flex-direction:column;gap:12px;border-top:2px solid #1C1A17;padding-top:20px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9A3F1F">01 — Para onde vai cada tipo de lixo</span>
+          <h2 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-.02em;max-width:24ch;text-wrap:balance">A maior parte do lixo vai para Jaboatão. O destino do entulho não é publicado.</h2>
+          <p style="margin:0;font-size:17px;color:#4A443C;max-width:64ch;text-wrap:pretty">O lixo da coleta comum segue para o Ecoparque de Jaboatão. Os recicláveis vão para cooperativas. O que as ecoestações recebem (entulho, móveis, poda) não tem destino publicado. Os números de toneladas são de fonte externa; os pontos nas listas abertas saem do nosso processamento.</p>
+        </div>
+
+        <figure style="margin:0;display:flex;flex-direction:column;gap:16px;padding:clamp(18px,2vw,28px);background:#FBF8F2;border:1px solid #DDD5C7;border-radius:8px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B645A">Fig. 01.1 · Os caminhos do lixo</span>
+          <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:23px;line-height:1.15;text-wrap:balance">Quatro caminhos, e um deles termina sem informação</h3>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ caminhos }}" as="c" hint-placeholder-count="4">
+              <div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:8px">
+                <sc-for list="{{ c.etapas }}" as="e" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:center;gap:8px;flex:1 1 180px">
+                    <div style="flex:1;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:6px;background:{{ e.bg }};color:{{ e.fg }};border:1px {{ e.borda }} {{ e.bc }}">
+                      <span style="font-size:14px;font-weight:600;line-height:1.25">{{ e.t }}</span>
+                      <span style="font-size:12.5px;line-height:1.35;opacity:.85">{{ e.s }}</span>
+                    </div>
+                    <span aria-hidden="true" style="font-family:'IBM Plex Mono',monospace;color:#6B645A;font-size:16px;display:{{ e.seta }}">{{ e.setaChar }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;border-top:1px solid #DDD5C7;padding-top:14px">
+            <sc-for list="{{ fatosDestino }}" as="f" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:500">{{ f.n }}</span>
+                <span style="font-size:13px;color:#4A443C">{{ f.t }}</span>
+                <span style="font-size:11.5px;color:#4A3509"><b style="font-weight:600;background:#F3E7CC;padding:0 5px;border-radius:3px">fonte externa</b> <a href="{{ f.url }}" target="_blank" rel="noopener noreferrer" style="color:#6B4E12">{{ f.fonte }}</a></span>
+              </div>
+            </sc-for>
+          </div>
+        </figure>
+
+        <figure style="margin:0;display:flex;flex-direction:column;gap:14px;padding:clamp(18px,2vw,28px);background:#FBF8F2;border:1px solid #DDD5C7;border-radius:8px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B645A">Fig. 01.2 · Tipo a tipo</span>
+          <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:23px;line-height:1.15;text-wrap:balance">{{ destinoTitulo }}</h3>
+          <div role="group" aria-label="Filtrar por situação do destino" style="display:flex;flex-wrap:wrap;gap:6px">
+            <sc-for list="{{ filtros }}" as="f" hint-placeholder-count="4">
+              <button sc-camel-on-click="{{ f.pick }}" aria-pressed="{{ f.on }}" style="cursor:pointer;font:600 12.5px 'Public Sans',sans-serif;padding:7px 12px;min-height:34px;border-radius:4px;border:1px solid {{ f.border }};background:{{ f.bg }};color:{{ f.fg }}" style-hover="border-color:#1C1A17">{{ f.label }}</button>
+            </sc-for>
+          </div>
+          <div style="display:flex;flex-direction:column;border-top:1px solid #DDD5C7">
+            <sc-for list="{{ destinoLinhas }}" as="r" hint-placeholder-count="15">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px 20px;padding:14px 0;border-bottom:1px solid #EDE6DA">
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <span style="font-weight:700;font-size:15px;line-height:1.3">{{ r.tipo }}</span>
+                  <span style="align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:2px 7px;border-radius:3px;background:{{ r.bg }};color:{{ r.fg }}">{{ r.status }}</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:2px;font-size:14px">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#6B645A">Onde entregar</span>
+                  <span>{{ r.onde }}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#2F5D50">{{ r.pontos }}</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:2px;font-size:14px">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#6B645A">Para onde vai</span>
+                  <span>{{ r.destino }}</span>
+                  <span style="font-size:12.5px;color:#6B645A">{{ r.obs }}</span>
+                  <span style="font-size:11.5px;color:#4A3509;display:flex;flex-wrap:wrap;gap:2px 8px"><b style="font-weight:600;background:#F3E7CC;padding:0 5px;border-radius:3px">fonte externa</b>
+                    <sc-for list="{{ r.fontes }}" as="x" hint-placeholder-count="2"><a href="{{ x.url }}" target="_blank" rel="noopener noreferrer" style="color:#6B4E12">{{ x.label }}</a></sc-for>
+                  </span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <span style="font-size:12.5px;color:#6B645A">"Pontos nas listas abertas" = locais das 3 listas da prefeitura que recebem o material (184 no total, juntados a 50 m), contados pelo nosso processamento.</span>
+          <sc-if value="{{ isGestor }}" hint-placeholder-val="{{ true }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B645A">Fonte · notebook 29 · Bronze contexto_externo/2026-11-18 (destino_por_tipo, fatos) + Silver ponto_descarte</span></sc-if>
+        </figure>
+      </section>
+
+      <section id="programas" data-screen-label="02 Onde mais descartar" style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;flex-direction:column;gap:12px;border-top:2px solid #1C1A17;padding-top:20px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9A3F1F">02 — Onde mais dá para descartar</span>
+          <h2 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-.02em;max-width:24ch;text-wrap:balance">Os lugares que pagam pelo descarte não estão nas listas abertas</h2>
+          <p style="margin:0;font-size:17px;color:#4A443C;max-width:64ch;text-wrap:pretty">Desconto na conta de luz, pagamento por PIX e pagamento por peso já existem no Recife. Quase nenhum desses pontos está nos dados abertos: a página mostra o que já está no mapa e o que falta pedir.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
+          <sc-for list="{{ programas }}" as="p" hint-placeholder-count="6">
+            <article style="display:flex;flex-direction:column;gap:10px;padding:18px 20px;background:#FBF8F2;border:1px solid #DDD5C7;border-radius:8px">
+              <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+                <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:21px;line-height:1.2">{{ p.programa }}</h3>
+                <span style="flex:none;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:3px 7px;border-radius:3px;background:{{ p.bg }};color:{{ p.fg }}">{{ p.selo }}</span>
+              </div>
+              <span style="font-size:13px;color:#6B645A">{{ p.operador }}</span>
+              <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px">
+                <span style="color:#6B645A">Recebe</span><span>{{ p.recebe }}</span>
+                <span style="color:#6B645A">Em troca</span><span style="font-weight:600">{{ p.recompensa }}</span>
+                <span style="color:#6B645A">Pontos</span><span>{{ p.pontos }}</span>
+                <span style="color:#6B645A">No mapa</span><span>{{ p.mapa }}</span>
+              </div>
+              <span style="font-size:11.5px;color:#4A3509;display:flex;flex-wrap:wrap;gap:2px 8px"><b style="font-weight:600;background:#F3E7CC;padding:0 5px;border-radius:3px">fonte externa</b>
+                <sc-for list="{{ p.fontes }}" as="x" hint-placeholder-count="2"><a href="{{ x.url }}" target="_blank" rel="noopener noreferrer" style="color:#6B4E12">{{ x.label }}</a></sc-for>
+              </span>
+            </article>
+          </sc-for>
+        </div>
+      </section>
+
+      <section id="distancia" data-screen-label="03 Longe do descarte" style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;flex-direction:column;gap:12px;border-top:2px solid #1C1A17;padding-top:20px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9A3F1F">03 — Quem está longe do descarte</span>
+          <h2 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-.02em;max-width:24ch;text-wrap:balance">{{ longeTitulo }}</h2>
+          <p style="margin:0;font-size:17px;color:#4A443C;max-width:64ch;text-wrap:pretty">{{ longeTexto }}</p>
+        </div>
+        <figure style="margin:0;display:flex;flex-direction:column;gap:14px;padding:clamp(18px,2vw,28px);background:#FBF8F2;border:1px solid #DDD5C7;border-radius:8px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B645A">Fig. 03.1 · Pontos públicos de descarte por bairro</span>
+          <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:23px;line-height:1.15;text-wrap:balance">{{ mapaTitulo }}</h3>
+          <sc-if value="{{ isGestor }}" hint-placeholder-val="{{ true }}">
+            <div role="group" aria-label="Medida do mapa" style="display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{ mapaModos }}" as="m" hint-placeholder-count="2">
+                <button sc-camel-on-click="{{ m.pick }}" aria-pressed="{{ m.on }}" style="cursor:pointer;font:600 12.5px 'Public Sans',sans-serif;padding:7px 12px;min-height:34px;border-radius:4px;border:1px solid {{ m.border }};background:{{ m.bg }};color:{{ m.fg }}" style-hover="border-color:#1C1A17">{{ m.label }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px;align-items:start">
+            <div style="position:relative;width:100%;max-width:460px;justify-self:center">
+              <svg viewBox="{{ mapaViewBox }}" role="img" aria-label="{{ mapaAria }}" style="display:block;width:100%;height:auto">
+                <sc-for list="{{ mapaBairros }}" as="b" hint-placeholder-count="94">
+                  <path d="{{ b.d }}" sc-camel-on-mouse-enter="{{ b.pick }}" sc-camel-on-click="{{ b.pick }}" style="fill:{{ b.fill }};fill-rule:evenodd;stroke:#FBF8F2;stroke-width:.9;stroke-linejoin:round;cursor:pointer"></path>
+                </sc-for>
+                <path d="{{ mapaSelD }}" style="fill:none;stroke:#1C1A17;stroke-width:2.2;stroke-linejoin:round;pointer-events:none"></path>
+                <sc-for list="{{ mapaPontos }}" as="p" hint-placeholder-count="177">
+                  <circle cx="{{ p.x }}" cy="{{ p.y }}" r="{{ p.r }}" style="fill:{{ p.fill }};stroke:#FBF8F2;stroke-width:.7;pointer-events:none"></circle>
+                </sc-for>
+              </svg>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:6px;background:#EDE6DA">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:500">{{ selNome }} · RPA {{ selRpa }}</span>
+                <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;font-size:13.5px">
+                  <sc-for list="{{ selVals }}" as="v" hint-placeholder-count="3">
+                    <span style="color:#4A443C">{{ v.label }}</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:500;text-align:right">{{ v.txt }}</span>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#4A443C">
+                <sc-for list="{{ mapaLegenda }}" as="l" hint-placeholder-count="5">
+                  <span style="display:flex;align-items:center;gap:8px"><i style="width:14px;height:12px;border-radius:2px;background:{{ l.c }};box-shadow:inset 0 0 0 1px rgba(28,26,23,.15)"></i>{{ l.t }}</span>
+                </sc-for>
+                <span style="display:flex;align-items:center;gap:8px"><i style="width:9px;height:9px;border-radius:50%;background:#1C1A17;margin:0 3px"></i>ecoestação · <i style="width:6px;height:6px;border-radius:50%;background:#1E3A33;margin:0 3px"></i>outro ponto público</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B645A">Bairros sem ponto, do mais populoso</span>
+                <div style="display:flex;flex-direction:column;border-top:1px solid #DDD5C7">
+                  <sc-for list="{{ semPonto }}" as="s" hint-placeholder-count="10">
+                    <button sc-camel-on-click="{{ s.pick }}" style="all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:6px 4px;border-bottom:1px solid #EDE6DA;font-size:13.5px;background:{{ s.bg }}">
+                      <span>{{ s.nome }} <span style="color:#6B645A;font-size:12px">· RPA {{ s.rpa }}</span></span><span style="font-family:'IBM Plex Mono',monospace">{{ s.pop }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+                <span style="font-size:12px;color:#6B645A">{{ semPontoMais }}</span>
+              </div>
+            </div>
+          </div>
+          <sc-if value="{{ isGestor }}" hint-placeholder-val="{{ true }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B645A">Fonte · notebook 29 · Silver ponto_descarte, populacao_bairro (Censo 2022), territorio_bairro e ocorrencia_156</span></sc-if>
+        </figure>
+
+        <div style="display:flex;flex-wrap:wrap;gap:20px">
+          <figure style="margin:0;flex:1 1 340px;display:flex;flex-direction:column;gap:12px;padding:clamp(18px,2vw,28px);background:#FBF8F2;border:1px solid #DDD5C7;border-radius:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B645A">Fig. 03.2 · Pontos por 10 mil moradores</span>
+            <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:21px;line-height:1.2">{{ rpaTitulo }}</h3>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{ rpaPontos }}" as="r" hint-placeholder-count="6">
+                <div style="display:grid;grid-template-columns:118px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:13.5px">
+                  <span><span style="font-family:'IBM Plex Mono',monospace">RPA {{ r.rpa }}</span> · {{ r.nome }}</span>
+                  <div style="height:12px;background:#EDE6DA;border-radius:2px"><div style="height:100%;width:{{ r.w }};background:{{ r.c }};border-radius:2px"></div></div>
+                  <span style="font-family:'IBM Plex Mono',monospace;text-align:right">{{ r.txt }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </figure>
+          <figure style="margin:0;flex:1 1 340px;display:flex;flex-direction:column;gap:12px;padding:clamp(18px,2vw,28px);background:#F3E7CC;border:1px solid #DCC79A;border-radius:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B4E12">Leia com cuidado</span>
+            <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:21px;line-height:1.2;color:#4A3509">Sem ponto no bairro não quer dizer longe</h3>
+            <p style="margin:0;font-size:14px;color:#4A3509;text-wrap:pretty">Pode haver ponto no bairro vizinho, a poucos minutos. A medida certa é o tempo a pé até o ponto mais próximo. Esse cálculo já está programado e roda quando a chave da API de mapas for colocada (seção 09).</p>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#4A3509">{{ coberturaTexto }}</span>
+            <span style="font-size:12.5px;color:#4A3509">{{ pendentesTexto }}</span>
+          </figure>
+        </div>
+
+        <sc-if value="{{ isGestor }}" hint-placeholder-val="{{ true }}">
+          <figure style="margin:0;display:flex;flex-direction:column;gap:12px;padding:clamp(18px,2vw,28px);background:#FBF8F2;border:1px solid #DDD5C7;border-radius:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B645A">Fig. 03.3 · Só para o gestor</span>
+            <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:21px;line-height:1.2">Sem ponto e com muito pedido de remoção de entulho</h3>
+            <div style="display:flex;flex-direction:column;border-top:1px solid #DDD5C7">
+              <sc-for list="{{ semPontoEntulho }}" as="s" hint-placeholder-count="5">
+                <div style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:7px 4px;border-bottom:1px solid #EDE6DA;font-size:13.5px">
+                  <span>{{ s.nome }} <span style="color:#6B645A;font-size:12px">· RPA {{ s.rpa }}</span></span><span style="color:#6B645A">{{ s.pop }}</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:500">{{ s.txt }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <span style="font-size:12.5px;color:#6B645A">Pedidos de remoção de entulho no 156 ({{ periodo156 }}) por 10 mil moradores, em bairros sem nenhum ponto público e com 2 mil moradores ou mais. Pedido registrado não é tonelada.</span>
+          </figure>
+        </sc-if>
+      </section>
+
+      <section id="leitura156" data-screen-label="04 O 156 sobre o lixo" style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;flex-direction:column;gap:12px;border-top:2px solid #1C1A17;padding-top:20px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9A3F1F">04 — O que o 156 diz sobre o lixo</span>
+          <h2 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-.02em;max-width:24ch;text-wrap:balance">O 156 tem os mesmos pedidos que Nova York acompanha</h2>
+          <p style="margin:0;font-size:17px;color:#4A443C;max-width:64ch;text-wrap:pretty">O Track NYC Trash acompanha coleta não realizada, cesto de lixo, despejo ilegal e ratos a partir do telefone de atendimento da cidade. O 156 do Recife registra pedidos equivalentes, só que com dengue no lugar dos ratos. Período: {{ periodo156 }}.</p>
+        </div>
+        <figure style="margin:0;display:flex;flex-direction:column;gap:14px;padding:clamp(18px,2vw,28px);background:#FBF8F2;border:1px solid #DDD5C7;border-radius:8px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B645A">Fig. 04.1 · Equivalência com Nova York</span>
+          <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:23px;line-height:1.15;text-wrap:balance">{{ leituraTitulo }}</h3>
+          <div role="group" aria-label="Tipo de pedido" style="display:flex;flex-wrap:wrap;gap:6px">
+            <sc-for list="{{ categorias }}" as="c" hint-placeholder-count="5">
+              <button sc-camel-on-click="{{ c.pick }}" aria-pressed="{{ c.on }}" style="cursor:pointer;font:600 12.5px 'Public Sans',sans-serif;padding:7px 12px;min-height:34px;border-radius:4px;border:1px solid {{ c.border }};background:{{ c.bg }};color:{{ c.fg }}" style-hover="border-color:#1C1A17">{{ c.rotulo }}</button>
+            </sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px 32px;align-items:start">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+                <span style="font-family:'Newsreader',Georgia,serif;font-size:44px;line-height:1">{{ catPedidos }}</span>
+                <span style="font-size:14px;color:#4A443C">pedidos · {{ catTaxa }} por 10 mil moradores</span>
+              </div>
+              <span style="font-size:14px;color:#4A443C">{{ catLeitura }}</span>
+              <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:13px;padding-top:6px;border-top:1px solid #EDE6DA">
+                <span style="color:#6B645A">Em Nova York</span><span style="font-family:'IBM Plex Mono',monospace">{{ catNy }}</span>
+                <span style="color:#6B645A">No 156</span><span style="font-family:'IBM Plex Mono',monospace;font-size:12px">{{ catServicos }}</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#6B645A">Por 10 mil moradores, por RPA</span>
+              <sc-for list="{{ catRpas }}" as="r" hint-placeholder-count="6">
+                <div style="display:grid;grid-template-columns:118px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:13.5px">
+                  <span><span style="font-family:'IBM Plex Mono',monospace">RPA {{ r.rpa }}</span> · {{ r.nome }}</span>
+                  <div style="height:12px;background:#EDE6DA;border-radius:2px"><div style="height:100%;width:{{ r.w }};background:{{ r.c }};border-radius:2px"></div></div>
+                  <span style="font-family:'IBM Plex Mono',monospace;text-align:right">{{ r.txt }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </figure>
+        <figure style="margin:0;display:flex;flex-direction:column;gap:14px;padding:clamp(18px,2vw,28px);background:#FBF8F2;border:1px solid #DDD5C7;border-radius:8px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B645A">Fig. 04.2 · O que anda junto, bairro a bairro</span>
+          <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:23px;line-height:1.15;text-wrap:balance">Dengue e entulho não andam juntos nos pedidos do 156</h3>
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <sc-for list="{{ correlacoes }}" as="c" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px"><span>{{ c.par }}</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:500">{{ c.txt }} · {{ c.forca }}</span></div>
+                <div style="position:relative;height:16px">
+                  <div style="position:absolute;left:0;right:0;top:7px;height:2px;background:#DDD5C7"></div>
+                  <div style="position:absolute;left:50%;top:2px;width:1px;height:12px;background:#B3AA9C"></div>
+                  <div style="position:absolute;left:{{ c.pos }};top:1px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:{{ c.cor }}"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#6B645A"><span>−1 · um sobe, outro desce</span><span>0</span><span>+1 · sobem juntos</span></div>
+              </div>
+            </sc-for>
+          </div>
+          <span style="font-size:12.5px;color:#6B645A">{{ correlacaoNota }}</span>
+        </figure>
+      </section>
+
+      <section id="prefeitura" data-screen-label="05 A prefeitura já testa" style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;flex-direction:column;gap:12px;border-top:2px solid #1C1A17;padding-top:20px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9A3F1F">05 — A prefeitura já testa uma solução</span>
+          <h2 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-.02em;max-width:24ch;text-wrap:balance">Câmeras em 10 pontos críticos de descarte</h2>
+          <p style="margin:0;font-size:17px;color:#4A443C;max-width:64ch;text-wrap:pretty">{{ sairaQuem }}</p>
+        </div>
+        <article style="display:flex;flex-direction:column;gap:14px;padding:clamp(18px,2vw,28px);background:#FBF8F2;border:1px solid #DDD5C7;border-radius:8px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+            <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:26px">{{ sairaNome }}</h3>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;padding:3px 7px;border-radius:3px;background:#EDE6DA">{{ sairaSituacao }}</span>
+          </div>
+          <p style="margin:0;font-size:15px;color:#4A443C;max-width:70ch">{{ sairaFaz }}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <sc-for list="{{ sairaNumeros }}" as="n" hint-placeholder-count="5"><span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:4px 8px;border-radius:4px;background:#EDE6DA">{{ n.t }}</span></sc-for>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#6B645A">Bairros do piloto</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{ sairaBairros }}" as="b" hint-placeholder-count="10"><span style="font-size:13px;padding:3px 8px;border-radius:999px;border:1px solid #DDD5C7">{{ b.t }}</span></sc-for>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:6px;background:#CFDCD5;color:#1E3A33">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase">E o WasteStack?</span>
+            <span style="font-size:15px">{{ sairaRelacao }}</span>
+          </div>
+          <span style="font-size:11.5px;color:#4A3509;display:flex;flex-wrap:wrap;gap:2px 8px"><b style="font-weight:600;background:#F3E7CC;padding:0 5px;border-radius:3px">fonte externa</b>
+            <sc-for list="{{ sairaFontes }}" as="x" hint-placeholder-count="1"><a href="{{ x.url }}" target="_blank" rel="noopener noreferrer" style="color:#6B4E12">{{ x.label }}</a></sc-for>
+          </span>
+          <sc-if value="{{ isGestor }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid #DDD5C7;padding-top:14px">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#6B645A">Só para o gestor · o piloto e o 156</span>
+              <span style="font-size:15px">{{ sairaCruzamento }}</span>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <sc-for list="{{ sairaPosicoes }}" as="p" hint-placeholder-count="10"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;padding:3px 8px;border-radius:4px;background:{{ p.bg }};color:{{ p.fg }}">{{ p.t }}</span></sc-for>
+              </div>
+              <span style="font-size:12.5px;color:#6B645A">{{ sairaNota }}</span>
+            </div>
+          </sc-if>
+        </article>
+      </section>
+
+      <section id="projeto" data-screen-label="06 Projeto na cidade" style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;flex-direction:column;gap:12px;border-top:2px solid #1C1A17;padding-top:20px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9A3F1F">06 — Um projeto que começa no Recife</span>
+          <h2 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-.02em;max-width:24ch;text-wrap:balance">{{ ellenTitulo }}</h2>
+        </div>
+        <article style="display:flex;flex-direction:column;gap:14px;padding:clamp(18px,2vw,28px);background:#FBF8F2;border:1px solid #DDD5C7;border-radius:8px">
+          <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:24px">{{ ellenNome }}</h3>
+          <span style="font-size:14px;color:#6B645A">{{ ellenQuem }}</span>
+          <p style="margin:0;font-size:15px;color:#4A443C;max-width:70ch">{{ ellenFaz }}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <sc-for list="{{ ellenNumeros }}" as="n" hint-placeholder-count="2"><span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:4px 8px;border-radius:4px;background:#EDE6DA">{{ n.t }}</span></sc-for>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:4px 8px;border-radius:4px;background:#EDE6DA">{{ ellenSituacao }}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:6px;background:#CFDCD5;color:#1E3A33">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase">E o WasteStack?</span>
+            <span style="font-size:15px">{{ ellenRelacao }}</span>
+          </div>
+          <span style="font-size:11.5px;color:#4A3509;display:flex;flex-wrap:wrap;gap:2px 8px"><b style="font-weight:600;background:#F3E7CC;padding:0 5px;border-radius:3px">fonte externa</b>
+            <sc-for list="{{ ellenFontes }}" as="x" hint-placeholder-count="3"><a href="{{ x.url }}" target="_blank" rel="noopener noreferrer" style="color:#6B4E12">{{ x.label }}</a></sc-for>
+          </span>
+        </article>
+      </section>
+
+      <section id="cidades" data-screen-label="07 Outras cidades" style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;flex-direction:column;gap:12px;border-top:2px solid #1C1A17;padding-top:20px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9A3F1F">07 — O que outras cidades fazem</span>
+          <h2 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-.02em;max-width:24ch;text-wrap:balance">O que o Recife pode copiar</h2>
+          <p style="margin:0;font-size:17px;color:#4A443C;max-width:64ch;text-wrap:pretty">Painéis de Nova York, programas de Fortaleza e aplicativos usados em várias cidades. Em cada cartão, a última linha diz o que vale trazer para cá.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px">
+          <sc-for list="{{ cidades }}" as="c" hint-placeholder-count="9">
+            <article style="display:flex;flex-direction:column;gap:8px;padding:18px 20px;background:#FBF8F2;border:1px solid #DDD5C7;border-radius:8px">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B645A">{{ c.cidade }}</span>
+              <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:21px;line-height:1.2">{{ c.referencia }}</h3>
+              <p style="margin:0;font-size:14px;color:#4A443C">{{ c.faz }}</p>
+              <p style="margin:0;font-size:13px;color:#6B645A">{{ c.resultado }}</p>
+              <div style="margin-top:auto;padding:10px 12px;border-radius:6px;background:#CFDCD5;color:#1E3A33;font-size:14px"><b style="font-weight:600">Para copiar:</b> {{ c.copiar }}</div>
+              <span style="font-size:11.5px;color:#4A3509;display:flex;flex-wrap:wrap;gap:2px 8px"><b style="font-weight:600;background:#F3E7CC;padding:0 5px;border-radius:3px">fonte externa</b>
+                <sc-for list="{{ c.fontes }}" as="x" hint-placeholder-count="2"><a href="{{ x.url }}" target="_blank" rel="noopener noreferrer" style="color:#6B4E12">{{ x.label }}</a></sc-for>
+              </span>
+            </article>
+          </sc-for>
+        </div>
+      </section>
+
+      <section id="lacunas" data-screen-label="08 O que falta saber" style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;flex-direction:column;gap:12px;border-top:2px solid #C99A3E;padding-top:20px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B4E12">08 — O que ainda não se sabe</span>
+          <h2 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-.02em;max-width:24ch;text-wrap:balance">{{ lacunasTitulo }}</h2>
+          <p style="margin:0;font-size:17px;color:#4A443C;max-width:64ch;text-wrap:pretty">Em Nova York, o mapa do destino do lixo só existiu porque os dados foram pedidos à prefeitura. Aqui está a lista do que pedir e a quem.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;border-top:1px solid #DDD5C7">
+          <sc-for list="{{ lacunas }}" as="l" hint-placeholder-count="8">
+            <div style="display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid #EDE6DA">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#6B4E12;padding-top:2px">{{ l.n }}</span>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <span style="font-size:15px;font-weight:600">{{ l.dado }}</span>
+                <span style="font-size:13.5px;color:#4A443C">Quem tem: {{ l.quem }} · Como pedir: {{ l.como }}</span>
+                <span style="font-size:13px;color:#6B645A">Para quê: {{ l.para }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section id="tecnico" data-screen-label="09 Como é feita" style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;flex-direction:column;gap:12px;border-top:2px solid #1C1A17;padding-top:20px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9A3F1F">09 — Como esta página é feita</span>
+          <h2 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-.02em;max-width:24ch;text-wrap:balance">A estrutura da API de mapas está pronta. Falta a chave.</h2>
+          <p style="margin:0;font-size:17px;color:#4A443C;max-width:64ch;text-wrap:pretty">A página funciona sem internet: os números saem do nosso processamento e das fontes guardadas com data. A API de mapas (Geoapify) só é usada no processamento, nunca nesta página, e só recebe endereços públicos.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:20px">
+          <figure style="margin:0;flex:1 1 300px;display:flex;flex-direction:column;gap:10px;padding:clamp(18px,2vw,28px);background:#FBF8F2;border:1px solid #DDD5C7;border-radius:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#2F5D50">Pronto</span>
+            <sc-for list="{{ tecPronto }}" as="t" hint-placeholder-count="5"><span style="font-size:14px;display:flex;gap:8px"><span style="color:#2F5D50">✓</span>{{ t.t }}</span></sc-for>
+          </figure>
+          <figure style="margin:0;flex:1 1 300px;display:flex;flex-direction:column;gap:10px;padding:clamp(18px,2vw,28px);background:#F6E1D2;border:1px solid #EBD3C2;border-radius:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6E2A14">Falta</span>
+            <sc-for list="{{ tecFalta }}" as="t" hint-placeholder-count="2"><span style="font-size:14px;display:flex;gap:8px;color:#6E2A14"><span>○</span>{{ t.t }}</span></sc-for>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6E2A14">Isócronas: {{ tecIsocronas }}</span>
+          </figure>
+          <figure style="margin:0;flex:1 1 300px;display:flex;flex-direction:column;gap:10px;padding:clamp(18px,2vw,28px);background:#FBF8F2;border:1px solid #DDD5C7;border-radius:8px">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B645A">O que a API vai calcular</span>
+            <sc-for list="{{ tecUsos }}" as="t" hint-placeholder-count="4"><span style="font-size:14px;display:flex;gap:8px"><span style="color:#6B645A">→</span>{{ t.t }}</span></sc-for>
+            <span style="font-size:12px;color:#6B645A">Atribuição exigida: Powered by Geoapify · © colaboradores do OpenStreetMap</span>
+          </figure>
+        </div>
+        <sc-if value="{{ isGestor }}" hint-placeholder-val="{{ true }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6B645A">{{ tecGestor }}</span></sc-if>
+      </section>
+
+      <section id="fontes" data-screen-label="10 Fontes" style="display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;flex-direction:column;gap:12px;border-top:2px solid #1C1A17;padding-top:20px">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9A3F1F">10 — Fontes</span>
+          <h2 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.05;letter-spacing:-.02em">{{ fontesTitulo }}</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;border-top:1px solid #DDD5C7">
+          <sc-for list="{{ fontes }}" as="f" hint-placeholder-count="40">
+            <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid #EDE6DA;font-size:13.5px">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#6B645A">{{ f.id }}</span>
+              <span><a href="{{ f.url }}" target="_blank" rel="noopener noreferrer">{{ f.titulo }}</a> <span style="color:#6B645A">· {{ f.veiculo }} · {{ f.data }}</span></span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      </sc-if>
+    </main>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;perfil&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;gestor&quot;,&quot;cidadao&quot;],&quot;default&quot;:&quot;gestor&quot;,&quot;tsType&quot;:&quot;&#x27;gestor&#x27;|&#x27;cidadao&#x27;&quot;}}">
+// Página 2 do MVP. Os números chegam de /api/pagina-destino (data/gold/pagina_destino_resumo.json, notebook 29):
+// nada é digitado aqui. Fonte externa e dados do pipeline vêm separados no arquivo e na tela.
+const RPA_NOME = { 1: 'Centro', 2: 'Norte', 3: 'Noroeste', 4: 'Oeste', 5: 'Sudoeste', 6: 'Sul' };
+const VAZIO = {
+  gerado_em: '', periodo_156: '', destino: [], fatos: {}, programas: { lista: [], recife_limpa_valor_no_mapa: [] },
+  longe: { bairros_total: 0, bairros_sem_ponto: 0, populacao_sem_ponto: 0, populacao_total: 0, pct_populacao_sem_ponto: 0, pontos_total: 0,
+    pontos_sem_coordenada: 0, pontos_nao_atribuidos: [], lista_sem_ponto: [], por_rpa: [], cobertura_a_pe: null },
+  mapa: { w: 420, h: 600, bairros: [], pontos: [] },
+  leitura_156: { categorias: [], correlacoes: [], bairros_na_correlacao: 0, pop_minima: 0 },
+  iniciativas: { saira: { bairros: [], fontes: [] }, ellen: { fontes: [] } }, cidades: [], lacunas: [], fontes: [],
+  tecnico: { pronto: [], falta: [], isocronas: '' }
+};
+
+class Component extends DCLogic {
+  state = { role: this.props.perfil ?? 'gestor', d: null, erro: null, filtro: 'todos', cat: '3', modo: 'pontos', sel: null,
+            exported: false, active: 'abertura', w: typeof window !== 'undefined' ? window.innerWidth : 1280 };
+
+  componentDidMount() {
+    this.onScroll = () => {
+      let cur = 'abertura';
+      for (const [id] of this.sections()) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < 200) cur = id;
+      }
+      if (cur !== this.state.active) this.setState({ active: cur });
+    };
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onResize);
+    this.carregar(this.state.role);
+  }
+  componentDidUpdate(prev, prevState) {
+    if (prev.perfil !== this.props.perfil && this.props.perfil) this.setState({ role: this.props.perfil });
+    if (prevState && prevState.role !== this.state.role) this.carregar(this.state.role);
+  }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); }
+
+  carregar(role) {
+    fetch('/api/pagina-destino?perfil=' + role)
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(d => this.setState({ d, erro: null }, this.onScroll))
+      .catch(() => this.setState({ erro: 'Não foi possível carregar os dados desta página. Abra pelo servidor do projeto (http://127.0.0.1:8156/recife/destino.html) e rode o pipeline até o notebook 29.' }));
+  }
+
+  sections() {
+    return [['destino', 'Para onde vai'], ['programas', 'Onde mais descartar'], ['distancia', 'Longe do descarte'], ['leitura156', 'O 156 sobre o lixo'],
+            ['prefeitura', 'A prefeitura já testa'], ['projeto', 'Projeto na cidade'], ['cidades', 'Outras cidades'], ['lacunas', 'O que falta saber'],
+            ['tecnico', 'Como é feita'], ['fontes', 'Fontes']];
+  }
+  go(id) {
+    return (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      const el = document.getElementById(id);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: 'smooth' });
+    };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const D = s.d || VAZIO;
+    const isGestor = s.role === 'gestor';
+    const br = (n, d = 0) => Number(n || 0).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const INK = '#1C1A17', MUTED = '#6B645A', BG = '#F6F2EA';
+    const M9 = '#1E3A33', M7 = '#2F5D50', M5 = '#5E8A7B', M3 = '#A9C4B9', M1 = '#CFDCD5';
+    const B9 = '#6E2A14', B7 = '#9A3F1F', B5 = '#C4622D', B3 = '#E5A982';
+    const heat = ['#F7E7DB', '#F0CDB4', '#E5A982', '#D4804F', '#B0532A', '#7A2F15'];
+
+    const F = {};
+    (D.fontes || []).forEach(f => { F[f.id] = f; });
+    const ano = (p) => (p && p !== 's/d') ? p.slice(0, 4) : 's/d';
+    const links = (ids) => (ids || []).map(id => ({ label: F[id] ? F[id].veiculo + ' (' + ano(F[id].publicado_em) + ')' : id, url: F[id] ? F[id].url : '#' }));
+    const fato = (id) => (D.fatos || {})[id] || { valor: 0, fonte: '', referencia: '' };
+    const fonteFato = (id) => { const f = F[fato(id).fonte]; return f ? f.veiculo + ', ' + fato(id).referencia : ''; };
+    const urlFato = (id) => { const f = F[fato(id).fonte]; return f ? f.url : '#'; };
+
+    const nav = this.sections().map(([id, label], i) => {
+      const on = s.active === id;
+      return { label, num: String(i + 1).padStart(2, '0'), onClick: this.go(id), bar: on ? B5 : '#DDD5C7', fg: on ? INK : MUTED, weight: on ? 700 : 500, chipBg: on ? INK : '#EDE6DA', chipFg: on ? BG : INK };
+    });
+
+    const L = D.longe;
+    const kpis = [
+      { n: String((D.destino || []).length), t: 'tipos de lixo com o caminho descrito, do lixo de casa ao lixo dos canais', f: 'tabela 01 · fontes externas', color: INK },
+      { n: L.bairros_sem_ponto + ' de ' + L.bairros_total, t: 'bairros sem nenhum ponto público de descarte nas listas abertas', f: 'nosso processamento · listas da prefeitura', color: B7 },
+      { n: br(L.pct_populacao_sem_ponto, 1) + '%', t: 'dos moradores (' + br(L.populacao_sem_ponto) + ') vivem nesses bairros', f: 'Censo 2022', color: B7 },
+      { n: String((D.fontes || []).length), t: 'fontes citadas, cada uma com link e data', f: 'seção 10', color: INK }
+    ];
+
+    // ---- 01 caminhos e tabela
+    const caixa = (t, sub, tipo) => ({ t, s: sub, bg: tipo === 'fim' ? M1 : tipo === 'sem' ? '#F6E1D2' : '#EDE6DA', fg: tipo === 'fim' ? M9 : tipo === 'sem' ? B9 : INK,
+                                       borda: tipo === 'sem' ? 'dashed' : 'solid', bc: tipo === 'sem' ? B7 : 'transparent', seta: 'inline', setaChar: s.w < 640 ? '↓' : '→' });
+    const fim = (arr) => { arr[arr.length - 1].seta = 'none'; return arr; };
+    const caminhos = [
+      { etapas: fim([caixa('Coleta comum', 'porta a porta, todos os bairros'), caixa('Ecoparque Jaboatão', 'aterro, triagem mecanizada, biogás e biometano', 'fim')]) },
+      { etapas: fim([caixa('Coleta seletiva, PEVs e ecoestações', 'papel, plástico, metal e vidro'), caixa('11 cooperativas', 'triagem e venda'), caixa('Indústria', 'o material volta à produção', 'fim')]) },
+      { etapas: fim([caixa('Ecoestações e agendamento', 'entulho, móveis e poda (até 1 m³ por dia)'), caixa('Destino não publicado', 'não encontrado em fonte pública', 'sem')]) },
+      { etapas: fim([caixa('Pontos de logística reversa', 'eletrônicos, pilhas, lâmpadas, pneus e remédios'), caixa('Gestoras dos fabricantes', 'Green Eletron, Reciclus, Reciclanip, LogMed', 'fim')]) }
+    ];
+    const fatosDestino = [
+      { n: br(fato('ecoparque_t_dia').valor / 1000, 1) + ' mil t/dia', t: 'chegam ao Ecoparque Jaboatão, do Recife e de outras 4 cidades', fonte: fonteFato('ecoparque_t_dia'), url: urlFato('ecoparque_t_dia') },
+      { n: br(fato('seletiva_diario').valor / 1000) + ' a ' + br(fato('seletiva_prefeitura').valor / 1000) + ' mil t/ano', t: 'de coleta seletiva (as fontes divergem)', fonte: fonteFato('seletiva_prefeitura'), url: urlFato('seletiva_prefeitura') },
+      { n: br(fato('reciclagem_recife').valor, 1) + '%', t: 'de reciclagem no Recife, contra ' + br(fato('reciclagem_brasil').valor) + '% no Brasil', fonte: fonteFato('reciclagem_recife'), url: urlFato('reciclagem_recife') },
+      { n: br(fato('canais_t').valor / 1000, 1) + ' mil t', t: 'retiradas de 40 canais em 2026, até abril', fonte: fonteFato('canais_t'), url: urlFato('canais_t') }
+    ];
+    const ST = { confirmado: ['Destino confirmado', M1, M9], provavel: ['Destino provável', '#F3E7CC', '#4A3509'], nao_encontrado: ['Destino não encontrado', '#F6E1D2', B9] };
+    const conta = (k) => (D.destino || []).filter(r => r.situacao_destino === k).length;
+    const filtros = [['todos', 'Todos (' + (D.destino || []).length + ')'], ['confirmado', 'Confirmado (' + conta('confirmado') + ')'],
+                     ['provavel', 'Provável (' + conta('provavel') + ')'], ['nao_encontrado', 'Não encontrado (' + conta('nao_encontrado') + ')']]
+      .map(([k, label]) => { const on = s.filtro === k; return { label, on, pick: () => this.setState({ filtro: k }), bg: on ? INK : 'transparent', fg: on ? BG : INK, border: on ? INK : '#DDD5C7' }; });
+    const destinoLinhas = (D.destino || []).filter(r => s.filtro === 'todos' || r.situacao_destino === s.filtro).map(r => {
+      const st = ST[r.situacao_destino] || ST.provavel;
+      return { tipo: r.tipo, onde: r.onde_entregar, destino: r.destino, obs: r.observacao || '', status: st[0], bg: st[1], fg: st[2],
+               pontos: r.pontos_listas === null || r.pontos_listas === undefined ? 'Não se aplica às listas abertas' : r.pontos_listas + (r.pontos_listas === 1 ? ' ponto' : ' pontos') + ' nas listas abertas', fontes: links(r.fontes) };
+    });
+    const destinoTitulo = conta('confirmado') + ' destinos confirmados, ' + conta('provavel') + ' prováveis e ' + conta('nao_encontrado') + ' sem informação pública';
+
+    // ---- 02 programas
+    const programas = (D.programas.lista || []).map(p => {
+      const m = p.situacao_no_mapa || '';
+      const no = m.startsWith('No mapa'), servico = m.startsWith('Não é ponto');
+      return { programa: p.programa, operador: p.operador, recebe: p.o_que_recebe, recompensa: p.recompensa, pontos: p.pontos, mapa: m,
+               selo: no ? 'no mapa' : servico ? 'serviço' : 'fora do mapa', bg: no ? M1 : servico ? '#EDE6DA' : '#F6E1D2', fg: no ? M9 : servico ? INK : B9, fontes: links(p.fontes) };
+    });
+
+    // ---- 03 mapa e bairros
+    const M = D.mapa;
+    const ent = (M.so_gestor || {}).entulho_10k || {};
+    const modo = isGestor ? s.modo : 'pontos';
+    const entVals = Object.values(ent).filter(v => v !== null);
+    const eMin = entVals.length ? Math.min(...entVals) : 0, eMax = entVals.length ? Math.max(...entVals) : 1;
+    const corPontos = (n) => n === 0 ? B3 : n === 1 ? M1 : n <= 3 ? M3 : n <= 6 ? M5 : M7;
+    const selCod = s.sel || ((M.bairros || []).find(b => b.nome === ((L.lista_sem_ponto || [])[0] || {}).bairro) || {}).codigo;
+    const sel = (M.bairros || []).find(b => b.codigo === selCod) || { nome: '', rpa: '', populacao: 0, pontos: 0, d: '' };
+    const mapaBairros = (M.bairros || []).map(b => {
+      let fill = corPontos(b.pontos);
+      if (modo === 'entulho') { const v = ent[b.codigo]; fill = v === null || v === undefined ? '#EDE6DA' : heat[Math.min(5, Math.floor(((v - eMin) / (eMax - eMin || 1)) * 6))]; }
+      return { d: b.d, fill, pick: () => { if (this.state.sel !== b.codigo) this.setState({ sel: b.codigo }); } };
+    });
+    const mapaPontos = (M.pontos || []).map(p => ({ x: p.x, y: p.y, r: p.tipo === 'ecoestação' ? 3.4 : 2, fill: p.tipo === 'ecoestação' ? INK : M9 }));
+    const mapaModos = [['pontos', 'Pontos de descarte'], ['entulho', 'Pedidos de entulho por 10 mil moradores']].map(([k, label]) => {
+      const on = modo === k; return { label, on, pick: () => this.setState({ modo: k }), bg: on ? INK : 'transparent', fg: on ? BG : INK, border: on ? INK : '#DDD5C7' };
+    });
+    const mapaLegenda = modo === 'entulho'
+      ? [{ c: heat[0], t: 'menos pedidos (' + br(eMin) + ')' }, { c: heat[2], t: 'meio' }, { c: heat[5], t: 'mais pedidos (' + br(eMax) + ')' }]
+      : [{ c: B3, t: 'nenhum ponto no bairro' }, { c: M1, t: '1 ponto' }, { c: M3, t: '2 a 3 pontos' }, { c: M5, t: '4 a 6 pontos' }, { c: M7, t: '7 ou mais pontos' }];
+    const selVals = [{ label: 'Moradores (Censo 2022)', txt: br(sel.populacao) }, { label: 'Pontos públicos de descarte', txt: String(sel.pontos) }];
+    if (isGestor && ent[sel.codigo] !== undefined) selVals.push({ label: 'Pedidos de entulho por 10 mil moradores', txt: br(ent[sel.codigo]) });
+    const semLista = L.lista_sem_ponto || [];
+    const semPonto = semLista.slice(0, 10).map(x => {
+      const b = (M.bairros || []).find(m => m.nome === x.bairro) || {};
+      return { nome: x.bairro, rpa: x.rpa, pop: br(x.populacao), bg: b.codigo === selCod ? '#EDE6DA' : 'transparent', pick: () => this.setState({ sel: b.codigo }) };
+    });
+    const maxRpa = Math.max(1, ...(L.por_rpa || []).map(r => r.pontos_10k));
+    const minRpaP = Math.min(...(L.por_rpa || []).map(r => r.pontos_10k));
+    const rpaPontos = (L.por_rpa || []).map(r => ({ rpa: r.rpa, nome: r.nome, w: (r.pontos_10k / maxRpa * 100) + '%', txt: br(r.pontos_10k, 1), c: r.pontos_10k === minRpaP ? B7 : M7 }));
+    const rpaMenor = (L.por_rpa || []).find(r => r.pontos_10k === minRpaP) || {};
+    const cob = L.cobertura_a_pe;
+    const semPontoEntulho = ((L.so_gestor || {}).sem_ponto_mais_entulho || []).map(x => ({ nome: x.bairro, rpa: x.rpa, pop: br(x.populacao) + ' moradores', txt: br(x.entulho_10k) }));
+
+    // ---- 04 leitura do 156
+    const cats = D.leitura_156.categorias || [];
+    const catSel = cats.find(c => c.ordem === s.cat) || cats[0] || { por_rpa_10k: [], servicos_156: [] };
+    const categorias = cats.map(c => { const on = c.ordem === catSel.ordem; return { rotulo: c.rotulo, on, pick: () => this.setState({ cat: c.ordem }), bg: on ? INK : 'transparent', fg: on ? BG : INK, border: on ? INK : '#DDD5C7' }; });
+    const maxCat = Math.max(1, ...(catSel.por_rpa_10k || []).map(r => r.valor || 0));
+    const topCat = Math.max(...(catSel.por_rpa_10k || []).map(r => r.valor || 0));
+    const catRpas = (catSel.por_rpa_10k || []).map(r => ({ rpa: r.rpa, nome: RPA_NOME[r.rpa], w: ((r.valor || 0) / maxCat * 100) + '%', txt: br(r.valor, 1), c: r.valor === topCat ? B7 : M5 }));
+    const correlacoes = (D.leitura_156.correlacoes || []).map(c => ({ par: c.par, txt: (c.r > 0 ? '+' : c.r < 0 ? '−' : '') + br(Math.abs(c.r), 2), forca: c.forca,
+      pos: ((c.r + 1) / 2 * 100) + '%', cor: Math.abs(c.r) < 0.2 ? '#B3AA9C' : c.r > 0 ? M7 : B7 }));
+    const totalLixo = cats.reduce((a, c) => a + (c.pedidos || 0), 0);
+
+    // ---- 05 e 06 iniciativas
+    const SA = D.iniciativas.saira || { bairros: [], fontes: [] };
+    const SG = SA.so_gestor || { piloto_no_top10_entulho: [], top10_entulho: [], posicao_piloto: [] };
+    const EL = D.iniciativas.ellen || { fontes: [] };
+
+    // ---- 09 técnico
+    const T = D.tecnico || { pronto: [], falta: [] };
+    const tecUsos = ['Tempo a pé até o ponto de descarte mais próximo (população a 15 minutos)', 'Pontos de reciclagem do OpenStreetMap, para comparar com as listas da prefeitura',
+                     'Coordenadas candidatas das 7 ecoestações sem coordenada e do Ecoponto da Agamenon', 'Rota do dia pelas ruas, por setor de coleta'].map(t => ({ t }));
+    const gerado = D.gerado_em ? new Date(D.gerado_em) : null;
+
+    return {
+      wide: s.w >= 1080, narrow: s.w < 1080, loaded: !!s.d, erroCarga: !!s.erro, erroTexto: s.erro || '',
+      geradoEm: gerado ? 'Dados gerados em ' + gerado.toLocaleDateString('pt-BR') : '',
+      isGestor, isCidadao: !isGestor,
+      gestorBg: isGestor ? INK : 'transparent', gestorFg: isGestor ? BG : INK,
+      cidadaoBg: !isGestor ? INK : 'transparent', cidadaoFg: !isGestor ? BG : INK,
+      pickGestor: () => this.setState({ role: 'gestor' }), pickCidadao: () => this.setState({ role: 'cidadao', modo: 'pontos' }),
+      exportLabel: s.exported ? 'Relatório gerado ✓' : 'Exportar relatório',
+      exportar: () => { this.setState({ exported: true }); setTimeout(() => window.print(), 60); },
+      nav, kpis, caminhos, fatosDestino, filtros, destinoLinhas, destinoTitulo, programas,
+      longeTitulo: L.bairros_sem_ponto + ' bairros, com ' + br(L.populacao_sem_ponto) + ' moradores, não têm ponto público de descarte',
+      longeTexto: 'Contamos os ' + L.pontos_total + ' locais das listas abertas (ecoestações, PEVs, ecopontos, cooperativas e parceiros) bairro a bairro. A RPA ' + (rpaMenor.rpa || '') + ' (' + (rpaMenor.nome || '') + ') tem a menor oferta: ' + br(rpaMenor.pontos_10k, 1) + ' ponto por 10 mil moradores.',
+      mapaTitulo: modo === 'entulho' ? 'Onde o 156 recebe mais pedidos de remoção de entulho por morador' : 'Em cor de barro, os bairros sem nenhum ponto público',
+      mapaModos, mapaViewBox: '0 0 ' + M.w + ' ' + M.h, mapaBairros, mapaPontos, mapaSelD: sel.d || '', mapaLegenda,
+      mapaAria: 'Mapa dos 94 bairros do Recife. ' + L.bairros_sem_ponto + ' bairros sem ponto público de descarte: ' + semLista.map(x => x.bairro).join(', ') + '.',
+      selNome: sel.nome, selRpa: sel.rpa, selVals, semPonto,
+      semPontoMais: semLista.length > 10 ? 'e mais ' + (semLista.length - 10) + ' bairros menores' : '',
+      rpaTitulo: 'A RPA ' + (rpaMenor.rpa || '') + ' tem a menor oferta de pontos por morador', rpaPontos,
+      coberturaTexto: cob ? 'Calculado: ' + br(cob.populacao_coberta) + ' moradores (' + br(cob.pct_coberta, 1) + '%) a até 15 min a pé de um ponto.' : 'Tempo a pé: aguardando a chave da API.',
+      pendentesTexto: L.pontos_sem_coordenada + ' ecoestações sem coordenada entram pelo bairro escrito na fonte' + ((L.pontos_nao_atribuidos || []).length ? '; ' + L.pontos_nao_atribuidos.length + ' fica de fora por ter bairro ambíguo ("' + L.pontos_nao_atribuidos.join('", "') + '").' : '.'),
+      semPontoEntulho, periodo156: D.periodo_156,
+      leituraTitulo: br(totalLixo) + ' pedidos de lixo no 156 cabem nas mesmas categorias de Nova York',
+      categorias, catPedidos: br(catSel.pedidos), catTaxa: br(catSel.por_10k, 1), catLeitura: catSel.leitura || '', catNy: catSel.ny || '',
+      catServicos: (catSel.servicos_156 || []).join(' · '), catRpas, correlacoes,
+      correlacaoNota: 'Correlação dos postos (Spearman) entre ' + D.leitura_156.bairros_na_correlacao + ' bairros com ' + br(D.leitura_156.pop_minima) + ' moradores ou mais, por 10 mil moradores. Mostra se duas coisas sobem juntas de um bairro para outro, não se uma causa a outra. Pedido registrado depende de quem reclama.',
+      sairaNome: SA.nome || '', sairaQuem: SA.quem || '', sairaFaz: SA.o_que_faz || '', sairaSituacao: SA.situacao || '',
+      sairaNumeros: (SA.numeros || '').split(' · ').filter(Boolean).map(t => ({ t })), sairaBairros: (SA.bairros || []).map(t => ({ t })),
+      sairaRelacao: SA.relacao_wastestack || '', sairaFontes: links(SA.fontes),
+      sairaCruzamento: 'Dos ' + (SA.bairros || []).length + ' bairros do piloto, ' + SG.piloto_no_top10_entulho.length + ' estão entre os 10 com mais pedidos de remoção de entulho no 156 (' + SG.piloto_no_top10_entulho.join(' e ') + '). Os 10 primeiros são: ' + SG.top10_entulho.join(', ') + '.',
+      sairaPosicoes: (SG.posicao_piloto || []).map(p => ({ t: p.bairro + ' · ' + p.posicao + 'º', bg: p.posicao <= 10 ? B7 : '#EDE6DA', fg: p.posicao <= 10 ? BG : INK })),
+      sairaNota: SG.nota || '',
+      ellenTitulo: (EL.numeros || '').split(' · ')[0] + ' para reciclagem, cooperativas e rios', ellenNome: EL.nome || '', ellenQuem: EL.quem || '', ellenFaz: EL.o_que_faz || '',
+      ellenNumeros: (EL.numeros || '').split(' · ').filter(Boolean).map(t => ({ t })), ellenSituacao: EL.situacao || '', ellenRelacao: EL.relacao_wastestack || '', ellenFontes: links(EL.fontes),
+      cidades: (D.cidades || []).map(c => ({ cidade: c.cidade, referencia: c.referencia, faz: c.o_que_faz, resultado: c.resultado, copiar: c.o_que_copiar, fontes: links(c.fontes) })),
+      lacunasTitulo: (D.lacunas || []).length + ' dados que faltam, e como pedir cada um',
+      lacunas: (D.lacunas || []).map(l => ({ n: String(l.ordem).padStart(2, '0'), dado: l.dado, quem: l.quem_tem, como: l.como_pedir, para: l.para_que })),
+      tecPronto: (T.pronto || []).map(t => ({ t })), tecFalta: (T.falta || []).map(t => ({ t })), tecIsocronas: T.isocronas || '', tecUsos,
+      tecGestor: 'Fonte · ' + (((T.so_gestor || {}).notebooks) || []).join(', ') + ' · ' + ((T.so_gestor || {}).arquivo || '') + ' · variável ' + (T.variavel || ''),
+      fontesTitulo: (D.fontes || []).length + ' fontes citadas nesta página',
+      fontes: (D.fontes || []).map(f => ({ id: f.id, titulo: f.titulo, veiculo: f.veiculo, url: f.url, data: 'publicado ' + f.publicado_em + ' · acessado ' + f.acessado_em }))
+    };
+  }
+}
+</script>
+
+
+</body></html>

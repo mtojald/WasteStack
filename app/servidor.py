@@ -34,6 +34,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
 from wastestack import motor  # noqa: E402
 from wastestack.dados_publicos import para_perfil  # noqa: E402
+from wastestack.destino import ARQUIVO as ARQUIVO_DESTINO, para_perfil_destino  # noqa: E402
 
 from . import regras  # noqa: E402
 from .regras import RegraViolada  # noqa: E402
@@ -523,6 +524,19 @@ def dados_publicos(perfil: str = "cidadao"):
     if E.resumo is None:
         raise HTTPException(503, "Resumo ainda não gerado: rode o pipeline (notebook 28).")
     return para_perfil(E.resumo, "gestor" if perfil == "gestor" else "cidadao")
+
+
+@app.get("/api/pagina-destino")
+def pagina_destino(perfil: str = "cidadao"):
+    """Números da página 2 ("Para onde vai o lixo do Recife e o que outras cidades fazem"), gerados pelo notebook 29.
+
+    Lido a cada pedido (arquivo pequeno), para refletir o pipeline sem reiniciar. Fonte externa e dados do pipeline vêm
+    separados no próprio arquivo; o que está em `so_gestor` não vai para o perfil cidadão.
+    """
+    arq = GOLD / ARQUIVO_DESTINO
+    if not arq.exists():
+        raise HTTPException(503, "Resumo da página 2 ainda não gerado: rode o pipeline (notebook 29).")
+    return para_perfil_destino(json.loads(arq.read_text(encoding="utf-8")), "gestor" if perfil == "gestor" else "cidadao")
 
 
 @app.get("/api/eu")

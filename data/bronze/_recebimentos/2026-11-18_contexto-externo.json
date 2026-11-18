@@ -1,0 +1,92 @@
+{
+  "registrado_em": "2026-11-18",
+  "pasta_bronze": "data/bronze/contexto_externo/2026-11-18",
+  "origem": "curadoria manual da equipe a partir de notícias, documentos oficiais e páginas públicas lidas em 18/11/2026 (pasta de documentos 13)",
+  "arquivos": [
+    {
+      "arquivo": "data/bronze/contexto_externo/2026-11-18/cidades.csv",
+      "md5": "281de620003cedde5b18f52cb213b788",
+      "sha256": "e316913ca8efe3752330be0d155921fcfa1d3757ae0943c0e529f231ce92802f",
+      "bytes": 2647,
+      "linhas_de_dados": 9,
+      "colunas": 7,
+      "separador": ";"
+    },
+    {
+      "arquivo": "data/bronze/contexto_externo/2026-11-18/destino_por_tipo.csv",
+      "md5": "f81f8582c16872606cb8eafff1115bd7",
+      "sha256": "5fb35432cdfcf19caac723f5496e262ec2894e1351dfdbde1f44705e2c28bd97",
+      "bytes": 2705,
+      "linhas_de_dados": 15,
+      "colunas": 8,
+      "separador": ";"
+    },
+    {
+      "arquivo": "data/bronze/contexto_externo/2026-11-18/equivalencia_156_311.csv",
+      "md5": "3de421f95c7b7dbc3bf242e9399a10ec",
+      "sha256": "a82c771291b5c8205399d31dd6cd9e2bc53d65f6a235f6a6c6986d35724b270b",
+      "bytes": 876,
+      "linhas_de_dados": 5,
+      "colunas": 5,
+      "separador": ";"
+    },
+    {
+      "arquivo": "data/bronze/contexto_externo/2026-11-18/fatos.csv",
+      "md5": "e63210e513a1a0ef546caa5ac3c8c784",
+      "sha256": "191d9bd82cefac81dc7a5f1623552b3de8468b365cdd1802574ff7e864f5a89a",
+      "bytes": 1598,
+      "linhas_de_dados": 16,
+      "colunas": 7,
+      "separador": ";"
+    },
+    {
+      "arquivo": "data/bronze/contexto_externo/2026-11-18/fontes.csv",
+      "md5": "dd766212f2254ff6584595fcb866bd7e",
+      "sha256": "e2740eea6530b7e6314af3fad132b7e16c1b3657d09b5ed677263cde791fc3c7",
+      "bytes": 8536,
+      "linhas_de_dados": 40,
+      "colunas": 6,
+      "separador": ";"
+    },
+    {
+      "arquivo": "data/bronze/contexto_externo/2026-11-18/iniciativas.csv",
+      "md5": "08b6efd0e072c72afdbebf27ee013e31",
+      "sha256": "503b4736f56ba2f5fdb8a90bcabdbc491abdd096b594acdbdfebdf74ea1df4a3",
+      "bytes": 1485,
+      "linhas_de_dados": 2,
+      "colunas": 10,
+      "separador": ";"
+    },
+    {
+      "arquivo": "data/bronze/contexto_externo/2026-11-18/lacunas.csv",
+      "md5": "093c17c170f6914180854c9b5cf3f43a",
+      "sha256": "27585cbb4d684769e35350d833e68ed764dbaa6e6003c409c66268e298414035",
+      "bytes": 1259,
+      "linhas_de_dados": 8,
+      "colunas": 5,
+      "separador": ";"
+    },
+    {
+      "arquivo": "data/bronze/contexto_externo/2026-11-18/pontos_externos.csv",
+      "md5": "172e88c7cad1d88dec6734cc489dacd6",
+      "sha256": "4953c0afb8265cd12841bb5f37a1bcb943e3ec405169f5ad8e4e8db619b1422b",
+      "bytes": 225,
+      "linhas_de_dados": 1,
+      "colunas": 8,
+      "separador": ";"
+    },
+    {
+      "arquivo": "data/bronze/contexto_externo/2026-11-18/programas.csv",
+      "md5": "1a337afd9cc5ae84e1af1f59eb7a556e",
+      "sha256": "c68dc061a339ddce08515896d794493e802bd5c1adaca10bcdec9b9cb2374d14",
+      "bytes": 1457,
+      "linhas_de_dados": 6,
+      "colunas": 9,
+      "separador": ";"
+    }
+  ],
+  "codificacao": "utf-8",
+  "acesso": "pipeline (notebook 29)",
+  "dados_pessoais": "nenhum",
+  "observacao": "São números e textos de fonte externa: não são dados abertos nem saem do pipeline. Cada linha cita a fonte (fontes.csv)."
+}

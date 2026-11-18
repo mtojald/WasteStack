@@ -5,6 +5,7 @@ v5 (padrão, "Caderno cívico"): a raiz abre o relatório com os 10 blocos; o pe
 (abre a impressão do navegador) e as fontes técnicas, o Cidadão não; o índice leva ao bloco; o controle de
 eficiência recalcula o valor. v2 (/recife/v2.html): login com validação e acesso de demonstração.
 v1 (/recife/v1.html): navega entre as abas.
+Página 2 (/recife/destino.html): abre com os blocos, filtra os destinos e esconde do cidadão o que é só do gestor.
 
 Uso (com o servidor já rodando em outro terminal):
     python tests/e2e_interface.py http://127.0.0.1:8156
@@ -114,6 +115,20 @@ with sync_playwright() as p:
         page.get_by_role("button", name=aba, exact=True).first.click()
         page.wait_for_timeout(250)
         ok(titulo in page.inner_text("main"), f"v1: aba {aba}")
+
+    # 5. Página 2 — para onde vai o lixo (dados de /api/pagina-destino, notebook 29)
+    page.goto(URL + "/recife/destino.html")
+    page.wait_for_selector("#destino")
+    corpo = page.inner_text("main")
+    ok("bairros, com" in corpo and "Fontes" in page.inner_text("body"), "página 2: abre com os blocos e as fontes")
+    page.get_by_role("button", name="Não encontrado", exact=False).first.click()
+    page.wait_for_timeout(250)
+    ok(page.locator("text=Destino não encontrado").count() >= 1, "página 2: filtro de destino")
+    ok("Sem ponto e com muito pedido" in page.inner_text("main"), "página 2: gestor vê o quadro de entulho por bairro")
+    page.get_by_role("button", name="Cidadão", exact=True).click()
+    page.wait_for_timeout(800)
+    ok("Sem ponto e com muito pedido" not in page.inner_text("main"), "página 2: cidadão não vê comparação de entulho por bairro")
+    page.screenshot(path=str(OUT / "05_pagina2.png"), full_page=True)
 
     ok(not externos, f"nenhum acesso à internet ({externos[:2]})")
     ok(not erros, f"sem erros de JavaScript ({erros[:2]})")
