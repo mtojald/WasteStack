@@ -1,5 +1,5 @@
 # WasteStack — demonstração local com Docker.
-#   docker compose up --build                  # aplicação em http://127.0.0.1:8156 (só nesta máquina)
+#   docker compose up --build                  # front Recife em Dados + API em http://127.0.0.1:8156 (só nesta máquina)
 #   docker compose --profile pipeline run --rm pipeline   # refaz Bronze -> Silver -> Gold -> validação
 #   docker compose --profile testes run --rm testes       # testes da API
 # As pastas data/ e notebooks/ do repositório são montadas: o que o pipeline gera fica no seu computador.

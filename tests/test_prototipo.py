@@ -1,9 +1,10 @@
-"""Protótipo "Recife em Dados" (design da equipe): servido localmente e com números iguais aos do pipeline.
+"""Protótipos do Claude Design (histórico): servidos localmente e com números iguais aos do pipeline.
 
-Os números estão escritos no próprio design: index.html (v5, "Caderno cívico"),
-v2.html (painel único de 12/11) e v1.html (abas). Este teste formata os valores do pipeline
-(data/gold/dados_publicos_resumo.json, as tabelas Gold e as validações gravadas) e exige que cada um apareça
-no design. Se os dados mudarem e o design não, o teste falha: é o aviso para atualizar o protótipo.
+Desde 23/11/2026 a página do produto é o front da pasta web/, que pede os dados à API (ver test_front.py).
+Os protótipos continuam em /recife/ como referência visual, com os números escritos no próprio HTML:
+index.html (v5, "Caderno cívico"), v2.html (painel único de 12/11) e v1.html (abas). Este teste formata os
+valores do pipeline e exige que cada um apareça no protótipo. Se os dados mudarem, o protótipo fica para trás
+de propósito (é histórico): aí estes testes podem ser aposentados, porque o front novo já se atualiza sozinho.
 """
 import json
 import re
@@ -70,9 +71,9 @@ def esperados_v5(t):
     c, m, co, d, f, cb, terr = (t[k] for k in ("central156", "morros", "coleta", "descarte", "feiras", "cobertura", "territorio"))
     fila, cat, med = c["fila_drenagem"], c["por_categoria"], c["mediana_dias"]
     vu, vl, vdc = _json(GOLD, "validacao_fonte_unica"), _json(SILVER, "validacao_localizacao_156"), _json(SILVER, "validacao_defesa_civil")
-    gerado = pd.Timestamp(json.loads((GOLD / "dados_publicos_resumo.json").read_text(encoding="utf-8"))["gerado_em"])
+    # a data "Dados gerados em" do protótipo ficou congelada em 12/11/2026 (histórico); o front novo mostra a data do resumo
     e = [
-        f"Dados gerados em {gerado:%d/%m/%Y}", f"recebeu {br(c['recorte'])} chamados", f"{terr['bairros']} bairros",
+        f"recebeu {br(c['recorte'])} chamados", f"{terr['bairros']} bairros",
         f"{br(terr['populacao'])} moradores", f"{br(terr['hexagonos'])} hexágonos", f"{br(c['total'])} demandas no 156",
         f"a drenagem espera {med['drenagem']:.0f} dias", f"{round(med['drenagem'] / med['lixo'])}× o lixo",
         f"havia {br(fila['abertos'] + fila['parados'])} pedidos", f"{br(fila['parados'])} ({round(100 * fila['parados'] / (fila['abertos'] + fila['parados']))}%)",
@@ -181,7 +182,10 @@ def test_versao_com_abas_tambem_confere(api):
 
 def test_prototipo_servido_e_sem_dependencia_externa(api):
     r = api.get("/", follow_redirects=False)
-    assert r.status_code in (302, 307) and r.headers["location"] == "/recife/"
+    if (RAIZ / "web" / "dist" / "index.html").exists():
+        assert r.status_code == 200 and '<div id="raiz">' in r.text   # a raiz é o front novo (test_front.py)
+    else:
+        assert r.status_code in (302, 307) and r.headers["location"] == "/recife/"   # sem build, abre o protótipo
     assert api.get("/recife/").headers.get("cache-control") == "no-cache"  # sem design antigo guardado no navegador
     assert "Recife em Dados" in api.get("/recife/").text
     assert api.get("/recife/v1.html").status_code == 200 and api.get("/recife/v2.html").status_code == 200

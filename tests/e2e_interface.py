@@ -1,13 +1,13 @@
-"""Teste de ponta a ponta pela INTERFACE (Chrome sem tela) do protótipo "Recife em Dados".
+"""Teste de ponta a ponta pela INTERFACE (Chrome sem tela) do WasteStack.
 
-Confere: o protótipo abre sem acessar a internet (React, fontes e estilos locais), sem erros de JavaScript.
-v5 (padrão, "Caderno cívico"): a raiz abre o relatório com os 10 blocos; o perfil Gestor vê "Exportar relatório"
-(abre a impressão do navegador) e as fontes técnicas, o Cidadão não; o índice leva ao bloco; o controle de
-eficiência recalcula o valor. v2 (/recife/v2.html): login com validação e acesso de demonstração.
-v1 (/recife/v1.html): navega entre as abas.
-Página 2 (/recife/destino.html): abre com os blocos, filtra os destinos e esconde do cidadão o que é só do gestor.
+Confere, sem acesso à internet e sem erros de JavaScript:
+1. Front "Recife em Dados" (raiz /, pasta web/): monta a página só com /api/dados-publicos (o teste troca um número
+   na resposta da API e confere que a tela muda), 10 blocos, fontes locais, perfil Gestor com "Exportar relatório"
+   e fontes técnicas, perfil Cidadão sem elas, simulador de eficiência, índice e mapa por RPA com troca de medida.
+2. Protótipos do Claude Design (histórico): /recife/ (v5), /recife/v2.html (login) e /recife/v1.html (abas).
+3. Página 2 (/recife/destino.html): blocos, filtro de destino e o que é só do gestor.
 
-Uso (com o servidor já rodando em outro terminal):
+Uso (com o servidor já rodando em outro terminal e o front montado com "npm run build" na pasta web/):
     python tests/e2e_interface.py http://127.0.0.1:8156
 
 Requer `pip install playwright` e `python -m playwright install chromium` (ou WASTESTACK_CHROME com o caminho de um
@@ -48,11 +48,14 @@ with sync_playwright() as p:
     page.route("**/*", so_local)
     page.on("pageerror", lambda e: erros.append(str(e)))
 
-    # 1. v5 — padrão
+    # 1. Front Recife em Dados (raiz): tudo vem da API
+    pedidos_api = []
+    page.on("request", lambda r: pedidos_api.append(r.url) if "/api/dados-publicos" in r.url else None)
     page.goto(URL + "/")
     expect(page.get_by_role("heading", level=1)).to_contain_text("R$ 309,3 milhões para limpar o Recife")
     expect(page.locator("main > section")).to_have_count(10)
-    ok(page.url.endswith("/recife/"), "a raiz abre o protótipo Recife em Dados (v5)")
+    ok(not page.url.rstrip("/").endswith("/recife"), "a raiz abre o front novo (pasta web/), não o protótipo")
+    ok(any("perfil=gestor" in u for u in pedidos_api), "a página pede os dados a /api/dados-publicos")
     page.wait_for_timeout(800)
     carregadas = set(page.evaluate("[...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/[\"']/g, ''))"))
     ok({"Newsreader", "Public Sans", "IBM Plex Mono"} <= carregadas, f"fontes do design carregadas localmente ({sorted(carregadas)})")
@@ -60,35 +63,63 @@ with sync_playwright() as p:
     for trecho in ["61.790", "93,4%", "9.955", "R$ 309,3 mi", "Qual serviço demora mais", "Onde a cidade não é atendida",
                    "O relevo e a água mudam o problema", "Quem mais precisa é quem mais reclama", "Reciclável tem 106 locais",
                    "Até onde posso confiar", "Auditoria, design system e justificativa", "1% de 12.849 chamados", "430 a 487 km",
-                   "R$ 309.330.000", "R$ 208 por morador", "O que a cidade oferece para o descarte?"]:
-        ok(trecho in corpo, f"v5 mostra: {trecho}")
+                   "R$ 309.330.000", "R$ 208 por morador", "O que a cidade oferece para o descarte?", "RPAs 4 a 6"]:
+        ok(trecho in corpo, f"front mostra: {trecho}")
     ok(page.get_by_role("button", name="Exportar relatório").is_visible(), "gestor tem o botão Exportar relatório")
-    ok("Fonte · notebooks" in corpo, "gestor vê as fontes técnicas")
+    ok(corpo.count("Fonte · ") >= 12, "gestor vê as fontes técnicas de cada figura")
     page.evaluate("window.print = () => { window.__impresso = true }")
     page.get_by_role("button", name="Exportar relatório").click()
     page.wait_for_timeout(300)
     ok(page.evaluate("window.__impresso === true"), "Exportar relatório abre a impressão do navegador (salvar em PDF)")
-    page.screenshot(path=str(OUT / "01_v5_gestor.png"), full_page=True)
+    page.screenshot(path=str(OUT / "01_front_gestor.png"), full_page=True)
     page.get_by_role("button", name="Simular eficiência").click()
     page.wait_for_function("Math.abs(document.getElementById('orcamento').getBoundingClientRect().top - 96) < 10")
     orcamento = page.locator("#orcamento")
     for pct, valor in [("1", "R$ 3,1 mi"), ("5", "R$ 15,5 mi"), ("10", "R$ 30,9 mi"), ("15", "R$ 46,4 mi")]:
-        orcamento.locator("#eff").fill(pct)
+        orcamento.locator("#eficiencia").fill(pct)
         expect(orcamento.get_by_text(valor, exact=True)).to_be_visible()
     orcamento.get_by_role("button", name="pedidos de drenagem parados").click()
     page.wait_for_function("Math.abs(document.getElementById('atendimento').getBoundingClientRect().top - 96) < 10")
     page.locator("a:visible", has_text="Território e RPAs").first.click()
     page.wait_for_function("Math.abs(document.getElementById('territorio').getBoundingClientRect().top - 96) < 10")
     ok(True, "simulador, atalhos do orçamento e índice funcionam")
+    territorio = page.locator("#territorio")
+    ok(territorio.locator("path.mapa-rpa").count() == 6, "mapa desenha as 6 RPAs com os contornos vindos da API")
+    ok("RPA 3 · Noroeste" in territorio.inner_text(), "mapa abre na RPA com a maior lacuna de rede")
+    territorio.get_by_role("button", name="Pedidos localizados", exact=True).click()
+    page.wait_for_timeout(200)
+    ok("2.521" in territorio.inner_text(), "trocar a medida muda os valores do mapa")
 
-    # 2. v5 — cidadão
+    # 1b. Prova de que não há número fixo: a mesma página com um valor trocado na resposta da API
+    def api_trocada(rota):
+        resposta = rota.fetch()
+        dados = resposta.json()
+        dados["temas"]["orcamento"]["limpeza_valor"] = 400_000_000
+        dados["temas"]["central156"]["recorte"] = 70_000
+        rota.fulfill(response=resposta, json=dados)
+    page.route("**/api/dados-publicos*", api_trocada)
+    page.goto(URL + "/")
+    expect(page.get_by_role("heading", level=1)).to_contain_text("R$ 400,0 milhões para limpar o Recife")
+    corpo = page.inner_text("body")
+    ok("R$ 400.000.000" in corpo and "recebeu 70.000 chamados" in corpo and "R$ 309,3" not in corpo,
+       "com a API alterada, a página mostra os números novos (nada fixo no front)")
+    page.unroute("**/api/dados-publicos*", api_trocada)
+
+    # 2. Front — cidadão
+    page.goto(URL + "/")
+    page.wait_for_selector("#pulso")
     page.get_by_role("button", name="Cidadão").click()
-    page.wait_for_timeout(500)
+    page.wait_for_timeout(800)
     corpo = page.inner_text("body")
     ok("61.790" in corpo and "Até onde posso confiar" in corpo, "cidadão vê os mesmos achados")
     ok(page.get_by_role("button", name="Exportar relatório").count() == 0, "cidadão não tem exportação")
-    ok("Fonte · notebooks" not in corpo, "cidadão não vê as referências técnicas")
-    page.screenshot(path=str(OUT / "02_v5_cidadao.png"), full_page=True)
+    ok("Fonte · " not in corpo and "NOTEBOOKS" not in corpo.upper().split("APÊNDICE")[0], "cidadão não vê as referências técnicas")
+    page.screenshot(path=str(OUT / "02_front_cidadao.png"), full_page=True)
+
+    # 2b. Protótipo v5 do Claude Design (histórico, números fixos no HTML)
+    page.goto(URL + "/recife/")
+    expect(page.get_by_role("heading", level=1)).to_contain_text("R$ 309,3 milhões para limpar o Recife")
+    ok(True, "protótipo v5 continua em /recife/ como referência")
 
     # 3. v2 — painel com login (versão de 12/11)
     page.goto(URL + "/recife/v2.html")
@@ -135,4 +166,4 @@ with sync_playwright() as p:
     nav.close()
 
 Path(OUT / "resultado.json").write_text(json.dumps({"aprovado": True, "passos": log}, ensure_ascii=False, indent=1), encoding="utf-8")
-print("PROTÓTIPO APROVADO")
+print("INTERFACE APROVADA")

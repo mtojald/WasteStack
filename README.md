@@ -2,7 +2,15 @@
 
 Projeto da startup WasteStack (Grupo 9).
 
-**MVP atual: "Recife em Dados" v5 (16/11/2026)**, um relatório de uma página, em 10 blocos, sobre o que os dados públicos dizem da limpeza da cidade. O perfil **Gestor** ou **Cidadão** é escolhido no topo da página: o gestor vê as fontes técnicas de cada figura e o botão **Exportar relatório** (abre a impressão do navegador, para salvar em PDF). O visual é o design da equipe (Claude Design, sistema "Caderno cívico"), com as correções de dados descritas abaixo. Os números vêm do pipeline Bronze → Silver → Gold, e um teste confere cada número escrito no design. As versões anteriores do design continuam em `/recife/v2.html` (painel com login de demonstração, 12/11) e `/recife/v1.html` (abas).
+**MVP atual: "Recife em Dados"**, um relatório de uma página, em 10 blocos, sobre o que os dados públicos dizem da limpeza da cidade. O perfil **Gestor** ou **Cidadão** é escolhido no topo da página: o gestor vê as fontes técnicas de cada figura e o botão **Exportar relatório** (abre a impressão do navegador, para salvar em PDF).
+
+Desde 23/11/2026 a página é um **front próprio** (pasta `web/`, React + Vite) que monta tudo com os dados da **API em FastAPI** (`/api/dados-publicos`):
+
+```
+notebooks (Bronze → Silver → Gold) → data/gold/dados_publicos_resumo.json (notebook 28) → FastAPI → front (web/)
+```
+
+Nenhum número está escrito no front: rodar o pipeline de novo muda a página, sem reiniciar o servidor. O visual segue o protótipo da equipe no Claude Design (sistema "Caderno cívico"), que continua em `/recife/` como referência, junto com as versões anteriores `/recife/v2.html` (painel com login de demonstração, 12/11) e `/recife/v1.html` (abas).
 
 Os dados abertos do Recife (Central 156, Área urbana, Faixas Marginais, CIS, Defesa Civil, coleta, descarte, feiras, LOA) e o Censo 2022 são a base. Registros e chamados não são toneladas de lixo; cada achado traz fonte, período e ressalvas.
 
@@ -19,7 +27,7 @@ cd WasteStack
 
 ### Dados necessários na primeira vez
 
-O servidor precisa dos arquivos Parquet da pasta `data/gold/` e do resumo `data/gold/dados_publicos_resumo.json` para a página e a API. O Git traz apenas o marcador dessa pasta. Peça à equipe, pelo canal interno, uma cópia da pasta Gold já preparada e coloque os arquivos em `data/gold/`.
+O servidor precisa dos arquivos Parquet da pasta `data/gold/` e do resumo `data/gold/dados_publicos_resumo.json` para a página e a API. O resumo de 23/11/2026 em diante traz também os recortes e os contornos do mapa que o front usa; uma cópia antiga dele precisa ser refeita com `pipeline/executar.py 28`. O Git traz apenas o marcador dessa pasta. Peça à equipe, pelo canal interno, uma cópia da pasta Gold já preparada e coloque os arquivos em `data/gold/`.
 
 Se você for gerar a Gold a partir das fontes, siga o [passo do pipeline](#pipeline-de-dados) antes de iniciar o servidor. A execução completa também precisa dos insumos restritos do catálogo, que ficam fora do Git.
 
@@ -34,7 +42,7 @@ docker compose ps
 
 Abra o [Recife em Dados](http://127.0.0.1:8156/) quando o serviço `app` estiver pronto. Se o container estiver reiniciando ou a página demorar a abrir, veja a saída de `docker compose logs --tail 50 app`. Uma mensagem de arquivo Parquet ausente indica que falta preparar ou copiar a pasta Gold.
 
-O Docker usa as pastas `data/` e `config/` da pasta do projeto e disponibiliza o app em `127.0.0.1:8156`. Para parar, use `docker compose down`. Os arquivos locais em `data/` continuam no computador.
+O Docker monta o front (pasta `web/`) sozinho, num primeiro estágio com Node, e usa as pastas `data/` e `config/` da pasta do projeto. O app fica em `127.0.0.1:8156`. Para parar, use `docker compose down`. Os arquivos locais em `data/` continuam no computador.
 
 Depois de um `git pull` que altere o código, rode de novo `docker compose up -d --build app`. Se o download das dependências falhar por tempo limite, tente a montagem novamente. Se você já tiver a imagem `wastestack:local` correspondente ao código atual, pode iniciar com `docker compose up -d --no-build --pull never app`.
 
@@ -55,13 +63,26 @@ Depois de preparar os dados Gold, inicie o servidor:
 
 Espere aparecer o endereço e abra o [Recife em Dados](http://127.0.0.1:8156/). Se o Docker estiver usando a mesma porta, pare-o antes de iniciar o servidor pelo Python.
 
+O front precisa estar montado (pasta `web/dist/`, fora do Git). Sem ele, a raiz abre o protótipo do Claude Design e o servidor avisa no terminal. Para montar, com o [Node.js 22 LTS](https://nodejs.org) instalado:
+
+```powershell
+cd web
+npm ci
+npm run build
+cd ..
+```
+
+### Mexendo no front
+
+Com o servidor rodando (Opção 2), rode `npm run dev` dentro de `web/` e abra http://127.0.0.1:5173. O Vite recarrega a página a cada mudança no código e repassa as chamadas `/api` para o FastAPI. Cada bloco da página é um arquivo em `web/src/blocos/`; os dados chegam por `web/src/api.js`; contas que mais de um bloco usa ficam em `web/src/derivar.js`. Número novo na tela começa no pipeline (`src/wastestack/dados_publicos.py`, notebook 28), nunca no front.
+
 ## Sequência curta para revisar
 
-1. Abra http://127.0.0.1:8156. A página abre no perfil **Gestor** (botões **Gestor** e **Cidadão** no topo).
+1. Abra http://127.0.0.1:8156. A página abre no perfil **Gestor** (botões **Gestor** e **Cidadão** no topo). Os dados vêm de http://127.0.0.1:8156/api/dados-publicos (a documentação da API fica em `/api/docs`).
 2. Percorra os 10 blocos pelo índice da esquerda: pulso da cidade, orçamento e custo, atendimento, recorrência, território e RPAs, morro/rio/encosta, carência × reclamação, descarte e redes, **Leia com cuidado** e o apêndice da equipe.
 3. O gestor vê **Exportar relatório** e a fonte de cada figura ("Fonte · notebooks …").
 4. Clique em **Cidadão**: a mesma página, sem exportação e sem as fontes técnicas.
-5. Versões anteriores do design: http://127.0.0.1:8156/recife/v2.html (painel com login de demonstração) e http://127.0.0.1:8156/recife/v1.html (abas).
+5. Protótipos do design (histórico, números fixos no HTML): http://127.0.0.1:8156/recife/ (v5), http://127.0.0.1:8156/recife/v2.html (painel com login de demonstração) e http://127.0.0.1:8156/recife/v1.html (abas).
 6. **Página 2 · Para onde vai o lixo** (botão no topo ou http://127.0.0.1:8156/recife/destino.html): para onde vai cada tipo de lixo, programas de descarte fora das listas abertas, bairros sem ponto público de descarte (mapa), o 156 nas categorias de Nova York, o teste da prefeitura (Saíra), o projeto da Fundação Ellen MacArthur, outras cidades, o que falta saber e as fontes. Número de fonte externa traz o selo "fonte externa". Os dados vêm de `/api/pagina-destino` (notebook 29).
 
 ### Chave da API de mapas (opcional)
@@ -92,7 +113,7 @@ Se estiver usando Python no Windows, rode depois de instalar as dependências:
 .\.venv\Scripts\python.exe pipeline\executar.py
 ```
 
-O pipeline atualiza as saídas gravadas nos notebooks e gera `data/silver/`, `data/gold/` e `data/validacao/`. O notebook 28 gera `data/gold/dados_publicos_resumo.json`. Para refazer só o resumo e a validação pelo Python, use `.\.venv\Scripts\python.exe pipeline\executar.py 28 90` depois que as etapas anteriores estiverem prontas. Se o servidor já estiver rodando, reinicie-o para carregar os dados atualizados.
+O pipeline atualiza as saídas gravadas nos notebooks e gera `data/silver/`, `data/gold/` e `data/validacao/`. O notebook 28 gera `data/gold/dados_publicos_resumo.json`, que é tudo o que a página 1 mostra (a página relê o arquivo sozinha). Para refazer só o resumo e a validação pelo Python, use `.\.venv\Scripts\python.exe pipeline\executar.py 28 90` depois que as etapas anteriores estiverem prontas. Se o servidor já estiver rodando, reinicie-o para carregar os dados atualizados.
 
 ## Testes
 
@@ -106,7 +127,9 @@ docker compose --profile testes run --rm --build testes
 .\.venv\Scripts\python.exe -m pytest tests
 ```
 
-O teste de ponta a ponta é opcional. Com o servidor rodando, instale o Playwright pelo `requirements.txt` e rode:
+`tests/test_front.py` confere que a API entrega cada recorte da página igual à tabela Gold de origem, que o front não tem número escrito à mão e que os textos fixos de interpretação continuam verdadeiros com os dados atuais.
+
+O teste de ponta a ponta é opcional. Ele também troca um número na resposta da API e confere que a página muda. Com o servidor rodando e o front montado, instale o Playwright pelo `requirements.txt` e rode:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -118,9 +141,15 @@ O teste de ponta a ponta é opcional. Com o servidor rodando, instale o Playwrig
 
 ```
 WasteStack/
+├── web/                         front "Recife em Dados" (React + Vite): só lê a API
+│   ├── src/api.js               única entrada de dados (/api/dados-publicos)
+│   ├── src/blocos/              um arquivo por bloco da página (01 Pulso … 10 Apêndice)
+│   ├── src/componentes/         figura, barras, mapa das RPAs, topo e índice
+│   ├── src/estilos/             design system "Caderno cívico" e fontes locais (OFL)
+│   └── dist/                    front montado por "npm run build" (fora do Git; o FastAPI serve)
 ├── app/
-│   ├── servidor.py              API local (FastAPI); a raiz abre o protótipo
-│   └── static/recife/           protótipo "Recife em Dados" (design da equipe): index.html (v5), v2.html e v1.html (abas)
+│   ├── servidor.py              API local (FastAPI); a raiz serve o front de web/dist
+│   └── static/recife/           protótipos do Claude Design (histórico) e a página 2 (destino.html)
 │       ├── fontes-caderno-civico/  fontes do v5 (Newsreader, Public Sans, IBM Plex Mono) servidas localmente
 │       ├── _ds/…/styles.css     sistema visual Organic do v2 e v1, com as fontes Caprasimo e Figtree locais
 │       └── vendor/              React 18.3.1 e Babel 7.29.0 locais (as mesmas versões que o design pede)
@@ -142,10 +171,11 @@ O protótipo de 11/11 (reporte, confirmação, motor e painel do gestor) continu
 ## Escolhas técnicas
 
 - **Pipeline:** Python + GeoPandas + H3 + DuckDB, Parquet/GeoParquet; medidas em SIRGAS 2000 / UTM 25S (EPSG:31985).
-- **Interface:** o layout da v5 do Claude Design é servido com as fontes e bibliotecas locais.
+- **Back-end:** FastAPI (`app/servidor.py`), na mesma linguagem do pipeline: a API usa as funções de `src/wastestack/` e entrega o resumo do notebook 28, com compressão gzip.
+- **Front:** React 18 + Vite (`web/`). Gráficos e mapa em SVG feitos no próprio código, sem biblioteca de gráficos; o mapa usa os contornos das RPAs e dos bairros que a API entrega (simplificados a ~40 m). O layout segue o protótipo v5 do Claude Design.
 - **v5 (16/11/2026):** montado a partir do export standalone "Recife em Dados v5", com o orçamento na abertura e um bloco próprio para a simulação. Os números são conferidos com o pipeline (`tests/test_prototipo.py`). Correções de dado no texto do design: a base do waffle da recorrência (12.849 chamados de jan–mai/2026, não 12.267 localizados), a faixa de km de via do teste de partida (430 a 487 km, não ≈ 480 em todos), a explicação da área de lona (6,93 mi m² = todas as ações; 6,38 mi m² = só lona), o cálculo do controle de eficiência (a partir de R$ 309,33 mi) e os valores de contraste citados no apêndice. "Exportar relatório" abre a impressão do navegador.
 - **Sem serviços externos:** a página não acessa CDN, Google Fonts nem mapas de terceiros (conferido no teste da interface).
-- **Docker:** imagem `python:3.12-slim`, usuário sem privilégios, dados por volume, porta só local.
+- **Docker:** dois estágios (`node:22-slim` monta o front; `python:3.12-slim` roda a aplicação), usuário sem privilégios, dados por volume, porta só local.
 
 ## Regras de privacidade
 

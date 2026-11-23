@@ -2,9 +2,13 @@
 
     python -m app.servidor            # http://127.0.0.1:8156
 
+A raiz (/) serve o front "Recife em Dados" (pasta web/, React + Vite, montado em web/dist). O front não tem
+número escrito à mão: pede tudo a /api/dados-publicos, que entrega o resumo gerado pelo notebook 28.
+
 Persistência: SQLite em data/operacional/ (fora do Git). Dados de partida: tabelas Gold em data/gold/.
 Dois caminhos de dados, mantidos separados:
-  1. fontes públicas em LOTE (pipeline Bronze → Silver → Gold), lidas aqui só na partida;
+  1. fontes públicas em LOTE (pipeline Bronze → Silver → Gold). Os resumos das páginas são relidos quando o
+     arquivo muda (rodar o pipeline atualiza a página sem reiniciar); as tabelas do protótipo anterior, só na partida;
   2. EVENTOS do app e do gestor, gravados um a um quando chegam (não é streaming).
 """
 if __name__ == "__main__":
@@ -27,6 +31,7 @@ import h3
 import pandas as pd
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -42,6 +47,7 @@ from .regras import RegraViolada  # noqa: E402
 GOLD = Path(os.environ.get("WASTESTACK_GOLD", RAIZ / "data" / "gold"))
 OPERACIONAL = Path(os.environ.get("WASTESTACK_OPERACIONAL", RAIZ / "data" / "operacional"))
 ESTATICO = Path(__file__).parent / "static"
+WEB = Path(os.environ.get("WASTESTACK_WEB", RAIZ / "web" / "dist"))  # front montado (npm run build na pasta web/)
 H3_RES = 9
 TRAVA = threading.RLock()
 
@@ -319,8 +325,7 @@ def iniciar():
     E.dados = Dados()
     E.db = Banco(OPERACIONAL / "wastestack.db")
     E.pin_gestor = credenciais()
-    arq = GOLD / "dados_publicos_resumo.json"
-    E.resumo = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else None
+    E.resumo = None
     with E.db.transacao():
         semear()
 
@@ -433,6 +438,7 @@ async def _vida(_app):
 
 
 app = FastAPI(title="WasteStack — demonstração local", docs_url="/api/docs", openapi_url="/api/openapi.json", lifespan=_vida)
+app.add_middleware(GZipMiddleware, minimum_size=2000)  # o resumo da página (com os contornos do mapa) cai de ~95 KB para ~25 KB
 
 
 @app.middleware("http")
@@ -514,16 +520,27 @@ def entrar(e: Entrar):
     return {"token": token, "usuario": {"id": u["id"], "apelido": u["apelido"], "perfil": u["perfil"]}}
 
 
+def resumo_atual():
+    """Resumo do notebook 28, relido quando o arquivo muda (o pipeline atualiza a página sem reiniciar o servidor)."""
+    arq = GOLD / "dados_publicos_resumo.json"
+    if not arq.exists():
+        return None
+    marca = arq.stat().st_mtime_ns
+    if E.resumo is None or E.resumo[0] != marca:
+        E.resumo = (marca, json.loads(arq.read_text(encoding="utf-8")))
+    return E.resumo[1]
+
+
 @app.get("/api/dados-publicos")
 def dados_publicos(perfil: str = "cidadao"):
-    """Números da página Recife em Dados, gerados pelo notebook 28 (só agregados; a referência técnica vai só ao gestor).
+    """Todos os dados da página Recife em Dados, gerados pelo notebook 28 (só agregados).
 
-    O protótipo visual (app/static/recife/) é o design aprovado pela equipe; `tests/test_prototipo.py` confere que
-    cada número escrito nele é igual ao deste resumo.
+    O front (web/) monta a página só com esta resposta. A referência técnica (notebooks e tabelas) vai só ao gestor.
     """
-    if E.resumo is None:
+    resumo = resumo_atual()
+    if resumo is None:
         raise HTTPException(503, "Resumo ainda não gerado: rode o pipeline (notebook 28).")
-    return para_perfil(E.resumo, "gestor" if perfil == "gestor" else "cidadao")
+    return para_perfil(resumo, "gestor" if perfil == "gestor" else "cidadao")
 
 
 @app.get("/api/pagina-destino")
@@ -857,10 +874,13 @@ def _regra(_, e: RegraViolada):
 
 @app.get("/")
 def inicio():
-    """MVP atual: protótipo "Recife em Dados" v5 ("Caderno cívico", design da equipe).
+    """MVP atual: front "Recife em Dados" (pasta web/, montado em web/dist), com os dados de /api/dados-publicos.
 
-    Versões anteriores do design: /recife/v2.html (painel com login, 12/11) e /recife/v1.html (abas).
+    Se o front ainda não foi montado (npm run build), abre o protótipo do Claude Design em /recife/.
+    Protótipos do design (histórico): /recife/ (v5, números fixos no HTML), /recife/v2.html e /recife/v1.html.
     """
+    if (WEB / "index.html").exists():
+        return FileResponse(WEB / "index.html")
     return RedirectResponse("/recife/")
 
 
@@ -872,6 +892,8 @@ def prototipo_anterior():
 
 app.mount("/recife", StaticFiles(directory=ESTATICO / "recife", html=True), name="recife")
 app.mount("/static", StaticFiles(directory=ESTATICO), name="static")
+# Arquivos do front montado (JS, CSS e fontes com hash no nome). check_dir=False: o servidor sobe mesmo sem o build.
+app.mount("/assets", StaticFiles(directory=WEB / "assets", check_dir=False), name="assets")
 
 
 def main():
@@ -880,8 +902,12 @@ def main():
     iniciar()
     porta = int(os.environ.get("WASTESTACK_PORTA", "8156"))
     print(f"\nWasteStack — demonstração local em http://127.0.0.1:{porta}")
-    print(f"Protótipo Recife em Dados (v5): http://127.0.0.1:{porta}/  · perfil Gestor ou Cidadão no topo da página")
-    print(f"Versões anteriores do design: /recife/v2.html (painel com login de demonstração) e /recife/v1.html (abas)")
+    if (WEB / "index.html").exists():
+        print(f"Recife em Dados: http://127.0.0.1:{porta}/  · dados de /api/dados-publicos · perfil Gestor ou Cidadão no topo")
+    else:
+        print("AVISO: o front (web/dist) não foi montado. Rode 'npm install' e 'npm run build' na pasta web/ (ou use o Docker).")
+        print(f"Enquanto isso, a raiz abre o protótipo do Claude Design: http://127.0.0.1:{porta}/recife/")
+    print(f"Protótipos do design (histórico, números fixos no HTML): /recife/, /recife/v2.html e /recife/v1.html")
     print(f"Protótipo anterior de reporte (histórico): /prototipo-anterior · PIN do gestor: {E.pin_gestor}\n")
     # No Docker o servidor escuta em 0.0.0.0 dentro do contêiner; o docker-compose publica a porta só em 127.0.0.1.
     uvicorn.run(app, host=os.environ.get("WASTESTACK_HOST", "127.0.0.1"), port=porta, log_level="warning")

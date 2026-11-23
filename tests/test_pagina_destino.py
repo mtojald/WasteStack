@@ -82,7 +82,7 @@ def test_pagina_sem_internet_e_com_links_entre_paginas():
     html = PAGINA.read_text(encoding="utf-8")
     assert not re.search(r'<(script|link|img)[^>]+(src|href)="https?://', html)
     assert "url(http" not in html and "fonts.googleapis" not in html
-    assert "/api/pagina-destino" in html and 'href="./"' in html
+    assert "/api/pagina-destino" in html and 'href="/"' in html   # volta para o front Recife em Dados (raiz)
     assert 'href="destino.html"' in (PAGINA.parent / "index.html").read_text(encoding="utf-8")
     assert "Para onde vai o lixo" in html
 

@@ -1,5 +1,16 @@
 # WasteStack — imagem única para a aplicação local, o pipeline e os testes.
-# Os dados (data/) não entram na imagem: são montados como volume pelo docker-compose.
+# Dois estágios: o Node monta o front (pasta web/, React + Vite) e a imagem final, só com Python, serve o
+# front montado e a API (FastAPI). Os dados (data/) não entram na imagem: são montados como volume pelo docker-compose.
+
+# ---- 1. front: npm ci + vite build -> /web/dist
+FROM node:22-slim AS front
+WORKDIR /web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY web/ ./
+RUN npm run build
+
+# ---- 2. aplicação: Python + front montado
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -21,6 +32,8 @@ COPY pipeline/ pipeline/
 COPY notebooks/ notebooks/
 COPY tests/ tests/
 COPY docs/ docs/
+COPY web/src/ web/src/
+COPY --from=front /web/dist/ web/dist/
 
 # Usuário sem privilégios; data/ e notebooks/ chegam por volume.
 RUN useradd --create-home --uid 1000 wastestack && mkdir -p data && chown -R wastestack /app

@@ -9,3 +9,5 @@ Claude outputs
 .pytest_cache
 test-results
 *.log
+web/node_modules
+web/dist

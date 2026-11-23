@@ -16,6 +16,10 @@ data/gold/*
 # Só a versão limpa (sem a coluna ou com hash) entra em data/bronze/<dataset>/.
 data/bronze/_restrito/
 
+# Front (pasta web/): dependências e build são recriados com "npm ci" e "npm run build" (o Docker faz os dois)
+web/node_modules/
+web/dist/
+
 # Sistema
 .DS_Store
 Thumbs.db

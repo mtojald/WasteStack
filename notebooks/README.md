@@ -26,7 +26,7 @@ Para rodar tudo sem Jupyter: `python pipeline/executar.py` (ou `python pipeline/
 | 25_gold_motor_score | Gold | Score v0, teste de partida em períodos separados, auditoria por quartil, fila e sequência | executado e aprovado |
 | 26_gold_paineis | Gold | Painéis C3, C4, C9, C10, C11 (C7 não calculado: coordenadas das unidades novas pendentes) | executado e aprovado |
 | 27_gold_app | Gold | Contexto local, missões e exemplos simulados | executado e aprovado |
-| 28_gold_dados_publicos | Gold | Resumo por tema da página "Recife em Dados" (`dados_publicos_resumo.json`); só agregados | executado e aprovado (12/11) |
+| 28_gold_dados_publicos | Gold | Tudo o que a página "Recife em Dados" mostra (`dados_publicos_resumo.json`): números por tema, recortes por RPA, regime, quartil e critério do teste de partida, referência técnica de cada figura e contornos simplificados das RPAs e dos bairros. A API entrega este arquivo e o front (`web/`) monta a página só com ele; só agregados | executado e aprovado (12/11); ampliado e reexecutado (23/11) |
 | 29_gold_pagina_destino | Gold | Página 2 (`pagina_destino_resumo.json`): destino por tipo de lixo, programas de descarte, bairros sem ponto, 156 × categorias de Nova York, iniciativas e outras cidades. Junta a Silver com as fontes externas do Bronze `contexto_externo/2026-11-18/` (cada linha com fonte) | executado e aprovado (18/11) |
 | 90_validacao_integrada | — | 105 verificações de dados + 17 testes (API, regras e protótipo) | executado e aprovado |
 

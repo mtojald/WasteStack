@@ -288,7 +288,10 @@ def preparar_defesa_civil():
               "pct_regional_morro": float(100 * out.regional_morro.mean()), "por_grupo": out.grupo.value_counts().to_dict(),
               "alagamento_registros": int(out.grupo.eq("alagamento").sum()),
               "dias_com_alagamento": int(out[out.grupo.eq("alagamento")].data.dt.date.nunique()),
-              "area_lona_m2": float(out.area_lona_m2.sum()), "pct_grau_preenchido": float(100 * out.grau_risco.notna().mean()),
+              "area_lona_m2": float(out.area_lona_m2.sum()),
+              # área só das ações rotuladas como lona (a medida acima inclui ações com área e outro rótulo)
+              "area_so_lona_m2": float(out.loc[out.grupo.eq("lona"), "area_lona_m2"].sum()),
+              "pct_grau_preenchido": float(100 * out.grau_risco.notna().mean()),
               "ruas_r4": int(out[out.grau_risco.eq("R4")].groupby(["bairro_chave", "logradouro_norm"]).ngroups),
               "arquivo_2025": "1 registro (data de dez/2024): não representa cobertura de 2025"}
     json_salvar(SILVER / "validacao_defesa_civil.json", resumo)
