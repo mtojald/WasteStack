@@ -10,3 +10,5 @@ createRoot(document.getElementById('raiz')).render(
     <App />
   </StrictMode>
 );
+import './estilos/caderno.css';
+import './estilos/entrar.css';

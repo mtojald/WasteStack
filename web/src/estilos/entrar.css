@@ -1,0 +1,126 @@
+/* Tela de entrada (/entrar) e conta no topo. Mesmo design "Caderno cívico": papel, tinta, mangue e barro,
+   rubricas em mono, títulos em serifa, fios finos e cantos de 4–6 px, sem sombra.
+   Contrastes medidos (WCAG 2.2 AA): papel no mangue-900 11:1 · lema 8,7:1 · setas barro-300 no mangue-900 6:1 ·
+   barro-500 no papel 3,9:1 (gráfico) · borda dos campos 4,6:1 · dica 5,2:1 · erro 6:1 · botão principal 12,3:1. */
+
+/* ------------------------------------------------------------ logo */
+.logo { display: inline-block; line-height: 0; flex: none; }
+.logo svg { width: 100%; height: auto; display: block; }
+.logo .logo-pilha { fill: var(--mangue-900); }
+.logo .logo-setas { fill: var(--barro-500); }
+.logo--escuro .logo-pilha { fill: var(--papel); }
+.logo--escuro .logo-setas { fill: var(--barro-300); }
+
+/* ------------------------------------------------------------ estrutura em duas colunas */
+.entrada { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); background: var(--papel); }
+
+.entrada-marca {
+  background: var(--mangue-900); color: var(--papel);
+  border-top: 5px solid var(--barro-500);
+  padding: clamp(28px, 5vw, 72px);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+  position: sticky; top: 0; height: 100vh; overflow: auto;   /* a marca fica no lugar enquanto o formulário rola */
+}
+.entrada-marca .rubrica { color: var(--mangue-300); margin: 0; }
+.entrada-identidade { display: grid; gap: 28px; align-content: center; }
+.entrada-logo { width: clamp(150px, 17vw, 230px); }
+.entrada-nome { font: 500 clamp(46px, 5.4vw, 80px)/1 var(--serif); letter-spacing: -.04em; margin: 0; }
+.entrada-lema { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.45; color: var(--mangue-texto); max-width: 30ch; margin: 16px 0 0; }
+.entrada-rodape { font: 12px/1.6 var(--mono); color: var(--mangue-300); max-width: 46ch; margin: 0; border-top: 1px solid rgba(246, 242, 234, .18); padding-top: 16px; }
+.entrada-rodape b { font-weight: 500; color: var(--papel); }
+
+.entrada-area { display: flex; align-items: center; justify-content: center; padding: clamp(28px, 6vw, 80px) clamp(16px, 5vw, 72px); }
+.entrada-cartao { width: min(440px, 100%); }
+.entrada-cartao .rubrica { margin: 0; }
+.entrada-cartao h1 { font: 500 clamp(36px, 4vw, 48px)/1.05 var(--serif); letter-spacing: -.03em; margin: 10px 0 8px; }
+.entrada-cartao h1:focus { outline: none; }
+.entrada-sub { color: var(--texto-apoio); margin: 0 0 24px; }
+
+/* ------------------------------------------------------------ escolha do perfil (rádios em forma de cartão) */
+.perfis { border: 0; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.perfis legend { font: 600 12px var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--mangue-700); padding: 0; margin-bottom: 10px; }
+.perfil-opcao { position: relative; display: flex; }
+.perfil-opcao input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.perfil-opcao label {
+  flex: 1; display: grid; gap: 6px; align-content: start; cursor: pointer;
+  padding: 14px 15px; min-height: 44px;
+  border: 1px solid #7A7062; border-radius: 6px; background: var(--papel-claro);
+}
+.perfil-opcao label:hover { border-color: var(--mangue-700); }
+.perfil-nome { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; }
+.perfil-nome i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #7A7062; background: var(--papel-claro); flex: none; display: grid; place-items: center; }
+.perfil-desc { font-size: 13px; line-height: 1.4; color: var(--texto-apoio); }
+.perfil-opcao input:checked + label { border: 2px solid var(--mangue-700); padding: 13px 14px; background: #fff; }
+.perfil-opcao input:checked + label .perfil-nome { color: var(--mangue-900); }
+.perfil-opcao input:checked + label .perfil-nome i { border-color: var(--mangue-700); background: var(--mangue-700); }
+.perfil-opcao input:checked + label .perfil-nome i::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.perfil-opcao input:focus-visible + label { outline: 2px solid var(--barro-500); outline-offset: 2px; }
+
+/* ------------------------------------------------------------ campos */
+.campo { display: grid; gap: 6px; margin-bottom: 16px; }
+.campo label { font-weight: 600; font-size: 14px; }
+.campo .opcional { font-weight: 400; color: var(--tinta-suave); }
+.campo input {
+  font: 16px var(--sans); color: var(--tinta); width: 100%; min-height: 46px; padding: 10px 12px;
+  border: 1px solid #7A7062; border-radius: 4px; background: var(--papel-claro);
+}
+.campo input:focus { outline: 2px solid var(--mangue-700); outline-offset: 0; border-color: var(--mangue-700); }
+.campo small { font-size: 13px; color: var(--tinta-suave); }
+.campo--erro input { border-color: var(--barro-700); border-width: 2px; padding: 9px 11px; }
+.campo-erro { color: var(--barro-900) !important; font-weight: 600; display: flex; gap: 6px; align-items: baseline; }
+.campo-erro span { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--barro-700); color: #fff; font-size: 11px; flex: none; }
+.senha { position: relative; }
+.senha input { padding-right: 92px; }
+.campo--erro .senha input { padding-right: 91px; }
+.senha-mostrar {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  min-height: 38px; min-width: 76px; padding: 0 10px; border: 0; border-radius: 3px; background: transparent;
+  font: 600 13px var(--sans); color: var(--mangue-900); cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+.senha-mostrar:hover { background: var(--areia); }
+
+/* ------------------------------------------------------------ mensagens e ações */
+.entrada-erro { background: #F2DFD2; border-left: 4px solid var(--barro-700); color: var(--barro-900); padding: 12px 14px; margin: 4px 0 16px; border-radius: 0 4px 4px 0; }
+.entrada-erro p { margin: 0; font-weight: 600; }
+.entrada-erro button { margin-top: 10px; min-height: 40px; padding: 0 14px; border: 1px solid var(--barro-700); border-radius: 4px; background: #fff; color: var(--barro-900); font: 600 14px var(--sans); cursor: pointer; }
+.entrada-aviso { background: var(--papel-claro); border-left: 4px solid var(--mangue-700); padding: 12px 14px; margin: 0 0 20px; color: var(--mangue-900); }
+
+.entrada-principal {
+  width: 100%; min-height: 50px; margin-top: 4px; border: 0; border-radius: 4px;
+  background: var(--mangue-900); color: #fff; font: 600 16px var(--sans); cursor: pointer;
+}
+.entrada-principal:hover { background: var(--mangue-700); }
+.entrada-principal:disabled { opacity: .75; cursor: progress; }
+
+.entrada-troca { margin: 20px 0 0; text-align: center; color: var(--texto-apoio); font-size: 15px; }
+.entrada-troca button { border: 0; background: none; padding: 10px 4px; min-height: 44px; font: 600 15px var(--sans); color: var(--mangue-900); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.entrada-troca button:hover { color: var(--mangue-700); }
+.entrada-nota { margin: 24px 0 0; padding-top: 14px; border-top: 1px solid var(--fio); font: 11.5px/1.6 var(--mono); color: var(--tinta-suave); }
+
+.carregando-acesso { min-height: 100vh; display: grid; place-items: center; margin: 0; font: 13px var(--mono); color: var(--tinta-suave); }
+
+/* ------------------------------------------------------------ conta no topo das páginas */
+.assinatura .assinatura-logo { width: 38px; font: inherit; }
+.usuario { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--texto-apoio); }
+.usuario-selo { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mangue-900); border: 1px solid var(--mangue-700); border-radius: 3px; padding: 3px 7px; background: var(--papel); }
+.usuario-nome { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sair { border: 1px solid #7A7062; color: var(--tinta); padding: 10px 15px; border-radius: 4px; font: 600 14px var(--sans); background: transparent; cursor: pointer; }
+.sair:hover { border-color: var(--tinta); background: var(--papel); }
+
+/* ------------------------------------------------------------ celular */
+@media (max-width: 760px) {
+  .entrada { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .entrada-marca { padding: 16px; gap: 0; position: static; height: auto; }
+  .entrada-marca > .rubrica, .entrada-rodape, .entrada-lema { display: none; }
+  .entrada-identidade { grid-template-columns: auto 1fr; align-items: center; gap: 14px; }
+  .entrada-logo { width: 54px; }
+  .entrada-nome { font-size: 32px; }
+  .entrada-area { align-items: flex-start; padding-top: 28px; }
+  .usuario-nome { display: none; }
+}
+@media (max-width: 400px) {
+  .perfis { grid-template-columns: 1fr; }
+}
+@media print {
+  .sair, .usuario { display: none; }
+}

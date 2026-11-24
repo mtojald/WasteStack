@@ -2,7 +2,7 @@
 
 Projeto da startup WasteStack (Grupo 9).
 
-**MVP atual: "Recife em Dados"**, um relatório de uma página, em 10 blocos, sobre o que os dados públicos dizem da limpeza da cidade. O perfil **Gestor** ou **Cidadão** é escolhido no topo da página: o gestor vê as fontes técnicas de cada figura e o botão **Exportar relatório** (abre a impressão do navegador, para salvar em PDF).
+**MVP atual: "Recife em Dados"**, um relatório de uma página, em 10 blocos, sobre o que os dados públicos dizem da limpeza da cidade. A pessoa entra pela tela **/entrar**, escolhendo **Cidadão** ou **Gestor**, e cai na página do seu perfil (não há troca de perfil dentro da página): o gestor vê as fontes técnicas de cada figura e o botão **Exportar relatório** (abre a impressão do navegador, para salvar em PDF).
 
 Desde 23/11/2026 a página é um **front próprio** (pasta `web/`, React + Vite) que monta tudo com os dados da **API em FastAPI** (`/api/dados-publicos`):
 
@@ -78,10 +78,10 @@ Com o servidor rodando (Opção 2), rode `npm run dev` dentro de `web/` e abra h
 
 ## Sequência curta para revisar
 
-1. Abra http://127.0.0.1:8156. A página abre no perfil **Gestor** (botões **Gestor** e **Cidadão** no topo). Os dados vêm de http://127.0.0.1:8156/api/dados-publicos (a documentação da API fica em `/api/docs`).
+1. Abra http://127.0.0.1:8156/entrar e crie uma conta de teste em **Criar conta de teste** (qualquer e-mail e uma senha de 8+ caracteres), marcando **Cidadão** ou **Gestor**. As contas ficam só no banco local (`data/operacional/`, fora do Git) e a senha é guardada como hash PBKDF2. Sem login, as páginas mandam para `/entrar`; o botão **Sair** fica no topo. Os dados vêm de http://127.0.0.1:8156/api/dados-publicos (a documentação da API fica em `/api/docs`).
 2. Percorra os 10 blocos pelo índice da esquerda: pulso da cidade, orçamento e custo, atendimento, recorrência, território e RPAs, morro/rio/encosta, carência × reclamação, descarte e redes, **Leia com cuidado** e o apêndice da equipe.
 3. O gestor vê **Exportar relatório** e a fonte de cada figura ("Fonte · notebooks …").
-4. Clique em **Cidadão**: a mesma página, sem exportação e sem as fontes técnicas.
+4. Clique em **Sair** e entre com uma conta de **Cidadão**: a mesma página, sem exportação e sem as fontes técnicas. A visão de gestor da API (`?perfil=gestor`) só responde com sessão de gestor.
 5. Protótipos do design (histórico, números fixos no HTML): http://127.0.0.1:8156/recife/ (v5), http://127.0.0.1:8156/recife/v2.html (painel com login de demonstração) e http://127.0.0.1:8156/recife/v1.html (abas).
 6. **Página 2 · Para onde vai o lixo** (botão no topo ou http://127.0.0.1:8156/recife/destino.html): para onde vai cada tipo de lixo, programas de descarte fora das listas abertas, bairros sem ponto público de descarte (mapa), o 156 nas categorias de Nova York, o teste da prefeitura (Saíra), o projeto da Fundação Ellen MacArthur, outras cidades, o que falta saber e as fontes. Número de fonte externa traz o selo "fonte externa". Os dados vêm de `/api/pagina-destino` (notebook 29).
 

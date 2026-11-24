@@ -52,7 +52,7 @@ def texto(arq):
 
 
 def test_numeros_do_prototipo_conferem_com_o_pipeline(api):
-    t = api.get("/api/dados-publicos?perfil=gestor").json()["temas"]
+    t = api.get("/api/dados-publicos?perfil=gestor", headers=api.gestor()).json()["temas"]
     pagina = texto("v2.html")
     faltando = [e for e in esperados_v2(t) if e not in pagina]
     assert not faltando, f"números do design diferentes dos dados (atualize o protótipo): {faltando}"
@@ -152,7 +152,7 @@ def esperados_v5_tabelas():
 
 
 def test_v5_numeros_conferem_com_o_pipeline(api):
-    t = api.get("/api/dados-publicos?perfil=gestor").json()["temas"]
+    t = api.get("/api/dados-publicos?perfil=gestor", headers=api.gestor()).json()["temas"]
     pagina = texto("index.html") + (RECIFE / "index.html").read_text(encoding="utf-8")  # texto visível + script do design
     faltando = [e for e in esperados_v5(t) + esperados_v5_tabelas() if e not in pagina]
     assert not faltando, f"números do v5 diferentes dos dados (atualize o protótipo): {faltando}"
@@ -170,7 +170,7 @@ def test_v5_base_da_recorrencia_e_area_de_lona():
 
 
 def test_versao_com_abas_tambem_confere(api):
-    t = api.get("/api/dados-publicos?perfil=gestor").json()["temas"]
+    t = api.get("/api/dados-publicos?perfil=gestor", headers=api.gestor()).json()["temas"]
     pagina = texto("v1.html")
     c, terr = t["central156"], t["territorio"]
     for e in [br(terr["populacao"]), br(terr["hexagonos"]), f"{br(terr['pct_sobreposicao'], 1)}%", f"{terr['rios_rua']} “ruas”",
@@ -185,7 +185,7 @@ def test_prototipo_servido_e_sem_dependencia_externa(api):
     if (RAIZ / "web" / "dist" / "index.html").exists():
         assert r.status_code == 200 and '<div id="raiz">' in r.text   # a raiz é o front novo (test_front.py)
     else:
-        assert r.status_code in (302, 307) and r.headers["location"] == "/recife/"   # sem build, abre o protótipo
+        assert r.status_code == 503  # o painel público exige o front montado
     assert api.get("/recife/").headers.get("cache-control") == "no-cache"  # sem design antigo guardado no navegador
     assert "Recife em Dados" in api.get("/recife/").text
     assert api.get("/recife/v1.html").status_code == 200 and api.get("/recife/v2.html").status_code == 200
@@ -206,7 +206,7 @@ def test_prototipo_servido_e_sem_dependencia_externa(api):
 
 def test_resumo_por_perfil_sem_dados_pessoais(api):
     cid = api.get("/api/dados-publicos").json()
-    ges = api.get("/api/dados-publicos?perfil=gestor").json()
+    ges = api.get("/api/dados-publicos?perfil=gestor", headers=api.gestor()).json()
     assert all("fonte_tecnica" not in t for t in cid["temas"].values())
     assert all("fonte_tecnica" in t for t in ges["temas"].values())
     assert all(t["fonte"] and t["periodo"] for t in cid["temas"].values())

@@ -1,54 +1,30 @@
-import { useState } from 'react';
 import { dataGeracao } from '../formato.js';
+import Logo from './Logo.jsx';
 
-// Cabeçalho fixo: marca, link para a página 2, data dos dados, seletor de perfil e exportação (só gestor).
-export default function Topo({ perfil, aoTrocarPerfil, geradoEm, secoes, ativa, irPara }) {
-  const [exportado, setExportado] = useState(false);
-  const ehGestor = perfil === 'gestor';
-  const exportar = () => { setExportado(true); setTimeout(() => window.print(), 60); };
-
-  return (
-    <header className="topo">
-      <div className="topo-linha">
-        <div className="marca">
-          <div className="marca-logo" aria-hidden="true"><i /><i /></div>
-          <div className="marca-texto">
-            <span className="marca-nome">Recife em Dados</span>
-            <span className="marca-sub">WasteStack · limpeza urbana · dados públicos</span>
-          </div>
-        </div>
-        <a className="botao-contorno" href="/recife/destino.html">Página 2 · Para onde vai o lixo →</a>
-        {geradoEm && <span className="data-geracao so-largo">Dados gerados em {dataGeracao(geradoEm)}</span>}
-        <div className="seletor" role="group" aria-label="Perfil de leitura">
-          <button type="button" aria-pressed={ehGestor} onClick={() => aoTrocarPerfil('gestor')}>Gestor</button>
-          <button type="button" aria-pressed={!ehGestor} onClick={() => aoTrocarPerfil('cidadao')}>Cidadão</button>
-        </div>
-        {ehGestor && (
-          <button type="button" className="botao-exportar" onClick={exportar}>
-            {exportado ? 'Relatório gerado ✓' : 'Exportar relatório'}
-          </button>
-        )}
-      </div>
-      <nav className="chips so-estreito" aria-label="Blocos da página">
-        {secoes.map(([id, rotulo], i) => (
-          <a key={id} href={`#${id}`} onClick={irPara(id)} aria-current={ativa === id}>
-            <span>{String(i + 1).padStart(2, '0')}</span>{rotulo}
-          </a>
-        ))}
+export default function Topo({ usuario, aoSair, destino, gerado }) {
+  const gestor = usuario.perfil === 'gestor';
+  return <header className="mast">
+    <a className="pular" href="#principal">Pular para o conteúdo</a>
+    <div className="mast-inner">
+      <a className="assinatura" href="/"><Logo className="assinatura-logo" /> Recife em Dados</a>
+      <nav aria-label="Páginas" className="abas">
+        <a href="/" aria-current={!destino ? 'page' : undefined}>Limpeza urbana</a>
+        <a href="/destino" aria-current={destino ? 'page' : undefined}>Descarte e destino</a>
       </nav>
-    </header>
-  );
+      <div className="ferramentas">
+        <p className="usuario" title={gestor ? 'Visão técnica, com fontes e relatório' : 'Visão em linguagem simples'}>
+          <span className="usuario-selo">{gestor ? 'Gestor' : 'Cidadão'}</span>
+          <span className="usuario-nome">{usuario.apelido}</span>
+        </p>
+        {gestor && <button className="imprimir" onClick={() => window.print()}>Imprimir</button>}
+        <button className="sair" onClick={aoSair}>Sair</button>
+      </div>
+    </div>
+    {gerado && <div className="edicao">WasteStack · Dados públicos do Recife <span>Atualizado em {dataGeracao(gerado)}</span></div>}
+  </header>;
 }
 
-export function Indice({ secoes, ativa, irPara }) {
-  return (
-    <aside className="indice so-largo" aria-label="Índice">
-      <span className="indice-titulo">Índice</span>
-      {secoes.map(([id, rotulo], i) => (
-        <a key={id} href={`#${id}`} onClick={irPara(id)} aria-current={ativa === id}>
-          <span>{String(i + 1).padStart(2, '0')}</span><span>{rotulo}</span>
-        </a>
-      ))}
-    </aside>
-  );
+export function Indice({ secoes }) {
+  return <nav className="capitulos" aria-label="Nesta página"><strong>Nesta página</strong>{secoes.map(([id, nome]) =>
+    <a key={id} href={'#' + id}>{nome}</a>)}</nav>;
 }

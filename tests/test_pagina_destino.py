@@ -7,7 +7,6 @@ Confere três coisas:
 """
 import csv
 import json
-import re
 from pathlib import Path
 
 import pandas as pd
@@ -15,7 +14,6 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parents[1]
 SILVER, GOLD = RAIZ / "data" / "silver", RAIZ / "data" / "gold"
 CONTEXTO = RAIZ / "data" / "bronze" / "contexto_externo" / "2026-11-18"
-PAGINA = RAIZ / "app" / "static" / "recife" / "destino.html"
 
 
 def _tem_chave(obj, chave):
@@ -28,7 +26,7 @@ def _tem_chave(obj, chave):
 
 def test_api_separa_perfis(api):
     cid = api.get("/api/pagina-destino?perfil=cidadao")
-    ges = api.get("/api/pagina-destino?perfil=gestor")
+    ges = api.get("/api/pagina-destino?perfil=gestor", headers=api.gestor())
     assert cid.status_code == 200 and ges.status_code == 200
     assert not _tem_chave(cid.json(), "so_gestor")
     assert _tem_chave(ges.json(), "so_gestor")
@@ -36,7 +34,7 @@ def test_api_separa_perfis(api):
 
 
 def test_bairros_sem_ponto_conferem_com_a_silver(api):
-    r = api.get("/api/pagina-destino?perfil=gestor").json()["longe"]
+    r = api.get("/api/pagina-destino?perfil=gestor", headers=api.gestor()).json()["longe"]
     pop = pd.read_parquet(SILVER / "populacao_bairro.parquet")
     pontos = pd.read_parquet(SILVER / "ponto_descarte.parquet", columns=["bairro_codigo", "bairro_fonte"])
     sem_coordenada = pontos[pontos.bairro_codigo.isna()]
@@ -78,15 +76,19 @@ def test_fontes_externas_completas():
         assert f["fonte"] in fontes and f["referencia"]
 
 
-def test_pagina_sem_internet_e_com_links_entre_paginas():
-    html = PAGINA.read_text(encoding="utf-8")
-    assert not re.search(r'<(script|link|img)[^>]+(src|href)="https?://', html)
-    assert "url(http" not in html and "fonts.googleapis" not in html
-    assert "/api/pagina-destino" in html and 'href="/"' in html   # volta para o front Recife em Dados (raiz)
-    assert 'href="destino.html"' in (PAGINA.parent / "index.html").read_text(encoding="utf-8")
-    assert "Para onde vai o lixo" in html
+def test_locais_publicos_por_material(api):
+    pagina = api.get("/api/pagina-destino").json()
+    pontos = pd.read_parquet(GOLD / "app_onde_descartar.parquet")
+    publicos = pontos[pontos.uso == "publico"]
+    assert {p["id"] for p in pagina["locais"]} == set(publicos.ponto_id)
+    assert {p["id"] for p in pagina["locais"] if "Entulho" in p["materiais"]} == set(publicos[publicos.entulho].ponto_id)
 
 
 def test_pagina_servida(api):
-    r = api.get("/recife/destino.html")
-    assert r.status_code == 200 and r.headers.get("cache-control") == "no-cache"
+    inicio = api.get("/")
+    for url in ("/destino", "/recife/destino.html"):
+        pagina = api.get(url)
+        assert pagina.status_code == inicio.status_code
+        assert pagina.content == inicio.content
+        if pagina.status_code == 200:
+            assert pagina.headers["cache-control"] == "no-cache"

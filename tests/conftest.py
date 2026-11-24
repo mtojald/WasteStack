@@ -26,6 +26,7 @@ def api(tmp_path, monkeypatch):
         return {"X-Sessao": r.json()["token"]}
 
     cliente.entrar = entrar
+    cliente.gestor = lambda: entrar("gestor-1", "4321")  # sessão de gestor (a visão de gestor pede login)
     cliente.servidor = servidor
     yield cliente
     servidor.E.db.con.close()

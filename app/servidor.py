@@ -15,9 +15,11 @@ if __name__ == "__main__":
     print("WasteStack: carregando bibliotecas (na primeira vez no Windows/OneDrive pode levar alguns minutos; não interrompa)...", flush=True)
 
 import contextlib
+import hashlib
 import json
 import math
 import os
+import re
 import secrets
 import sqlite3
 import sys
@@ -30,7 +32,7 @@ from shapely.geometry import Point
 import h3
 import pandas as pd
 from fastapi import Depends, FastAPI, Header, HTTPException
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -39,7 +41,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
 from wastestack import motor  # noqa: E402
 from wastestack.dados_publicos import para_perfil  # noqa: E402
-from wastestack.destino import ARQUIVO as ARQUIVO_DESTINO, para_perfil_destino  # noqa: E402
+from wastestack.destino import ARQUIVO as ARQUIVO_DESTINO, MATERIAIS, para_perfil_destino  # noqa: E402
 
 from . import regras  # noqa: E402
 from .regras import RegraViolada  # noqa: E402
@@ -111,6 +113,7 @@ class Dados:
 ESQUEMA = """
 create table if not exists usuarios(id text primary key, apelido text, perfil text, origem text);
 create table if not exists sessoes(token text primary key, usuario_id text, criada_em text);
+create table if not exists contas(email text primary key, usuario_id text unique, senha_hash text, sal text, criada_em text);
 create table if not exists eventos(id text primary key, tipo text, usuario_id text, origem text, criado_em text,
     chave_idempotencia text unique, ref_id text, payload text, resultado text);
 create table if not exists reportes(id text primary key, autor_id text, categoria text, volume text, lat real, lon real, h3 text,
@@ -474,6 +477,19 @@ class Entrar(BaseModel):
     pin: str = ""
 
 
+class NovaConta(BaseModel):
+    nome: str = Field(default="", max_length=60)
+    email: str = Field(max_length=120)
+    senha: str = Field(max_length=128)
+    perfil: str
+
+
+class Login(BaseModel):
+    email: str = Field(max_length=120)
+    senha: str = Field(max_length=128)
+    perfil: str
+
+
 class NovoReporte(BaseModel):
     lat: float = Field(ge=-90, le=90, allow_inf_nan=False)
     lon: float = Field(ge=-180, le=180, allow_inf_nan=False)
@@ -515,9 +531,74 @@ def entrar(e: Entrar):
         raise HTTPException(404, "Perfil não encontrado.")
     if u["perfil"] == "gestor" and not secrets.compare_digest(e.pin, E.pin_gestor):
         raise HTTPException(403, "PIN do gestor incorreto.")
+    return abrir_sessao(u)
+
+
+# ------------------------------------------------------------------ contas com e-mail e senha (tela /entrar)
+# Demonstração local: as contas ficam no banco operacional (data/operacional, fora do Git). A senha é guardada
+# só como hash PBKDF2 com sal. Cidadão e gestor entram só com e-mail e senha (decisão de 24/11/2026).
+ITERACOES_SENHA = 240_000
+SENHA_MINIMA = 8
+EMAIL_VALIDO = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+PERFIS = {"cidadao": "Cidadão", "gestor": "Gestor"}
+
+
+def hash_senha(senha, sal):
+    return hashlib.pbkdf2_hmac("sha256", senha.encode("utf-8"), bytes.fromhex(sal), ITERACOES_SENHA).hex()
+
+
+def abrir_sessao(u):
     token = secrets.token_urlsafe(24)
     E.db.x("insert into sessoes values(?,?,?)", (token, u["id"], iso()))
     return {"token": token, "usuario": {"id": u["id"], "apelido": u["apelido"], "perfil": u["perfil"]}}
+
+
+@app.post("/api/contas", status_code=201)
+def criar_conta(c: NovaConta):
+    email = c.email.strip().lower()
+    if c.perfil not in PERFIS:
+        raise HTTPException(422, "Escolha Cidadão ou Gestor.")
+    if not EMAIL_VALIDO.match(email):
+        raise HTTPException(422, "Digite um e-mail válido, como nome@exemplo.com.")
+    if len(c.senha) < SENHA_MINIMA:
+        raise HTTPException(422, f"A senha precisa ter pelo menos {SENHA_MINIMA} caracteres.")
+    sal = secrets.token_hex(16)
+    u = {"id": "conta-" + uuid.uuid4().hex[:12], "apelido": c.nome.strip() or email.split("@")[0], "perfil": c.perfil}
+    with E.db.transacao():
+        if E.db.um("select 1 from contas where email=?", (email,)):
+            raise HTTPException(409, "Já existe uma conta com este e-mail. Use “Entrar”.")
+        E.db.x("insert into usuarios values(?,?,?,?)", (u["id"], u["apelido"], u["perfil"], "conta"))
+        E.db.x("insert into contas values(?,?,?,?,?)", (email, u["id"], hash_senha(c.senha, sal), sal, iso()))
+    return abrir_sessao(u)
+
+
+@app.post("/api/login")
+def login(l: Login):
+    email = l.email.strip().lower()
+    c = E.db.um("select c.senha_hash, c.sal, u.* from contas c join usuarios u on u.id=c.usuario_id where c.email=?", (email,))
+    calculado = hash_senha(l.senha, c["sal"] if c else "00" * 16)  # mesmo custo com ou sem conta
+    if not c or not secrets.compare_digest(calculado, c["senha_hash"]):
+        raise HTTPException(401, "E-mail ou senha incorretos.")
+    if c["perfil"] != l.perfil:
+        raise HTTPException(403, {"mensagem": f"Esta conta é de {PERFIS[c['perfil']].lower()}. Escolha “{PERFIS[c['perfil']]}” para entrar.",
+                                  "perfil_da_conta": c["perfil"]})
+    return abrir_sessao(c)
+
+
+@app.post("/api/sair")
+def sair(x_sessao: str = Header(default="")):
+    E.db.x("delete from sessoes where token=?", (x_sessao,))
+    return {"ok": True}
+
+
+def perfil_de_leitura(perfil, x_sessao):
+    """A visão de gestor só vai para quem entrou como gestor; sem login, a visão é a do cidadão (dados públicos)."""
+    s = E.db.um("select u.perfil from sessoes s join usuarios u on u.id=s.usuario_id where s.token=?", (x_sessao,)) if x_sessao else None
+    if s:
+        return "gestor" if s["perfil"] == "gestor" else "cidadao"
+    if perfil == "gestor":
+        raise HTTPException(401, "A visão do gestor pede login de gestor.")
+    return "cidadao"
 
 
 def resumo_atual():
@@ -532,7 +613,7 @@ def resumo_atual():
 
 
 @app.get("/api/dados-publicos")
-def dados_publicos(perfil: str = "cidadao"):
+def dados_publicos(perfil: str = "cidadao", x_sessao: str = Header(default="")):
     """Todos os dados da página Recife em Dados, gerados pelo notebook 28 (só agregados).
 
     O front (web/) monta a página só com esta resposta. A referência técnica (notebooks e tabelas) vai só ao gestor.
@@ -540,11 +621,11 @@ def dados_publicos(perfil: str = "cidadao"):
     resumo = resumo_atual()
     if resumo is None:
         raise HTTPException(503, "Resumo ainda não gerado: rode o pipeline (notebook 28).")
-    return para_perfil(resumo, "gestor" if perfil == "gestor" else "cidadao")
+    return para_perfil(resumo, perfil_de_leitura(perfil, x_sessao))
 
 
 @app.get("/api/pagina-destino")
-def pagina_destino(perfil: str = "cidadao"):
+def pagina_destino(perfil: str = "cidadao", x_sessao: str = Header(default="")):
     """Números da página 2 ("Para onde vai o lixo do Recife e o que outras cidades fazem"), gerados pelo notebook 29.
 
     Lido a cada pedido (arquivo pequeno), para refletir o pipeline sem reiniciar. Fonte externa e dados do pipeline vêm
@@ -553,7 +634,29 @@ def pagina_destino(perfil: str = "cidadao"):
     arq = GOLD / ARQUIVO_DESTINO
     if not arq.exists():
         raise HTTPException(503, "Resumo da página 2 ainda não gerado: rode o pipeline (notebook 29).")
-    return para_perfil_destino(json.loads(arq.read_text(encoding="utf-8")), "gestor" if perfil == "gestor" else "cidadao")
+    pagina = para_perfil_destino(json.loads(arq.read_text(encoding="utf-8")), perfil_de_leitura(perfil, x_sessao))
+    cadastro = GOLD / "app_onde_descartar.parquet"
+    if not cadastro.exists():
+        pagina["locais"] = None
+        return pagina
+    colunas = ["uso", "ponto_id", "bairro_nome", "bairro_fonte", "endereco_fonte", "nome", "horario",
+               "situacao", "fontes", *MATERIAIS]
+    pontos = pd.read_parquet(cadastro, columns=colunas)
+    confirmacoes = situacao_descarte(apenas_reais=True)
+    locais = []
+    for ponto in pontos.loc[pontos.uso == "publico"].to_dict("records"):
+        relatos = confirmacoes.get(ponto["ponto_id"])
+        situacao = ponto["situacao"]
+        if relatos is not None:
+            ultimo = relatos.iloc[-1]
+            situacao = f"Relato em {ultimo.em[:10]}: {regras.RESPOSTAS_DESCARTE[ultimo.resposta]} (sem verificação oficial)"
+        locais.append({"id": ponto["ponto_id"], "nome": ponto["nome"],
+                       "bairro": ponto["bairro_nome"] or ponto["bairro_fonte"],
+                       "endereco": ponto["endereco_fonte"], "horario": ponto["horario"],
+                       "situacao": situacao, "fonte": ponto["fontes"],
+                       "materiais": [rotulo for chave, rotulo in MATERIAIS.items() if ponto[chave]]})
+    pagina["locais"] = limpo(locais)
+    return pagina
 
 
 @app.get("/api/eu")
@@ -634,8 +737,11 @@ def contexto(lat: float, lon: float, u=Depends(usuario_atual)):
     return contexto_do_hex(cel)
 
 
-def situacao_descarte():
-    c = pd.DataFrame(E.db.q("select ponto_id, resposta, usuario_id, em from descarte_confirmacoes"), columns=["ponto_id", "resposta", "usuario_id", "em"])
+def situacao_descarte(apenas_reais=False):
+    consulta = "select c.ponto_id, c.resposta, c.usuario_id, c.em from descarte_confirmacoes c"
+    if apenas_reais:
+        consulta += " join eventos e on e.id=c.evento_id where e.origem <> 'simulado'"
+    c = pd.DataFrame(E.db.q(consulta), columns=["ponto_id", "resposta", "usuario_id", "em"])
     return {pid: g.sort_values("em") for pid, g in c.groupby("ponto_id")}
 
 
@@ -873,15 +979,14 @@ def _regra(_, e: RegraViolada):
 
 
 @app.get("/")
+@app.get("/entrar")
+@app.get("/destino")
+@app.get("/recife/destino.html")
 def inicio():
-    """MVP atual: front "Recife em Dados" (pasta web/, montado em web/dist), com os dados de /api/dados-publicos.
-
-    Se o front ainda não foi montado (npm run build), abre o protótipo do Claude Design em /recife/.
-    Protótipos do design (histórico): /recife/ (v5, números fixos no HTML), /recife/v2.html e /recife/v1.html.
-    """
-    if (WEB / "index.html").exists():
-        return FileResponse(WEB / "index.html")
-    return RedirectResponse("/recife/")
+    """As duas páginas públicas usam o mesmo aplicativo React."""
+    if not (WEB / "index.html").exists():
+        raise HTTPException(503, "Interface ainda não montada. Execute npm run build na pasta web.")
+    return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/prototipo-anterior")
@@ -903,10 +1008,9 @@ def main():
     porta = int(os.environ.get("WASTESTACK_PORTA", "8156"))
     print(f"\nWasteStack — demonstração local em http://127.0.0.1:{porta}")
     if (WEB / "index.html").exists():
-        print(f"Recife em Dados: http://127.0.0.1:{porta}/  · dados de /api/dados-publicos · perfil Gestor ou Cidadão no topo")
+        print(f"Recife em Dados: http://127.0.0.1:{porta}/entrar  · crie uma conta de teste (Cidadão ou Gestor) e entre")
     else:
         print("AVISO: o front (web/dist) não foi montado. Rode 'npm install' e 'npm run build' na pasta web/ (ou use o Docker).")
-        print(f"Enquanto isso, a raiz abre o protótipo do Claude Design: http://127.0.0.1:{porta}/recife/")
     print(f"Protótipos do design (histórico, números fixos no HTML): /recife/, /recife/v2.html e /recife/v1.html")
     print(f"Protótipo anterior de reporte (histórico): /prototipo-anterior · PIN do gestor: {E.pin_gestor}\n")
     # No Docker o servidor escuta em 0.0.0.0 dentro do contêiner; o docker-compose publica a porta só em 127.0.0.1.

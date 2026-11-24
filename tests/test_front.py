@@ -34,7 +34,7 @@ def br(n, casas=0):
 
 @pytest.fixture()
 def dados(api):
-    r = api.get("/api/dados-publicos?perfil=gestor")
+    r = api.get("/api/dados-publicos?perfil=gestor", headers=api.gestor())
     assert r.status_code == 200, r.text
     return r.json()
 
@@ -86,7 +86,7 @@ def test_api_entrega_os_recortes_da_pagina_iguais_ao_pipeline(dados):
 
 def test_cidadao_nao_recebe_referencia_tecnica(api):
     cid = api.get("/api/dados-publicos").json()
-    ges = api.get("/api/dados-publicos?perfil=gestor").json()
+    ges = api.get("/api/dados-publicos?perfil=gestor", headers=api.gestor()).json()
     assert all("fonte_tecnica" in f for f in ges["figuras"].values())
     assert not any("fonte_tecnica" in f for f in cid["figuras"].values())
     assert not any("fonte_tecnica" in t for t in cid["temas"].values())
