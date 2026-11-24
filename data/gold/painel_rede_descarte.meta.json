@@ -1,0 +1,14 @@
+{
+  "tabela": "painel_rede_descarte",
+  "gerada_em": "2026-11-12T13:09:33.438469+00:00",
+  "registros": 1943,
+  "fontes": [
+    "motor_features_h3",
+    "ocorrencia_156_localizada",
+    "ponto_descarte"
+  ],
+  "nota": "efeito de Macaxeira e Cais de Santa Rita (C7) NÃO calculado: unidades sem coordenada conferida",
+  "sha256": "0096bf3ec989e56eb2d08b1ab36d3d3cb34fcad52d68b5098ddfdf0d488f6742",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

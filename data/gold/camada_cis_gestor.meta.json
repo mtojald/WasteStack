@@ -1,0 +1,12 @@
+{
+  "tabela": "camada_cis_gestor",
+  "gerada_em": "2026-11-12T13:39:31.693868+00:00",
+  "registros": 471,
+  "fontes": [
+    "cis"
+  ],
+  "nota": "Atlas 2014; acesso só do gestor; sem ranking nominal",
+  "sha256": "bd92a39d9f405d5cb7d60f1cc615f72340666521fe18e1fcdadfa989a9a9f180",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "EPSG:4326"
+}

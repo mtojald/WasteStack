@@ -1,0 +1,12 @@
+{
+  "tabela": "cis_pequenas_agregado",
+  "gerada_em": "2026-11-12T13:39:31.895176+00:00",
+  "registros": 23,
+  "fontes": [
+    "cis"
+  ],
+  "nota": "",
+  "sha256": "c266e2dd514d853630c6a33945f2cbe05521bdeb75c3c7e71f3a02962aac7a5f",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

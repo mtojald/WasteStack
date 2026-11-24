@@ -1,0 +1,13 @@
+{
+  "tabela": "motor_teste_partida",
+  "gerada_em": "2026-11-12T13:08:07.361265+00:00",
+  "registros": 7,
+  "fontes": [
+    "motor_historico_h3_mes",
+    "ocorrencia_156"
+  ],
+  "nota": "comparação descritiva; não é validação de previsão",
+  "sha256": "09ee0499b02e7c9e349c240f9155bad8328ac66f536d05e83ad21c15d2c20a27",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

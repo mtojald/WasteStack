@@ -1,0 +1,13 @@
+{
+  "tabela": "mercado_orcamento_zeladoria",
+  "gerada_em": "2026-11-12T13:39:28.099679+00:00",
+  "registros": 12,
+  "fontes": [
+    "orcamento_acao",
+    "populacao_bairro"
+  ],
+  "nota": "1% de eficiência é uma conta de ordem de grandeza, não economia comprovada",
+  "sha256": "4bb49b674e10746e5d144a4538882744fee409bc94251c1f197510fdbe925efc",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

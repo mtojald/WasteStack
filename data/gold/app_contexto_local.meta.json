@@ -1,0 +1,12 @@
+{
+  "tabela": "app_contexto_local",
+  "gerada_em": "2026-11-12T13:09:34.107290+00:00",
+  "registros": 1943,
+  "fontes": [
+    "motor_componentes_h3"
+  ],
+  "nota": "",
+  "sha256": "8030aec6efe60f2e695506779dc30ec38cbd639885f69e2c98a6d4df0a19bd3f",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

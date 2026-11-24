@@ -1,0 +1,13 @@
+{
+  "tabela": "dominio_demonstracao",
+  "gerada_em": "2026-11-12T13:39:38.528050+00:00",
+  "registros": 1,
+  "fontes": [
+    "contorno_municipal_ibge_2025",
+    "territorio_bairro"
+  ],
+  "nota": "",
+  "sha256": "838083ceb4312caa08d86b169ea168aebe37282af7cb5e0c36b20214f0faab41",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "EPSG:4326"
+}

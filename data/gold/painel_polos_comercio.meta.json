@@ -1,0 +1,13 @@
+{
+  "tabela": "painel_polos_comercio",
+  "gerada_em": "2026-11-12T13:09:32.916793+00:00",
+  "registros": 16,
+  "fontes": [
+    "ocorrencia_156",
+    "polo_comercio"
+  ],
+  "nota": "",
+  "sha256": "94570c7339cd13453f4a136396a503730a1b70d23fd9b6f2ca8b43839c04809a",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

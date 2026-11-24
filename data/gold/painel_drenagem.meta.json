@@ -1,0 +1,13 @@
+{
+  "tabela": "painel_drenagem",
+  "gerada_em": "2026-11-12T13:09:30.881089+00:00",
+  "registros": 6,
+  "fontes": [
+    "ocorrencia_156_localizada",
+    "rede_drenagem"
+  ],
+  "nota": "",
+  "sha256": "c5fdc2aa0670b614195ff62b118eb26626913d47ead820d7b9e9f81197d49873",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

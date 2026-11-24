@@ -27,7 +27,7 @@ cd WasteStack
 
 ### Dados necessários na primeira vez
 
-O servidor precisa dos arquivos Parquet da pasta `data/gold/` e do resumo `data/gold/dados_publicos_resumo.json` para a página e a API. O resumo de 23/11/2026 em diante traz também os recortes e os contornos do mapa que o front usa; uma cópia antiga dele precisa ser refeita com `pipeline/executar.py 28`. O Git traz apenas o marcador dessa pasta. Peça à equipe, pelo canal interno, uma cópia da pasta Gold já preparada e coloque os arquivos em `data/gold/`.
+O servidor precisa dos arquivos Parquet da pasta `data/gold/` e do resumo `data/gold/dados_publicos_resumo.json` para a página e a API. O resumo de 23/11/2026 em diante traz também os recortes e os contornos do mapa que o front usa; uma cópia antiga dele precisa ser refeita com `pipeline/executar.py 28`. Desde 24/11/2026 a pasta `data/gold/` vai para o Git: quem clona o repositório já recebe os dados para rodar a aplicação. A Gold só tem tabelas derivadas, sem dado pessoal (sem nome, CPF, telefone, e-mail ou número de casa); as ações da Defesa Civil aparecem só agregadas (bairro × mês, cidade × dia ou hexágono no período inteiro, nunca rua × dia). Silver e os insumos restritos continuam fora do Git. Quem rodar o pipeline faz commit da Gold atualizada junto com o código.
 
 Se você for gerar a Gold a partir das fontes, siga o [passo do pipeline](#pipeline-de-dados) antes de iniciar o servidor. A execução completa também precisa dos insumos restritos do catálogo, que ficam fora do Git.
 
@@ -40,7 +40,7 @@ docker compose up -d --build app
 docker compose ps
 ```
 
-Abra o [Recife em Dados](http://127.0.0.1:8156/) quando o serviço `app` estiver pronto. Se o container estiver reiniciando ou a página demorar a abrir, veja a saída de `docker compose logs --tail 50 app`. Uma mensagem de arquivo Parquet ausente indica que falta preparar ou copiar a pasta Gold.
+Abra o [Recife em Dados](http://127.0.0.1:8156/) quando o serviço `app` estiver pronto. Se o container estiver reiniciando ou a página demorar a abrir, veja a saída de `docker compose logs --tail 50 app`. Uma mensagem de arquivo Parquet ausente indica que a pasta `data/gold/` está incompleta: atualize o repositório (`git pull`).
 
 O Docker monta o front (pasta `web/`) sozinho, num primeiro estágio com Node, e usa as pastas `data/` e `config/` da pasta do projeto. O app fica em `127.0.0.1:8156`. Para parar, use `docker compose down`. Os arquivos locais em `data/` continuam no computador.
 
@@ -155,7 +155,8 @@ WasteStack/
 │       └── vendor/              React 18.3.1 e Babel 7.29.0 locais (as mesmas versões que o design pede)
 ├── data/
 │   ├── bronze/                  dados brutos por fonte e lote; _restrito/ fora do Git
-│   ├── silver/  gold/           geradas pelo pipeline (fora do Git)
+│   ├── silver/                  gerada pelo pipeline (fora do Git)
+│   ├── gold/                    gerada pelo pipeline; vai para o Git (sem dado pessoal)
 │   ├── operacional/             banco local do protótipo anterior (fora do Git)
 │   └── validacao/               evidências das verificações e capturas de tela (fora do Git)
 ├── src/wastestack/              lógica compartilhada (bronze, território, silver, gold, motor, dados_publicos, validação)

@@ -1,0 +1,13 @@
+{
+  "tabela": "motor_comparacao_esforco",
+  "gerada_em": "2026-11-12T13:08:07.586507+00:00",
+  "registros": 4,
+  "fontes": [
+    "motor_historico_h3_mes",
+    "motor_features_h3"
+  ],
+  "nota": "mesmo universo H3, cobertura, período e orçamento de comprimento de vias",
+  "sha256": "ed9222d35abc862d50d2932c4938ddc3b34db5f056d9d2cc7a10301f2d0302ae",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

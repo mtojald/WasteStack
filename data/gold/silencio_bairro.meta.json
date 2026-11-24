@@ -1,0 +1,14 @@
+{
+  "tabela": "silencio_bairro",
+  "gerada_em": "2026-11-12T13:07:53.944102+00:00",
+  "registros": 94,
+  "fontes": [
+    "ocorrencia_156",
+    "populacao_bairro",
+    "motor_features_h3"
+  ],
+  "nota": "população não elimina sozinha o viés de notificação",
+  "sha256": "e6e61258db25c7b577c0319330cccb47ff63035dcbae137df23555e71706b4b7",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

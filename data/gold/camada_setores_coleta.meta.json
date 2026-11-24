@@ -1,0 +1,12 @@
+{
+  "tabela": "camada_setores_coleta",
+  "gerada_em": "2026-11-12T13:39:29.308910+00:00",
+  "registros": 214,
+  "fontes": [
+    "setor_coleta"
+  ],
+  "nota": "vigência dos setores a confirmar com a Emlurb",
+  "sha256": "52a685f8e079bad0b36d396b7b6557e99d90e2d6d204f4d06cdde96980fb7b17",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "EPSG:4326"
+}

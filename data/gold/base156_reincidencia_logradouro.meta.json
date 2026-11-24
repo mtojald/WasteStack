@@ -1,0 +1,12 @@
+{
+  "tabela": "base156_reincidencia_logradouro",
+  "gerada_em": "2026-11-12T13:39:56.929025+00:00",
+  "registros": 1927,
+  "fontes": [
+    "ocorrencia_156"
+  ],
+  "nota": "10+ chamados; publicação bloqueada",
+  "sha256": "7ee16fa3c6ab0bf09a2d041aa898d01b8681478d5e3139cae83aa4640c3cf400",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

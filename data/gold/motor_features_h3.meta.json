@@ -1,0 +1,20 @@
+{
+  "tabela": "motor_features_h3",
+  "gerada_em": "2026-11-12T13:07:51.090170+00:00",
+  "registros": 1943,
+  "fontes": [
+    "grade_h3",
+    "face_quadra",
+    "faixa_marginal",
+    "cis",
+    "redes",
+    "setor_coleta",
+    "ponto_descarte",
+    "polo_comercio",
+    "defesa civil"
+  ],
+  "nota": "encosta_grau_max e CIS: uso do gestor",
+  "sha256": "a83d6b8bee55b88712a81d087a94aa8f6fe7b94e19b0fe4d87d2b0f498b0830d",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "EPSG:4326"
+}

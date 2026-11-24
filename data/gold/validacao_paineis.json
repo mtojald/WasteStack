@@ -1,0 +1,13 @@
+{
+  "agua_observado_sobre_esperado": {
+    "Limpeza de drenagem": 1.2,
+    "Limpeza de vias": 0.64,
+    "Lixo e descarte": 0.85
+  },
+  "drenagem_pct_sem_tubulacao_cidade": 2.9,
+  "plano_alternados_pct_em_dia_sem_coleta": 50.6,
+  "desertos_de_descarte": 473,
+  "candidatos": 80,
+  "polos_avaliados": 16,
+  "c7_efeito_ecoestacao": "pendente: coordenadas das unidades novas não conferidas"
+}

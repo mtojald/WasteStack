@@ -1,0 +1,12 @@
+{
+  "tabela": "mapa_base_bairros",
+  "gerada_em": "2026-11-12T13:39:36.124175+00:00",
+  "registros": 94,
+  "fontes": [
+    "territorio_bairro"
+  ],
+  "nota": "",
+  "sha256": "21efc65f7d80309afc49be6a8b01def725098c2fd064c3c25065522181535eb8",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "EPSG:4326"
+}

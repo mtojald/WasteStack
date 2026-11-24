@@ -1,0 +1,12 @@
+{
+  "tabela": "perfil_servico_bairro",
+  "gerada_em": "2026-11-12T13:39:44.671614+00:00",
+  "registros": 94,
+  "fontes": [
+    "face_quadra"
+  ],
+  "nota": "",
+  "sha256": "28643cb75101b13cc966b9220ec3679b6ee0dcaa50003864aa23db38ec422fb9",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

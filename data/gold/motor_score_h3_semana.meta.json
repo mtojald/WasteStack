@@ -1,0 +1,13 @@
+{
+  "tabela": "motor_score_h3_semana",
+  "gerada_em": "2026-11-12T13:08:02.434101+00:00",
+  "registros": 1943,
+  "fontes": [
+    "motor_componentes_h3",
+    "config/motor_cenarios.json"
+  ],
+  "nota": "",
+  "sha256": "2e320e7f040429fcf099a60e7bd48e7640b1220b0f7e5b4f1064c1bc1e891a23",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

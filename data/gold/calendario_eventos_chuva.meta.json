@@ -1,0 +1,12 @@
+{
+  "tabela": "calendario_eventos_chuva",
+  "gerada_em": "2026-11-12T13:39:35.586941+00:00",
+  "registros": 49,
+  "fontes": [
+    "acao_defesa_civil (restrito)"
+  ],
+  "nota": "",
+  "sha256": "653229c3e3085e53e2ac403e456b847e98582a147927ec435b9ad04cc3a9503d",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

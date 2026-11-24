@@ -1,0 +1,14 @@
+{
+  "tabela": "painel_agua_residuo",
+  "gerada_em": "2026-11-12T13:09:30.386616+00:00",
+  "registros": 3,
+  "fontes": [
+    "ocorrencia_156",
+    "faixa_marginal",
+    "malha_logradouros"
+  ],
+  "nota": "",
+  "sha256": "e67e588284c57d107a5323c33a227d94d6113b0bd7526bb984d2bba1aaa74d79",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

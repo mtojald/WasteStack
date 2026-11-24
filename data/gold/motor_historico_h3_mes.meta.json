@@ -1,0 +1,12 @@
+{
+  "tabela": "motor_historico_h3_mes",
+  "gerada_em": "2026-11-12T13:07:36.769279+00:00",
+  "registros": 47489,
+  "fontes": [
+    "ocorrencia_156_localizada"
+  ],
+  "nota": "soma de pesos (frações de demanda); só os 25 meses completos",
+  "sha256": "fb1c5fec4bbc66b9d3a7fa6af781084bcf01f66baf1f2655d887dd7841c0022e",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

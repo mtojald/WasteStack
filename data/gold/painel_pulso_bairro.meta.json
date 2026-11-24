@@ -1,0 +1,13 @@
+{
+  "tabela": "painel_pulso_bairro",
+  "gerada_em": "2026-11-12T13:08:14.225214+00:00",
+  "registros": 2285,
+  "fontes": [
+    "ocorrencia_156",
+    "populacao_bairro"
+  ],
+  "nota": "chamados registrados, não toneladas",
+  "sha256": "4e260d30fa23dcbde60a47edebcde146ff86f6c4036ab631a28b42fa14e31c0c",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

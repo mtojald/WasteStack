@@ -1,0 +1,12 @@
+{
+  "tabela": "motor_auditoria_quartil",
+  "gerada_em": "2026-11-12T13:08:07.864934+00:00",
+  "registros": 4,
+  "fontes": [
+    "motor_features_h3"
+  ],
+  "nota": "P-M2: distribuição do topo por quartil de V0",
+  "sha256": "d2b02a66ccbe5ad63840e6fefc42c6ba1b643c04896e9895f2d1795aded52953",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

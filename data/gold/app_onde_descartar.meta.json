@@ -1,0 +1,12 @@
+{
+  "tabela": "app_onde_descartar",
+  "gerada_em": "2026-11-12T13:07:59.859849+00:00",
+  "registros": 184,
+  "fontes": [
+    "ponto_descarte"
+  ],
+  "nota": "situação inicial histórica; confirmações do app atualizam a situação na aplicação",
+  "sha256": "f132f8b801c090af35a0493f2c92aa5098c7a3fe014dbe3274d6db04bd9f270a",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

@@ -1,0 +1,12 @@
+{
+  "tabela": "base156_desempenho_mensal",
+  "gerada_em": "2026-11-12T13:39:47.052605+00:00",
+  "registros": 450,
+  "fontes": [
+    "ocorrencia_156"
+  ],
+  "nota": "só meses completos",
+  "sha256": "6c3166bff6ba7c02f5669a936921937c20d4c46c8828b1c58991f7493afbc0b6",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

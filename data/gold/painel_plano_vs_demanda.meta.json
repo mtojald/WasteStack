@@ -1,0 +1,13 @@
+{
+  "tabela": "painel_plano_vs_demanda",
+  "gerada_em": "2026-11-12T13:09:31.908203+00:00",
+  "registros": 152,
+  "fontes": [
+    "ocorrencia_156_localizada",
+    "setor_coleta"
+  ],
+  "nota": "",
+  "sha256": "9f91ecde5fe812fe6da9fcad8d6b4643556bb758ee4a3a60acf1a44110a35514",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

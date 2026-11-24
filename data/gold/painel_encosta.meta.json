@@ -1,0 +1,13 @@
+{
+  "tabela": "painel_encosta",
+  "gerada_em": "2026-11-12T13:09:32.262912+00:00",
+  "registros": 1612,
+  "fontes": [
+    "risco_encosta_bairro_mes",
+    "ocorrencia_156"
+  ],
+  "nota": "coincidência por bairro é pista, não causa",
+  "sha256": "795c29fc47b53bf02ec7c682cccff2b540d41f2469489c9fe3073c9aff09dc8b",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

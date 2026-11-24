@@ -1,0 +1,12 @@
+{
+  "tabela": "calendario_polos_comercio",
+  "gerada_em": "2026-11-12T13:39:28.796804+00:00",
+  "registros": 126,
+  "fontes": [
+    "polo_comercio"
+  ],
+  "nota": "",
+  "sha256": "71d2f979d3f925903be00b951be65b55b7a60818c8a3e3c048b888cf709df5a9",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

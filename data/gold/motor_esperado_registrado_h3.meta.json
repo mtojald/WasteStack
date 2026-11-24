@@ -1,0 +1,13 @@
+{
+  "tabela": "motor_esperado_registrado_h3",
+  "gerada_em": "2026-11-12T13:07:53.379445+00:00",
+  "registros": 1943,
+  "fontes": [
+    "motor_features_h3",
+    "motor_historico_h3_mes"
+  ],
+  "nota": "período inteiro (25 meses), não trimestral",
+  "sha256": "71a5431177bd27b7e9ad4826c6c37d20a588d5dba55953b551f2cb4ae41cd0ff",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

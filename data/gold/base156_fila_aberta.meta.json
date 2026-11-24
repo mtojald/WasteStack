@@ -1,0 +1,12 @@
+{
+  "tabela": "base156_fila_aberta",
+  "gerada_em": "2026-11-12T13:39:47.426140+00:00",
+  "registros": 211,
+  "fontes": [
+    "ocorrencia_156"
+  ],
+  "nota": "",
+  "sha256": "c2aa44f440a3a4ed92bca5273b0bed6bb0af27209e75d16330256ca27ba8c4dc",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

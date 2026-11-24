@@ -1,0 +1,12 @@
+{
+  "tabela": "mapa_base_vias",
+  "gerada_em": "2026-11-12T13:39:38.111531+00:00",
+  "registros": 11698,
+  "fontes": [
+    "territorio_logradouro"
+  ],
+  "nota": "Mapa local sem serviço externo de imagens",
+  "sha256": "192fc00567365c43170066cec3067bf3be43257ab9329dc6f8a50387cfefbcd6",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "EPSG:4326"
+}

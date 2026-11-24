@@ -1,0 +1,12 @@
+{
+  "tabela": "camada_faixas_marginais",
+  "gerada_em": "2026-11-12T13:39:30.191313+00:00",
+  "registros": 81,
+  "fontes": [
+    "faixa_marginal"
+  ],
+  "nota": "",
+  "sha256": "17d515f0d0f9f9de4eec7b1cc6af28540fb5bba473242bdfb964152968b490cf",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "EPSG:4326"
+}

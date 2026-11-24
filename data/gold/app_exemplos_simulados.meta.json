@@ -1,0 +1,12 @@
+{
+  "tabela": "app_exemplos_simulados",
+  "gerada_em": "2026-11-12T13:09:34.591488+00:00",
+  "registros": 10,
+  "fontes": [
+    "motor_score_h3_semana"
+  ],
+  "nota": "EXEMPLOS: nunca contar como dado real",
+  "sha256": "96b4b109dd5098587ad99b6aee60ec8d74108e3587b041e5302280e4850fa0d3",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

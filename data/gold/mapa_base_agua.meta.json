@@ -1,0 +1,12 @@
+{
+  "tabela": "mapa_base_agua",
+  "gerada_em": "2026-11-12T13:39:41.984302+00:00",
+  "registros": 421,
+  "fontes": [
+    "territorio_agua"
+  ],
+  "nota": "",
+  "sha256": "3e976e1c70f4dd5fdb878fd972c9132e9cb40f03246eb3de372cb17232fc496c",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "EPSG:4326"
+}

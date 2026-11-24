@@ -1,0 +1,10 @@
+{
+  "demandas_recorte_teste": 12849,
+  "demanda_localizada_no_universo_h3": 12267.0,
+  "cobertura_pct": 95.47046462759748,
+  "treino_fim": "2025-08",
+  "teste_inicio": "2026-01",
+  "teste_fim": "2026-05",
+  "cobertura_silencio_calculada_so_no_treino": true,
+  "limitacao_temporal_estrutural": "cadastros recebidos em 2026 e fontes sem data; comparação retrospectiva exploratória, não backtest operacional"
+}

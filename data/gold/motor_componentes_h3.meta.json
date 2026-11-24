@@ -1,0 +1,13 @@
+{
+  "tabela": "motor_componentes_h3",
+  "gerada_em": "2026-11-12T13:08:01.679592+00:00",
+  "registros": 1943,
+  "fontes": [
+    "motor_features_h3",
+    "motor_historico_h3_mes"
+  ],
+  "nota": "entrada do score; a aplicação soma o componente do app em tempo de uso",
+  "sha256": "c3a454dbe992b2ffe266a014b0aee184e104571494d3f913ead76b6724cffa9e",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

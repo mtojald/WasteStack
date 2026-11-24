@@ -1,0 +1,12 @@
+{
+  "tabela": "motor_rotas_sugeridas",
+  "gerada_em": "2026-11-12T13:08:08.651683+00:00",
+  "registros": 30,
+  "fontes": [
+    "painel_fila_priorizada"
+  ],
+  "nota": "",
+  "sha256": "46cadb22db436d02818ef63421e90aa91f667d4841f84bedb0979ec595a6962d",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

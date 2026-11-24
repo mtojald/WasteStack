@@ -6,11 +6,11 @@ venv/
 .env
 .ipynb_checkpoints/
 
-# Camadas geradas pelo pipeline (recriadas pelos notebooks)
+# Silver: gerada pelo pipeline e com tabelas linha a linha; fica fora do Git.
+# Gold: vai para o Git desde 24/11/2026 (só tabelas derivadas, sem dado pessoal), para quem clonar
+# já rodar a aplicação. Depois de rodar o pipeline, faça commit da Gold atualizada.
 data/silver/*
-data/gold/*
 !data/silver/.gitkeep
-!data/gold/.gitkeep
 
 # Bronze bruto com dado pessoal (antes da limpeza): nunca vai para o Git.
 # Só a versão limpa (sem a coluna ou com hash) entra em data/bronze/<dataset>/.

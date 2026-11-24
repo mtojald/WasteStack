@@ -1,0 +1,12 @@
+{
+  "tabela": "app_mapa_risco",
+  "gerada_em": "2026-11-12T13:08:02.634052+00:00",
+  "registros": 1514,
+  "fontes": [
+    "motor_score_h3_semana"
+  ],
+  "nota": "",
+  "sha256": "a7199ee06386656da0a0d30197802fdbc98540e3393fcd83954464fdcd4ea778",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

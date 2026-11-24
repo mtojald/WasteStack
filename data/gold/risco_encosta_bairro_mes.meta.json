@@ -1,0 +1,12 @@
+{
+  "tabela": "risco_encosta_bairro_mes",
+  "gerada_em": "2026-11-12T13:39:35.157381+00:00",
+  "registros": 1612,
+  "fontes": [
+    "acao_defesa_civil (restrito)"
+  ],
+  "nota": "agregado bairro × mês; nunca rua × dia",
+  "sha256": "a5c3a66c14ee7975fc2567e40f4b54ac5680651a28c11689b7bdd04eef4065d4",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

@@ -1,0 +1,12 @@
+{
+  "tabela": "painel_fila_priorizada",
+  "gerada_em": "2026-11-12T13:08:08.264833+00:00",
+  "registros": 30,
+  "fontes": [
+    "motor_score_h3_semana"
+  ],
+  "nota": "limiar 50, capacidade 30",
+  "sha256": "8bf52a0afc903aef17e9439723cbc48f83f9392ca3981e845437a8c21585430e",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}

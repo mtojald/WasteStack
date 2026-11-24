@@ -1,0 +1,12 @@
+{
+  "tabela": "app_missoes",
+  "gerada_em": "2026-11-12T13:09:34.338512+00:00",
+  "registros": 42,
+  "fontes": [
+    "motor_componentes_h3"
+  ],
+  "nota": "",
+  "sha256": "c781fcf84e30846b1ef172200c390eabdfa90f43bb32a863adb651643d94c4bf",
+  "uso": "local; publicação exige as regras de agregação",
+  "crs": "não espacial"
+}
