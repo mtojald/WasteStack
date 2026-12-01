@@ -132,20 +132,30 @@ create table if not exists config(chave text primary key, valor text);
 
 
 class Banco:
-    def __init__(self, caminho):
-        caminho.parent.mkdir(parents=True, exist_ok=True)
-        self.con = sqlite3.connect(caminho, check_same_thread=False, isolation_level=None)
-        self.con.row_factory = sqlite3.Row
-        self.con.executescript(ESQUEMA)
+    def __init__(self, caminho, *, url=None, token=None):
+        if url:
+            import libsql
+
+            self.con = libsql.connect(url, auth_token=token, isolation_level=None)
+            for comando in ESQUEMA.split(";"):
+                if comando.strip():
+                    self.con.execute(comando)
+        else:
+            caminho.parent.mkdir(parents=True, exist_ok=True)
+            self.con = sqlite3.connect(caminho, check_same_thread=False, isolation_level=None)
+            self.con.executescript(ESQUEMA)
 
     def q(self, sql, args=()):
         with TRAVA:
-            return [dict(r) for r in self.con.execute(sql, args).fetchall()]
+            cursor = self.con.execute(sql, args)
+            colunas = [coluna[0] for coluna in cursor.description]
+            return [dict(zip(colunas, linha)) for linha in cursor.fetchall()]
 
     def um(self, sql, args=()):
         with TRAVA:
-            r = self.con.execute(sql, args).fetchone()
-            return dict(r) if r else None
+            cursor = self.con.execute(sql, args)
+            linha = cursor.fetchone()
+            return dict(zip((coluna[0] for coluna in cursor.description), linha)) if linha is not None else None
 
     def x(self, sql, args=()):
         with TRAVA:
@@ -318,15 +328,21 @@ def credenciais():
     arq = OPERACIONAL / "credenciais_demo.json"
     if arq.exists():
         return json.loads(arq.read_text(encoding="utf-8"))["pin_gestor"]
-    pin = os.environ.get("WASTESTACK_PIN_GESTOR") or f"{secrets.randbelow(10000):04d}"
+    pin = os.environ.get("WASTESTACK_PIN_GESTOR")
+    if not pin:
+        pin = secrets.token_urlsafe(24) if os.environ.get("TURSO_DATABASE_URL") else f"{secrets.randbelow(10000):04d}"
     arq.write_text(json.dumps({"pin_gestor": pin, "aviso": "PIN local de demonstração; não é controle de acesso de produção"}, ensure_ascii=False, indent=2), encoding="utf-8")
     return pin
 
 
 def iniciar():
+    url = os.environ.get("TURSO_DATABASE_URL")
+    token = os.environ.get("TURSO_AUTH_TOKEN")
+    if (url or token or os.environ.get("RENDER") == "true") and not (url and token):
+        raise RuntimeError("Configure TURSO_DATABASE_URL e TURSO_AUTH_TOKEN para preservar contas e sessões.")
     OPERACIONAL.mkdir(parents=True, exist_ok=True)
     E.dados = Dados()
-    E.db = Banco(OPERACIONAL / "wastestack.db")
+    E.db = Banco(OPERACIONAL / "wastestack.db", url=url, token=token)
     E.pin_gestor = credenciais()
     E.resumo = None
     with E.db.transacao():
@@ -1012,7 +1028,9 @@ def main():
     else:
         print("AVISO: o front (web/dist) não foi montado. Rode 'npm install' e 'npm run build' na pasta web/ (ou use o Docker).")
     print(f"Protótipos do design (histórico, números fixos no HTML): /recife/, /recife/v2.html e /recife/v1.html")
-    print(f"Protótipo anterior de reporte (histórico): /prototipo-anterior · PIN do gestor: {E.pin_gestor}\n")
+    print("Protótipo anterior de reporte (histórico): /prototipo-anterior")
+    if not os.environ.get("TURSO_DATABASE_URL"):
+        print(f"PIN local do gestor: {E.pin_gestor}\n")
     # No Docker o servidor escuta em 0.0.0.0 dentro do contêiner; o docker-compose publica a porta só em 127.0.0.1.
     uvicorn.run(app, host=os.environ.get("WASTESTACK_HOST", "127.0.0.1"), port=porta, log_level="warning")
 

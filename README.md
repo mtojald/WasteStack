@@ -80,6 +80,8 @@ Com o servidor rodando (Opção 2), rode `npm run dev` dentro de `web/` e abra h
 
 Para uma revisão hospedada, rode a imagem do `Dockerfile` em uma instância com HTTPS e um volume gravável em `/app/data/operacional` (UID 1000) para preservar contas e sessões. A imagem inclui as tabelas Gold. A instância serve o app completo pela porta interna 8156.
 
+No Render Free, use um banco **libSQL** do Turso para conservar os dados quando o serviço reiniciar. Configure `TURSO_DATABASE_URL` e `TURSO_AUTH_TOKEN` no ambiente do serviço Docker. A verificação de saúde usa `/api/saude`.
+
 Se o frontend de revisão estiver na Vercel, use `web` como **Root Directory** e defina `WASTESTACK_API_ORIGIN` com a origem HTTPS dessa instância. Publique novamente para aplicar as rotas de `web/vercel.ts`. Confira se `/entrar` abre diretamente e se `/api/saude` responde com JSON antes de distribuir o link.
 
 1. Abra http://127.0.0.1:8156/entrar e crie uma conta de teste em **Criar conta de teste** (qualquer e-mail e uma senha de 8+ caracteres), marcando **Cidadão** ou **Gestor**. As contas ficam só no banco local (`data/operacional/`, fora do Git) e a senha é guardada como hash PBKDF2. Sem login, as páginas mandam para `/entrar`; o botão **Sair** fica no topo. Os dados vêm de http://127.0.0.1:8156/api/dados-publicos (a documentação da API fica em `/api/docs`).
