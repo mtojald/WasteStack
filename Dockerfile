@@ -1,6 +1,6 @@
 # WasteStack — imagem única para a aplicação local, o pipeline e os testes.
 # Dois estágios: o Node monta o front (pasta web/, React + Vite) e a imagem final, só com Python, serve o
-# front montado e a API (FastAPI). Os dados (data/) não entram na imagem: são montados como volume pelo docker-compose.
+# front montado e a API (FastAPI). A imagem inclui as tabelas Gold versionadas.
 
 # ---- 1. front: npm ci + vite build -> /web/dist
 FROM node:22-slim AS front
@@ -28,6 +28,7 @@ RUN pip install -r requirements-app.txt
 COPY src/ src/
 COPY app/ app/
 COPY config/ config/
+COPY data/gold/ data/gold/
 COPY pipeline/ pipeline/
 COPY notebooks/ notebooks/
 COPY tests/ tests/
