@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://wastestack-revisao.onrender.com/api/:path*"
+    },
+    { "source": "/entrar", "destination": "/index.html" },
+    { "source": "/destino", "destination": "/index.html" },
+    { "source": "/recife/destino.html", "destination": "/index.html" }
+  ]
+}
