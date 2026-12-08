@@ -3,7 +3,7 @@
 // cinza = referência; ocre = método.
 export const TINTA = '#1C1A17';
 export const SUAVE = '#6B645A';
-export const PAPEL = '#F6F2EA';
+export const PAPEL = '#F8F1D9';
 export const MANGUE_900 = '#1E3A33';
 export const MANGUE_700 = '#2F5D50';
 export const MANGUE_500 = '#5E8A7B';

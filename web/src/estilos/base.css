@@ -8,8 +8,8 @@
   --superficie-quente: #f8f1d9;
   --areia-suave: #ead9c7;
 
-  /* Camadas e contexto hídrico */
-  --agua: #267f91;
+  /* Rota-teto dos cards */
+  --card-type: #327D35;
 
   /* Escala semântica de focos de lixo */
   --risco-baixo: #f2df91;
@@ -18,10 +18,10 @@
   --risco-cronico: #783729;
 
   /* Texto e bordas */
-  --texto: #1e241f;
+  --texto: #783729;
   --texto-marca: #63382f;
-  --texto-suave: #4f5b52;
-  --borda: #d6e2d1;
+  --texto-suave: #63382F;
+  --borda: #d1e2e2;
 
   --font-titulo: 'Poppins', system-ui, sans-serif;
   --font-subtitulo: 'Montserrat', system-ui, sans-serif;
@@ -78,7 +78,7 @@ button { font-family: inherit; cursor: pointer; }
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(255, 255, 255, 0.94);
+  background: #327D35;
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--borda);
 }
@@ -115,14 +115,14 @@ button { font-family: inherit; cursor: pointer; }
 
 .marca-titulo strong {
   font-size: 17px;
-  color: var(--texto);
+  color: #F8F1D9;
   letter-spacing: -0.02em;
 }
 
 .marca-titulo span {
   font-family: var(--mono);
   font-size: 11px;
-  color: var(--texto-suave);
+  color: #F8F1D9;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -139,7 +139,7 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: 8px;
   font-size: 13.5px;
   font-weight: 600;
-  color: var(--texto-suave);
+  color: #F8F1D9;
 }
 
 .nav-links a:hover {
@@ -377,7 +377,7 @@ button { font-family: inherit; cursor: pointer; }
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--agua);
+  color: var(--card-type);
   margin: 0 0 6px;
 }
 
