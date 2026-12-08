@@ -31,5 +31,5 @@ data/validacao/
 .pytest_cache/
 test-results/
 
-# Documentos do projeto ficam na pasta de documentos, não no repositório
+.vscode/
 Claude outputs/

@@ -1,123 +1,158 @@
-import { useEffect, useMemo, useState } from 'react';
-import { carregarDados, quemSou, sair } from './api.js';
-import { apagarSessao, guardarSessao, lerSessao } from './sessao.js';
-import { derivar } from './derivar.js';
-import { Perfil } from './componentes/base.jsx';
-import Topo, { Indice } from './componentes/Topo.jsx';
-import Pulso from './blocos/Pulso.jsx';
-import Orcamento from './blocos/Orcamento.jsx';
-import Atendimento from './blocos/Atendimento.jsx';
-import Recorrencia from './blocos/Recorrencia.jsx';
-import Territorio from './blocos/Territorio.jsx';
-import Relevo from './blocos/Relevo.jsx';
-import Equidade from './blocos/Equidade.jsx';
-import Descarte from './blocos/Descarte.jsx';
-import Cuidado from './blocos/Cuidado.jsx';
-import Apendice from './blocos/Apendice.jsx';
-import Destino, { secoesDestino } from './blocos/Destino.jsx';
-import Entrar from './paginas/Entrar.jsx';
-
-const secoes = [['orcamento','Orçamento'], ['atendimento','Atendimento'], ['recorrencia','Recorrência'],
-  ['territorio','Território'], ['relevo','Morro e rio'], ['equidade','Equidade'], ['descarte','Redes de descarte'],
-  ['cuidado','Como ler'], ['apendice','Fontes']];
-const ehDestino = caminho => ['/destino', '/destino/', '/recife/destino.html'].includes(caminho);
-const VOLTAS = ['/', '/destino'];  // para onde a tela de entrada pode mandar depois do login
-const irPara = id => () => { window.location.hash = id; };
-
-function Pagina({ sessao, destino, aoSair, aoExpirar }) {
-  const perfil = sessao.usuario.perfil;
-  const [dados, setDados] = useState(null);
-  const [erro, setErro] = useState('');
-  const [tentativa, tentar] = useState(0);
-  useEffect(() => {
-    const controle = new AbortController();
-    let consultando = false;
-    const atualizar = async () => {
-      if (consultando || document.hidden) return;
-      consultando = true;
-      try {
-        const proximo = await carregarDados(perfil, destino, sessao.token, controle.signal);
-        if (!controle.signal.aborted) { setDados(proximo); setErro(''); }
-      } catch (e) {
-        if (controle.signal.aborted) return;
-        if (e.status === 401 || e.status === 403) aoExpirar();
-        else setErro(e.message);
-      } finally { consultando = false; }
-    };
-    atualizar();
-    document.addEventListener('visibilitychange', atualizar);
-    const timer = window.setInterval(atualizar, 60000);
-    return () => { controle.abort(); clearInterval(timer); document.removeEventListener('visibilitychange', atualizar); };
-  }, [perfil, destino, tentativa]);
-  const pronto = Boolean(dados);
-  useEffect(() => {
-    document.title = (destino ? 'Descarte e destino' : 'Limpeza urbana') + ' · Recife em Dados';
-    if (pronto && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
-  }, [pronto, destino]);
-  const x = useMemo(() => dados && !destino ? derivar(dados) : null, [dados, destino]);
-  return <Perfil.Provider value={{ ehGestor: perfil === 'gestor', figuras: dados?.figuras ?? {} }}>
-    <Topo usuario={sessao.usuario} aoSair={aoSair} destino={destino} gerado={dados?.gerado_em} />
-    <main className="caderno" id="principal">
-      {erro && <div className="aviso" role="alert">{dados ? 'Falha ao atualizar. Exibindo a última consulta.' : 'Não foi possível carregar os dados.'} {erro} <button onClick={() => tentar(t => t + 1)}>Tentar novamente</button></div>}
-      {!pronto && !erro && <p role="status">Consultando os dados públicos…</p>}
-      {pronto && (destino ? <Destino dados={dados} indice={<Indice secoes={secoesDestino}/>} /> : <>
-        <div id="pulso"><Pulso x={x}/></div><Indice secoes={secoes}/>
-        <div className="conteudo"><Orcamento x={x} irPara={irPara}/><Atendimento x={x}/><Recorrencia x={x}/>
-          <Territorio x={x} mapa={dados.mapa}/><Relevo x={x}/><Equidade x={x}/><Descarte x={x}/>
-          <Cuidado x={x}/><Apendice x={x} pipeline={dados.pipeline}/></div></>)}
-    </main>
-  </Perfil.Provider>;
-}
+import { useEffect } from 'react';
+import MapaWasteTrack from './componentes/MapaWasteTrack.jsx';
+import logoWasteStack from './componentes/Logo1Transparente.svg';
 
 export default function App() {
-  const [caminho, setCaminho] = useState(() => window.location.pathname);
-  const [sessao, setSessao] = useState(lerSessao);
-  const [conferida, setConferida] = useState(() => !lerSessao());
-  const [aviso, setAviso] = useState('');
-  const naEntrada = caminho === '/entrar' || caminho === '/entrar/';
-
-  function ir(para) {
-    window.history.replaceState(null, '', para);
-    setCaminho(para.split(/[?#]/)[0]);
-  }
-
-  // Confere no servidor se a sessão guardada ainda vale (o servidor pode ter sido reiniciado com outro banco).
   useEffect(() => {
-    if (conferida) return;
-    quemSou(sessao.token)
-      .then(u => setSessao(s => ({ ...s, usuario: { id: u.id, apelido: u.apelido, perfil: u.perfil } })))
-      .catch(e => { if (e.status === 401) { apagarSessao(); setSessao(null); } })
-      .finally(() => setConferida(true));
+    document.title = 'WasteTrack · Radar de Focos de Lixo do Recife (WasteStack)';
   }, []);
 
-  // Sem sessão: vai para /entrar e guarda a página pedida. Com sessão: sai de /entrar para a página certa.
-  useEffect(() => {
-    if (!conferida) return;
-    if (!sessao && !naEntrada) {
-      const volta = VOLTAS.includes(caminho) && caminho !== '/' ? `?volta=${encodeURIComponent(caminho)}` : '';
-      ir('/entrar' + volta);
-    } else if (sessao && naEntrada) {
-      const volta = new URLSearchParams(window.location.search).get('volta');
-      ir(VOLTAS.includes(volta) ? volta : '/');
-    }
-  }, [conferida, sessao, naEntrada]);
+  return (
+    <div className="app-wastetrack">
+      <header className="topbar">
+        <div className="topbar-inner">
+          <div className="marca">
+            <img src={logoWasteStack} alt="Logo WasteStack" className="marca-logo-img" />
+            <div className="marca-titulo">
+              <strong>WasteTrack</strong>
+              <span>MVP · WasteStack Cleantech</span>
+            </div>
+          </div>
 
-  function aoEntrar(nova) {
-    guardarSessao(nova);
-    setAviso('');
-    setSessao(nova);
-  }
+          <nav className="nav-links" aria-label="Navegação principal">
+            <a href="#mapa">Mapa interativo</a>
+            <a href="#como-ler">Por que este mapa existe</a>
+            <a href="#dados">Dados do Recife</a>
+            <a href="#processo">Como funciona</a>
+          </nav>
 
-  function encerrar(mensagem) {
-    if (sessao) sair(sessao.token).catch(() => { /* a sessão some do navegador mesmo sem resposta */ });
-    apagarSessao();
-    setAviso(mensagem);
-    setSessao(null);
-  }
+          <span className="pill-mvp">Recife · Dados Abertos</span>
+        </div>
+      </header>
 
-  if (!conferida) return <p className="carregando-acesso" role="status">Conferindo o acesso…</p>;
-  if (!sessao || naEntrada) return <Entrar aoEntrar={aoEntrar} aviso={aviso} />;
-  return <Pagina key={sessao.usuario.perfil + caminho} sessao={sessao} destino={ehDestino(caminho)}
-    aoSair={() => encerrar('Você saiu. Até a próxima.')}
-    aoExpirar={() => encerrar('Sua sessão terminou. Entre de novo para continuar.')} />;
+      <main className="container">
+        {/* HIGHLIGHT PRINCIPAL: MAPA */}
+        <section id="mapa" className="hero-mapa">
+          <div className="hero-cabecalho">
+            <div>
+              <h1>Mapa interativo de focos de lixo no Recife</h1>
+              <p>
+                Traduzimos tabelas densas dos serviços públicos de limpeza urbana (Central 156 e camadas
+                territoriais) em um mapa acessível para cidadãos e gestores acompanharem onde o acúmulo de
+                resíduos se repete — especialmente perto dos canais e rios da cidade.
+              </p>
+            </div>
+          </div>
+
+          <MapaWasteTrack />
+        </section>
+
+        {/* REPERTÓRIO E TRADUÇÃO DOS DADOS */}
+        <div className="secoes-repertorio">
+          <section id="como-ler" className="secao-card">
+            <p className="secao-tag">Tradução dos dados</p>
+            <h2>Por que criamos o WasteTrack?</h2>
+            <p className="secao-intro">
+              Bases governamentais como a da Central 156 reúnem dezenas de milhares de linhas em planilhas
+              técnicas difíceis de interpretar. O WasteTrack filtra registros ligados a descarte irregular
+              (entulho, lixo, limpeza e capinação) e os agrupa geograficamente para revelar padrões visíveis
+              a qualquer pessoa.
+            </p>
+
+            <div className="grid-duas">
+              <div className="caixa-info">
+                <h3>Do modelo reativo para o preventivo</h3>
+                <p>
+                  Hoje a limpeza urbana costuma agir depois que o problema já entupiu bueiros e canais.
+                  Mapear a recorrência permite antecipar pontos críticos antes que as chuvas transformem o
+                  lixo terrestre em alagamento.
+                </p>
+              </div>
+              <div className="caixa-info">
+                <h3>Como interpretar cada ponto</h3>
+                <p>
+                  Clique em qualquer círculo no mapa para ver quantos chamados foram registrados naquele
+                  perímetro (~11 m). Quando um círculo escuro coincide com a faixa azul-petróleo, indica
+                  acúmulo crônico em área marginal de rio ou canal.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="dados" className="secao-card">
+            <p className="secao-tag">Contexto da pesquisa</p>
+            <h2>O cenário dos resíduos em números</h2>
+            <p className="secao-intro">
+              O mapa conecta-se a um problema estrutural levantado pela equipe WasteStack a partir de dados
+              oficiais da Prefeitura do Recife (Emlurb) e do panorama nacional da ABREMA.
+            </p>
+
+            <div className="grid-kpis">
+              <div className="kpi alerta">
+                <span className="kpi-valor">+44 mil t</span>
+                <span className="kpi-rotulo">retiradas dos 99 canais do Recife em 2025</span>
+                <span className="kpi-fonte">Fonte: Prefeitura do Recife / Emlurb</span>
+              </div>
+              <div className="kpi alerta">
+                <span className="kpi-valor">R$ 8,5 mi</span>
+                <span className="kpi-rotulo">investidos por ano na limpeza de canais</span>
+                <span className="kpi-fonte">Fonte: Prefeitura do Recife (2026)</span>
+              </div>
+              <div className="kpi">
+                <span className="kpi-valor">~980 t</span>
+                <span className="kpi-rotulo">interceptadas por ecobarreiras em 2025</span>
+                <span className="kpi-fonte">Fonte: Prefeitura do Recife / Emlurb</span>
+              </div>
+              <div className="kpi">
+                <span className="kpi-valor">40,3%</span>
+                <span className="kpi-rotulo">dos 81,6 mi t de resíduos no Brasil com destino inadequado</span>
+                <span className="kpi-fonte">Fonte: ABREMA (Panorama 2024)</span>
+              </div>
+            </div>
+          </section>
+
+          <section id="processo" className="secao-card">
+            <p className="secao-tag">Visão WasteStack</p>
+            <h2>Plano de evolução: do mapa à gestão preditiva</h2>
+            <p className="secao-intro">
+              Nossa meta até 2028 é cobrir os pontos críticos de descarte irregular do Recife com
+              monitoramento contínuo, reduzindo em 15% o volume de resíduos que chega aos canais nesses pontos.
+            </p>
+
+            <div className="passos-grid">
+              <div className="passo">
+                <span className="passo-num">1</span>
+                <h3>Mapear pontos críticos</h3>
+                <p>Identificar onde, quanto e com que frequência o descarte irregular acontece.</p>
+              </div>
+              <div className="passo">
+                <span className="passo-num">2</span>
+                <h3>Cruzar camadas</h3>
+                <p>Relacionar chamados do 156, faixas marginais de canais, chuvas e coleta.</p>
+              </div>
+              <div className="passo">
+                <span className="passo-num">3</span>
+                <h3>Identificar padrões</h3>
+                <p>Priorizar focos de maior recorrência em vez de depender de rotas fixas cegas.</p>
+              </div>
+              <div className="passo">
+                <span className="passo-num">4</span>
+                <h3>Validar em campo</h3>
+                <p>Testar clareza e utilidade do mapa com moradores e profissionais da área.</p>
+              </div>
+              <div className="passo">
+                <span className="passo-num">5</span>
+                <h3>Apoiar decisões</h3>
+                <p>Entregar inteligência para o poder público (B2G) e rastreabilidade ESG (B2B).</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer className="rodape">
+        WasteTrack · MVP desenvolvido pela equipe WasteStack (CESAR School) · Dados públicos da Prefeitura do Recife e IBGE.
+      </footer>
+    </div>
+  );
 }
