@@ -44,7 +44,6 @@ export default function App() {
           </nav>
 
           <div className="topbar-acoes">
-            <span className="pill-mvp">Recife · Dados Abertos</span>
             <button
               type="button"
               className="btn-tema-topbar"
@@ -71,7 +70,7 @@ export default function App() {
             </div>
           </div>
 
-          <MapaWasteTrack tema={tema} aoAlternarTema={alternarTema} />
+          <MapaWasteTrack tema={tema} />
         </section>
 
         {/* REPERTÓRIO E TRADUÇÃO DOS DADOS */}

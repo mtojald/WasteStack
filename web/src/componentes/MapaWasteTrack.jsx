@@ -8,7 +8,7 @@ const ESTILOS = {
   escuro: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
 };
 
-export default function MapaWasteTrack({ tema, aoAlternarTema }) {
+export default function MapaWasteTrack({ tema }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const baseGeoRef = useRef(null);
@@ -256,17 +256,6 @@ export default function MapaWasteTrack({ tema, aoAlternarTema }) {
               <span>Áreas próximas a canais e rios</span>
             </div>
           </div>
-        </div>
-
-        <div className="painel-bloco" style={{ marginTop: 'auto' }}>
-          <button
-            type="button"
-            className="btn-tema"
-            aria-pressed={tema === 'escuro'}
-            onClick={aoAlternarTema}
-          >
-            Alternar página e mapa: {tema === 'claro' ? 'Modo escuro' : 'Modo claro'}
-          </button>
         </div>
       </aside>
 

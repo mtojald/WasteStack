@@ -152,9 +152,10 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .marca-titulo span {
-  font-family: var(--mono);
+  font-family: var(--font-texto);
+  font-weight: 600;
   font-size: 11px;
-  color: var(--topbar-texto);
+  color: #F8F1D9;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -178,17 +179,6 @@ button { font-family: inherit; cursor: pointer; }
   background: var(--fundo-pagina);
   color: var(--verde-escuro);
   text-decoration: none;
-}
-
-.pill-mvp {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: var(--fundo-pagina);
-  color: var(--verde-escuro);
-  border: 1px solid var(--verde-suave);
 }
 
 .topbar-acoes {
@@ -283,10 +273,11 @@ button { font-family: inherit; cursor: pointer; }
 
 .painel-bloco h2 {
   margin: 0 0 8px;
-  font-size: 13px;
-  font-family: var(--mono);
+  font-size: 12.5px;
+  font-family: var(--font-subtitulo);
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--verde-escuro);
 }
 
@@ -378,21 +369,6 @@ button { font-family: inherit; cursor: pointer; }
   flex: none;
 }
 
-.btn-tema {
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--borda);
-  background: var(--superficie);
-  color: var(--texto);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.btn-tema:hover {
-  border-color: var(--verde-escuro);
-  color: var(--verde-escuro);
-}
-
 .popup-foco-conteudo {
   color: var(--texto);
   font-family: var(--font-texto);
@@ -452,11 +428,11 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .secao-tag {
-  font-family: var(--mono);
+  font-family: var(--font-subtitulo);
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   color: var(--card-type);
   margin: 0 0 6px;
 }
@@ -494,9 +470,11 @@ button { font-family: inherit; cursor: pointer; }
 
 .kpi-valor {
   display: block;
-  font-family: var(--mono);
-  font-size: 28px;
+  font-family: var(--font-titulo);
+  font-size: 30px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
   color: var(--verde-escuro);
   line-height: 1.1;
   margin-bottom: 6px;
@@ -566,7 +544,7 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: 50%;
   background: var(--verde-escuro);
   color: #fff;
-  font-family: var(--mono);
+  font-family: var(--font-titulo);
   font-size: 13px;
   font-weight: 700;
   margin-bottom: 10px;
@@ -581,12 +559,4 @@ button { font-family: inherit; cursor: pointer; }
   margin: 0;
   font-size: 13px;
   color: var(--texto-suave);
-}
-
-.rodape {
-  text-align: center;
-  font-size: 13px;
-  color: var(--texto-suave);
-  padding: 20px;
-  border-top: 1px solid var(--borda);
 }
