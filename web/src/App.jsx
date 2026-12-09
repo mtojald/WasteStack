@@ -1,14 +1,31 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import MapaWasteTrack from './componentes/MapaWasteTrack.jsx';
 import logoWasteStack from './componentes/Logo1Transparente.svg';
 
+const CHAVE_TEMA = 'wastestack-tema';
+
+function temaInicial() {
+  const salvo = window.localStorage.getItem(CHAVE_TEMA);
+  if (salvo === 'claro' || salvo === 'escuro') return salvo;
+  const hora = new Date().getHours();
+  return hora >= 6 && hora <= 18 ? 'claro' : 'escuro';
+}
+
 export default function App() {
+  const [tema, setTema] = useState(temaInicial);
+
   useEffect(() => {
     document.title = 'WasteTrack · Radar de Focos de Lixo do Recife (WasteStack)';
   }, []);
 
+  useEffect(() => {
+    window.localStorage.setItem(CHAVE_TEMA, tema);
+  }, [tema]);
+
+  const alternarTema = () => setTema((atual) => (atual === 'claro' ? 'escuro' : 'claro'));
+
   return (
-    <div className="app-wastetrack">
+    <div className="app-wastetrack" data-tema={tema}>
       <header className="topbar">
         <div className="topbar-inner">
           <div className="marca">
@@ -26,7 +43,17 @@ export default function App() {
             <a href="#processo">Como funciona</a>
           </nav>
 
-          <span className="pill-mvp">Recife · Dados Abertos</span>
+          <div className="topbar-acoes">
+            <span className="pill-mvp">Recife · Dados Abertos</span>
+            <button
+              type="button"
+              className="btn-tema-topbar"
+              aria-pressed={tema === 'escuro'}
+              onClick={alternarTema}
+            >
+              Ativar modo {tema === 'claro' ? 'escuro' : 'claro'}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -44,7 +71,7 @@ export default function App() {
             </div>
           </div>
 
-          <MapaWasteTrack />
+          <MapaWasteTrack tema={tema} aoAlternarTema={alternarTema} />
         </section>
 
         {/* REPERTÓRIO E TRADUÇÃO DOS DADOS */}

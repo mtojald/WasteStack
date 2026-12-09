@@ -3,8 +3,11 @@
   --verde-destaque: #69ce50;
   --verde-escuro: #327d35;
   --verde-suave: #b8e6a5;
+  --topbar-fundo: #327d35;
+  --topbar-texto: #f8f1d9;
   --fundo-pagina: #eef5e9;
   --superficie: #ffffff;
+  --superficie-alt: #fafcf9;
   --superficie-quente: #f8f1d9;
   --areia-suave: #ead9c7;
 
@@ -22,6 +25,7 @@
   --texto-marca: #63382f;
   --texto-suave: #63382F;
   --borda: #d1e2e2;
+  --borda-indicador: rgba(30, 36, 31, 0.25);
 
   --font-titulo: 'Poppins', system-ui, sans-serif;
   --font-subtitulo: 'Montserrat', system-ui, sans-serif;
@@ -34,6 +38,34 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+
+.app-wastetrack {
+  min-height: 100vh;
+  background: var(--fundo-pagina);
+  color: var(--texto);
+  color-scheme: light;
+}
+
+.app-wastetrack[data-tema="escuro"] {
+  --verde-destaque: #a6d88c;
+  --verde-escuro: #8bcf91;
+  --verde-suave: #3d5941;
+  --topbar-fundo: #22352A;
+  --topbar-texto: #edf4ee;
+  --fundo-pagina: #17251D;
+  --superficie: #1b251f;
+  --superficie-alt: #2B4032;
+  --superficie-quente: #30271f;
+  --areia-suave: #BD6246;
+  --card-type: #a6d88c;
+  --texto: #F8F1D9;
+  --texto-marca: #e4c5b5;
+  --texto-suave: #D8DDCE;
+  --borda: #39483e;
+  --borda-indicador: rgba(237, 242, 237, 0.35);
+  --sombra: 0 2px 16px rgba(0, 0, 0, 0.24);
+  color-scheme: dark;
+}
 
 body {
   margin: 0;
@@ -78,7 +110,7 @@ button { font-family: inherit; cursor: pointer; }
   position: sticky;
   top: 0;
   z-index: 30;
-  background: #327D35;
+  background: var(--topbar-fundo);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--borda);
 }
@@ -115,14 +147,14 @@ button { font-family: inherit; cursor: pointer; }
 
 .marca-titulo strong {
   font-size: 17px;
-  color: #F8F1D9;
+  color: var(--topbar-texto);
   letter-spacing: -0.02em;
 }
 
 .marca-titulo span {
   font-family: var(--mono);
   font-size: 11px;
-  color: #F8F1D9;
+  color: var(--topbar-texto);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -139,7 +171,7 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: 8px;
   font-size: 13.5px;
   font-weight: 600;
-  color: #F8F1D9;
+  color: var(--topbar-texto);
 }
 
 .nav-links a:hover {
@@ -157,6 +189,26 @@ button { font-family: inherit; cursor: pointer; }
   background: var(--fundo-pagina);
   color: var(--verde-escuro);
   border: 1px solid var(--verde-suave);
+}
+
+.topbar-acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-tema-topbar {
+  padding: 7px 10px;
+  border: 1px solid rgba(248, 241, 217, 0.55);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--topbar-texto);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.btn-tema-topbar:hover {
+  background: rgba(248, 241, 217, 0.14);
 }
 
 /* ---------------------------------------------------------------- Container geral */
@@ -219,7 +271,7 @@ button { font-family: inherit; cursor: pointer; }
   display: flex;
   flex-direction: column;
   gap: 18px;
-  background: #fafcf9;
+  background: var(--superficie-alt);
 }
 
 @media (max-width: 960px) {
@@ -316,7 +368,7 @@ button { font-family: inherit; cursor: pointer; }
 .legenda-bolinha {
   border-radius: 50%;
   flex: none;
-  border: 1px solid rgba(30, 36, 31, 0.25);
+  border: 1px solid var(--borda-indicador);
 }
 
 .legenda-linha {
@@ -339,6 +391,34 @@ button { font-family: inherit; cursor: pointer; }
 .btn-tema:hover {
   border-color: var(--verde-escuro);
   color: var(--verde-escuro);
+}
+
+.popup-foco-conteudo {
+  color: var(--texto);
+  font-family: var(--font-texto);
+  font-size: 13px;
+}
+
+.popup-foco-servicos {
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.app-wastetrack[data-tema="escuro"] .maplibregl-popup-content {
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.app-wastetrack[data-tema="escuro"] .maplibregl-popup-tip {
+  border-color: var(--superficie);
+}
+
+.app-wastetrack[data-tema="escuro"] .maplibregl-ctrl-group {
+  background: var(--superficie);
+}
+
+.app-wastetrack[data-tema="escuro"] .maplibregl-ctrl-group button {
+  filter: invert(1);
 }
 
 .mapa-canvas-wrap {
@@ -450,7 +530,7 @@ button { font-family: inherit; cursor: pointer; }
   padding: 18px;
   border-radius: var(--raio);
   border: 1px solid var(--borda);
-  background: #fafcf9;
+  background: var(--superficie-alt);
 }
 
 .caixa-info h3 {

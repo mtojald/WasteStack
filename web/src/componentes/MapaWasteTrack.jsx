@@ -8,18 +8,12 @@ const ESTILOS = {
   escuro: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
 };
 
-const temaInicial = () => {
-  const h = new Date().getHours();
-  return h >= 6 && h <= 18 ? 'claro' : 'escuro';
-};
-
-export default function MapaWasteTrack() {
+export default function MapaWasteTrack({ tema, aoAlternarTema }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const baseGeoRef = useRef(null);
   const focosGeoRef = useRef(null);
 
-  const [tema, setTema] = useState(temaInicial);
   const [mostrarBairros, setMostrarBairros] = useState(true);
   const [mostrarCanais, setMostrarCanais] = useState(true);
   const [status, setStatus] = useState({
@@ -36,7 +30,11 @@ export default function MapaWasteTrack() {
         type: 'line',
         source: 'bairros-recife',
         layout: { visibility: mostrarBairros ? 'visible' : 'none' },
-        paint: { 'line-color': '#327d35', 'line-width': 1, 'line-opacity': 0.35 },
+        paint: {
+          'line-color': tema === 'escuro' ? '#a9c4b9' : '#327d35',
+          'line-width': 1,
+          'line-opacity': 0.35,
+        },
       });
     }
 
@@ -78,7 +76,7 @@ export default function MapaWasteTrack() {
           ],
           'circle-opacity': 0.85,
           'circle-stroke-width': 1.2,
-          'circle-stroke-color': '#1e241f',
+          'circle-stroke-color': tema === 'escuro' ? '#f8f1d9' : '#1e241f',
         },
       });
     }
@@ -111,13 +109,13 @@ export default function MapaWasteTrack() {
     map.on('click', 'camada-circulos-lixo', (e) => {
       const coords = e.features[0].geometry.coordinates.slice();
       const { volume_estimado, servicos } = e.features[0].properties;
-      new maplibregl.Popup()
+      new maplibregl.Popup({ className: 'popup-foco' })
         .setLngLat(coords)
         .setHTML(
-          `<div style="font-family: sans-serif; font-size: 13px; color: #1e241f;">
+          `<div class="popup-foco-conteudo">
             <strong>Foco identificado</strong><br/>
             <b>${volume_estimado}</b> chamado(s) agrupado(s) neste raio de ~11 m.<br/>
-            <span style="color:#4f5b52; font-size:12px;">${servicos || 'Limpeza urbana / entulho'}</span>
+            <span class="popup-foco-servicos">${servicos || 'Limpeza urbana / entulho'}</span>
           </div>`
         )
         .addTo(map);
@@ -264,9 +262,10 @@ export default function MapaWasteTrack() {
           <button
             type="button"
             className="btn-tema"
-            onClick={() => setTema((t) => (t === 'claro' ? 'escuro' : 'claro'))}
+            aria-pressed={tema === 'escuro'}
+            onClick={aoAlternarTema}
           >
-            Alternar mapa: {tema === 'claro' ? 'Modo escuro' : 'Modo claro'}
+            Alternar página e mapa: {tema === 'claro' ? 'Modo escuro' : 'Modo claro'}
           </button>
         </div>
       </aside>
