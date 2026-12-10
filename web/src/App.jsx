@@ -5,6 +5,21 @@ import logoWasteStack from './componentes/Logo1Transparente.svg';
 
 const CHAVE_TEMA = 'wastestack-tema';
 
+const LINKS_HUB = [
+  { id: 'proposito', rotulo: 'Propósito' },
+  { id: 'produtos', rotulo: 'Produtos' },
+  { id: 'equipe', rotulo: 'Quem somos' },
+  { id: 'contato', rotulo: 'Contato' },
+];
+
+const LINKS_WASTETRACE = [
+  { id: 'mapa', rotulo: 'Mapa' },
+  { id: 'como-ler', rotulo: 'Como ler' },
+  { id: 'dados', rotulo: 'Números' },
+  { id: 'impacto', rotulo: 'Para quem é' },
+  { id: 'processo', rotulo: 'Evolução' },
+];
+
 function temaInicial() {
   const salvo = window.localStorage.getItem(CHAVE_TEMA);
   if (salvo === 'claro' || salvo === 'escuro') return salvo;
@@ -19,6 +34,11 @@ function rotaInicial() {
 export default function App() {
   const [tema, setTema] = useState(temaInicial);
   const [pagina, setPagina] = useState(rotaInicial);
+  const [secaoAtiva, setSecaoAtiva] = useState(() =>
+    rotaInicial() === 'wastetrace' ? 'mapa' : ''
+  );
+
+  const linksAtuais = pagina === 'hub' ? LINKS_HUB : LINKS_WASTETRACE;
 
   useEffect(() => {
     document.title =
@@ -37,12 +57,34 @@ export default function App() {
     return () => window.removeEventListener('popstate', aoMudarHistorico);
   }, []);
 
+  useEffect(() => {
+    const lista = pagina === 'hub' ? LINKS_HUB : LINKS_WASTETRACE;
+    setSecaoAtiva(pagina === 'wastetrace' ? 'mapa' : '');
+
+    const secoes = lista.map(({ id }) => document.getElementById(id)).filter(Boolean);
+    if (!secoes.length) return;
+
+    const observer = new IntersectionObserver(
+      (entradas) => {
+        const visivel = entradas
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visivel) setSecaoAtiva(visivel.target.id);
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+
+    secoes.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, [pagina]);
+
   function navegar(destino) {
     const caminho = destino === 'wastetrace' ? '/wastetrace' : '/';
     if (window.location.pathname !== caminho) {
       window.history.pushState({}, '', caminho);
     }
     setPagina(destino);
+    setSecaoAtiva(destino === 'wastetrace' ? 'mapa' : '');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -65,28 +107,27 @@ export default function App() {
             </div>
           </button>
 
-          {pagina === 'hub' ? (
-            <nav className="nav-links" aria-label="Navegação principal">
-              <a href="#proposito">Propósito</a>
-              <a href="#produtos">Produtos</a>
-              <a href="#equipe">Quem somos</a>
-              <a href="#contato">Contato</a>
-            </nav>
-          ) : (
-            <nav className="nav-links" aria-label="Navegação do WasteTrace">
-              <a href="#mapa">Mapa</a>
-              <a href="#como-ler">Como ler</a>
-              <a href="#dados">Números</a>
-              <a href="#impacto">Para quem é</a>
-              <a href="#processo">Evolução</a>
-            </nav>
-          )}
+          <nav
+            className="nav-links"
+            aria-label={pagina === 'hub' ? 'Navegação principal' : 'Navegação do WasteTrace'}
+          >
+            {linksAtuais.map(({ id, rotulo }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className={secaoAtiva === id ? 'ativo' : ''}
+                onClick={() => setSecaoAtiva(id)}
+              >
+                {rotulo}
+              </a>
+            ))}
+          </nav>
 
           <div className="topbar-acoes">
             {pagina === 'hub' ? (
               <button
                 type="button"
-                className="btn-topbar-destaque"
+                className="btn-topbar-nav"
                 onClick={() => navegar('wastetrace')}
               >
                 Abrir WasteTrace →
@@ -94,10 +135,10 @@ export default function App() {
             ) : (
               <button
                 type="button"
-                className="btn-topbar-link"
+                className="btn-topbar-nav"
                 onClick={() => navegar('hub')}
               >
-                Sobre a WasteStack
+                ← Sobre a WasteStack
               </button>
             )}
 

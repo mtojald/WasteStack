@@ -31,9 +31,11 @@ from wastestack.dados_publicos import para_perfil  # noqa: E402
 from wastestack.destino import ARQUIVO as ARQUIVO_DESTINO, MATERIAIS, para_perfil_destino  # noqa: E402
 
 from . import regras  # noqa: E402
+from . import focos_156  # noqa: E402
 from .regras import RegraViolada  # noqa: E402
 
 GOLD = Path(os.environ.get("WASTESTACK_GOLD", RAIZ / "data" / "gold"))
+BRONZE = Path(os.environ.get("WASTESTACK_BRONZE", RAIZ / "data" / "bronze"))
 OPERACIONAL = Path(os.environ.get("WASTESTACK_OPERACIONAL", RAIZ / "data" / "operacional"))
 WEB = Path(os.environ.get("WASTESTACK_WEB", RAIZ / "web" / "dist"))  # front montado (npm run build na pasta web/)
 H3_RES = 9
@@ -679,6 +681,14 @@ def mapa_base():
     return {"bairros": E.dados.bairros_geojson, "faixas": E.dados.faixas_geojson, "vias": E.dados.vias_geojson,
             "fontes": "Bairros: Área urbana (Prefeitura do Recife). Faixas marginais: Prefeitura do Recife (base legal de 2003 e 2008)."}
 
+
+@app.get("/api/mapa/focos")
+def mapa_focos(ano: str | None = None):
+    """Retorna em GeoJSON os focos agrupados a partir de data/bronze/156/."""
+    try:
+        return focos_156.obter_focos(BRONZE / "156", ano)
+    except (FileNotFoundError, ValueError) as e:
+        raise HTTPException(404, str(e))
 
 @app.get("/api/mapa/risco")
 def mapa_risco(u=Depends(usuario_atual)):

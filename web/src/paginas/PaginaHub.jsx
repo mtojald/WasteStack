@@ -34,7 +34,7 @@ export default function PaginaHub({ tema, aoAbrirWasteTrace }) {
     <main className="container hub-container">
       {/* ABERTURA COM LOCKUP COMPLETO DA MARCA */}
       <section id="inicio" className="hub-marca-hero">
-        <div className="hub-lockup">
+        <div className="hub-lockup hub-lockup-compacto">
           <img
             src={logoAtual}
             alt="Símbolo da WasteStack"
@@ -46,51 +46,53 @@ export default function PaginaHub({ tema, aoAbrirWasteTrace }) {
           <p className="hub-lockup-slogan">Sua Gestão de Resíduos Mais Inteligente</p>
         </div>
 
-        <p className="hub-marca-descricao">
-          Iniciativa de tecnologia limpa (<strong>Cleantech</strong>) que transforma dados espalhados
-          do Recife em inteligência prática — ajudando prefeituras, empresas e cidadãos a agirem antes
-          que o lixo chegue aos bueiros, canais e rios.
-        </p>
+        <div className="hub-hero hub-hero-abaixo">
+          <div className="hub-hero-texto">
+            <span className="hub-badge">Cleantech · Recife, PE</span>
+            <p className="hub-lead">
+              A <strong>WasteStack</strong> transforma dados espalhados do Recife em inteligência
+              prática — ajudando prefeituras, empresas e cidadãos a agirem antes que o lixo chegue
+              aos bueiros, canais e rios.
+            </p>
+            <div className="hub-acoes">
+              <button type="button" className="btn-primario" onClick={aoAbrirWasteTrace}>
+                Explorar o WasteTrace →
+              </button>
+              <a href="#proposito" className="btn-secundario">
+                Conhecer a iniciativa
+              </a>
+            </div>
+          </div>
 
-        <div className="hub-acoes hub-acoes-centro">
-          <button type="button" className="btn-primario" onClick={aoAbrirWasteTrace}>
-            Explorar o WasteTrace (MVP) →
-          </button>
-          <a href="#proposito" className="btn-secundario">
-            Conhecer a iniciativa
-          </a>
-        </div>
-
-        <aside className="hub-tese-faixa" aria-label="Resumo da proposta">
-          <div className="hub-tese-texto">
+          <aside className="hub-destaque-card" aria-label="Resumo da proposta">
             <p className="secao-tag">Nossa tese</p>
             <h2>"Antecipar é o produto."</h2>
             <p>
               Em vez de esperar o canal entupir para acionar equipes de emergência, cruzamos registros
               públicos e mapas do território para apontar onde o acúmulo se repete.
             </p>
-          </div>
-          <div className="hub-mini-stats">
-            <div>
-              <strong>B2G</strong>
-              <span>Prefeituras e limpeza urbana</span>
+            <div className="hub-mini-stats">
+              <div>
+                <strong>B2G</strong>
+                <span>Prefeituras e limpeza urbana</span>
+              </div>
+              <div>
+                <strong>B2B</strong>
+                <span>Logística reversa e ESG</span>
+              </div>
+              <div>
+                <strong>2028</strong>
+                <span>Meta: -15% de lixo nos canais críticos</span>
+              </div>
             </div>
-            <div>
-              <strong>B2B</strong>
-              <span>Logística reversa e ESG</span>
-            </div>
-            <div>
-              <strong>2028</strong>
-              <span>Meta: -15% de lixo nos canais críticos</span>
-            </div>
-          </div>
-        </aside>
+          </aside>
+        </div>
       </section>
 
       {/* GOLDEN CIRCLE: POR QUÊ -> COMO -> O QUÊ */}
       <section id="proposito" className="secao-card">
-        <p className="secao-tag">Nosso Golden Circle</p>
-        <h2>Por que a WasteStack existe</h2>
+        <p className="secao-tag">Nosso propósito</p>
+        <h2>Por que a WasteStack existe?</h2>
         <p className="secao-intro">
           Partimos de uma convicção simples antes de escolher qualquer ferramenta: tecnologia só faz
           sentido quando melhora a vida real de quem mora e trabalha na cidade.
@@ -169,10 +171,15 @@ export default function PaginaHub({ tema, aoAbrirWasteTrace }) {
           <div className="produto-roadmap">
             <h4>O que vem depois na plataforma</h4>
             <p>
-              O WasteTrace é a base de uma visão maior — o que chamamos de <em>"Waze da zeladoria
-              urbana"</em>:
+              Hoje o mapa é aberto para qualquer pessoa explorar sem cadastro. Nas próximas etapas,
+              o WasteTrace evolui para o que chamamos de <em>"um mapa colaborativo que guia a limpeza urbana em tempo real"</em>:
             </p>
             <ul>
+              <li>
+                <strong>Perfis Cidadão e Gestor:</strong> contas para moradores reportarem e
+                confirmarem focos de lixo com pontuação, além de um painel dedicado para prefeituras
+                priorizarem e acompanharem demandas.
+              </li>
               <li>
                 <strong>Rotas preditivas:</strong> sugerir onde a coleta deve atuar primeiro antes das
                 chuvas.
@@ -182,8 +189,8 @@ export default function PaginaHub({ tema, aoAbrirWasteTrace }) {
                 ambientais e logística reversa (ESG).
               </li>
               <li>
-                <strong>Integração em campo:</strong> alertas colaborativos da população e futura
-                conexão com sensores e lixeiras inteligentes.
+                <strong>Sensores em campo:</strong> futura conexão com equipamentos e lixeiras
+                inteligentes para monitoramento contínuo.
               </li>
             </ul>
           </div>

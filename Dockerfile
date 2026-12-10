@@ -29,6 +29,7 @@ COPY src/ src/
 COPY app/ app/
 COPY config/ config/
 COPY data/gold/ data/gold/
+COPY data/bronze/156/ data/bronze/156/
 COPY pipeline/ pipeline/
 COPY notebooks/ notebooks/
 COPY tests/ tests/

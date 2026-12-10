@@ -33,6 +33,7 @@ export default function MapaWasteTrace({ tema }) {
   const mapRef = useRef(null);
   const baseGeoRef = useRef(null);
   const focosGeoRef = useRef(null);
+  const reqIdRef = useRef(0);
   const cameraRef = useRef({
     center: [-34.90, -8.05],
     zoom: 11.4,
@@ -43,40 +44,59 @@ export default function MapaWasteTrace({ tema }) {
   const [mostrarBairros, setMostrarBairros] = useState(true);
   const [mostrarCanais, setMostrarCanais] = useState(true);
   const [categoriasAtivas, setCategoriasAtivas] = useState(() => CATEGORIAS.map((c) => c.id));
+  const [anosDisponiveis, setAnosDisponiveis] = useState([]);
+  const [anoSelecionado, setAnoSelecionado] = useState('');
+  const [carregando, setCarregando] = useState(true);
   const [status, setStatus] = useState({
     ok: false,
-    texto: 'Carregue um CSV do 156 (ex.: 156_2025.csv) para plotar os focos de lixo no mapa.',
+    texto: 'Carregando base da Central 156...',
   });
+
+  const filtrosRef = useRef({ mostrarBairros, mostrarCanais, categoriasAtivas });
+  filtrosRef.current = { mostrarBairros, mostrarCanais, categoriasAtivas };
 
   function aplicarCamadas(map) {
     registrarIconesMapa(map, tema);
+    const {
+      mostrarBairros: verBairros,
+      mostrarCanais: verCanais,
+      categoriasAtivas: cats,
+    } = filtrosRef.current;
+
+    const antesDosFocos = map.getLayer('camada-focos-lixo') ? 'camada-focos-lixo' : undefined;
 
     // 1. Bairros do Recife
     if (baseGeoRef.current?.bairros && !map.getSource('bairros-recife')) {
       map.addSource('bairros-recife', { type: 'geojson', data: baseGeoRef.current.bairros });
-      map.addLayer({
-        id: 'camada-bairros',
-        type: 'line',
-        source: 'bairros-recife',
-        layout: { visibility: mostrarBairros ? 'visible' : 'none' },
-        paint: {
-          'line-color': tema === 'escuro' ? '#a9c4b9' : '#327d35',
-          'line-width': 1,
-          'line-opacity': 0.35,
+      map.addLayer(
+        {
+          id: 'camada-bairros',
+          type: 'line',
+          source: 'bairros-recife',
+          layout: { visibility: verBairros ? 'visible' : 'none' },
+          paint: {
+            'line-color': tema === 'escuro' ? '#a9c4b9' : '#327d35',
+            'line-width': 1,
+            'line-opacity': 0.35,
+          },
         },
-      });
+        antesDosFocos
+      );
     }
 
     // 2. Faixas marginais de canais e rios
     if (baseGeoRef.current?.faixas && !map.getSource('faixas-canais')) {
       map.addSource('faixas-canais', { type: 'geojson', data: baseGeoRef.current.faixas });
-      map.addLayer({
-        id: 'camada-faixas',
-        type: 'fill',
-        source: 'faixas-canais',
-        layout: { visibility: mostrarCanais ? 'visible' : 'none' },
-        paint: { 'fill-color': '#267f91', 'fill-opacity': 0.32 },
-      });
+      map.addLayer(
+        {
+          id: 'camada-faixas',
+          type: 'fill',
+          source: 'faixas-canais',
+          layout: { visibility: verCanais ? 'visible' : 'none' },
+          paint: { 'fill-color': '#267f91', 'fill-opacity': 0.32 },
+        },
+        antesDosFocos
+      );
     }
 
     // 3. Focos de lixo com símbolos por categoria
@@ -89,7 +109,7 @@ export default function MapaWasteTrace({ tema }) {
         id: 'camada-focos-lixo',
         type: 'symbol',
         source: 'focos-lixo',
-        filter: ['in', ['get', 'categoria'], ['literal', categoriasAtivas]],
+        filter: ['in', ['get', 'categoria'], ['literal', cats]],
         layout: {
           'icon-image': ['get', 'icone'],
           'icon-size': [
@@ -109,7 +129,52 @@ export default function MapaWasteTrace({ tema }) {
     }
   }
 
-  // Inicializa o mapa MapLibre
+  async function carregarFocosApi(ano = '') {
+    const idAtual = ++reqIdRef.current;
+    setCarregando(true);
+    setStatus({
+      ok: false,
+      texto: ano === 'todos'
+        ? 'Carregando todos os anos da Central 156...'
+        : `Carregando chamados do 156${ano ? ` (${ano})` : ''}...`,
+    });
+
+    try {
+      const url = ano ? `/api/mapa/focos?ano=${encodeURIComponent(ano)}` : '/api/mapa/focos';
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const dados = await resp.json();
+
+      if (idAtual !== reqIdRef.current) return;
+
+      focosGeoRef.current = dados.geojson;
+      setAnosDisponiveis(dados.anos_disponiveis || []);
+      setAnoSelecionado(dados.ano);
+
+      if (mapRef.current?.isStyleLoaded()) aplicarCamadas(mapRef.current);
+
+      const rotuloPeriodo = dados.ano === 'todos' ? 'todos os anos' : dados.ano;
+      setStatus({
+        ok: true,
+        texto: `${dados.chamados_validos.toLocaleString('pt-BR')} chamados (${rotuloPeriodo}) agrupados em ${dados.total_focos.toLocaleString('pt-BR')} focos.`,
+      });
+    } catch {
+      if (idAtual !== reqIdRef.current) return;
+      setStatus({
+        ok: false,
+        texto: 'Não foi possível carregar automaticamente pela API. Você ainda pode enviar um CSV abaixo.',
+      });
+    } finally {
+      if (idAtual === reqIdRef.current) setCarregando(false);
+    }
+  }
+
+  // Busca os focos do 156 automaticamente ao abrir a página
+  useEffect(() => {
+    carregarFocosApi();
+  }, []);
+
+  // Inicializa o mapa MapLibre preservando zoom e posição ao trocar de tema
   useEffect(() => {
     const map = new maplibregl.Map({
       container: containerRef.current,
@@ -192,7 +257,9 @@ export default function MapaWasteTrace({ tema }) {
     const arquivo = ev.target.files?.[0];
     if (!arquivo) return;
 
-    setStatus({ ok: false, texto: 'Processando tabela do 156...' });
+    reqIdRef.current += 1; // cancela qualquer resposta pendente da API
+    setCarregando(true);
+    setStatus({ ok: false, texto: `Processando ${arquivo.name}...` });
 
     Papa.parse(arquivo, {
       header: true,
@@ -256,12 +323,15 @@ export default function MapaWasteTrace({ tema }) {
           }),
         };
 
+        setAnoSelecionado('custom');
         if (mapRef.current?.isStyleLoaded()) aplicarCamadas(mapRef.current);
 
         setStatus({
           ok: true,
-          texto: `${validos.toLocaleString('pt-BR')} chamados agrupados em ${Object.keys(agrupados).length.toLocaleString('pt-BR')} focos.`,
+          texto: `${validos.toLocaleString('pt-BR')} chamados (${arquivo.name}) agrupados em ${Object.keys(agrupados).length.toLocaleString('pt-BR')} focos.`,
         });
+        setCarregando(false);
+        ev.target.value = '';
       },
     });
   }
@@ -271,13 +341,44 @@ export default function MapaWasteTrace({ tema }) {
       <aside className="mapa-painel" aria-label="Controles e legenda do mapa">
         <div className="painel-bloco">
           <h2>1. Base de chamados</h2>
-          <div className="upload-box">
-            <label htmlFor="csv-156">Carregar tabela do 156 (.csv)</label>
-            <input id="csv-156" type="file" accept=".csv" onChange={aoEscolherCsv} />
-          </div>
+
+          {anosDisponiveis.length > 0 && (
+            <div className="seletor-periodo">
+              <label htmlFor="periodo-156">Período (Central 156)</label>
+              <select
+                id="periodo-156"
+                value={anoSelecionado}
+                disabled={carregando}
+                onChange={(e) => carregarFocosApi(e.target.value)}
+              >
+                {anosDisponiveis.map((ano) => (
+                  <option key={ano} value={ano}>
+                    {ano}
+                  </option>
+                ))}
+                {anosDisponiveis.length > 1 && (
+                  <option value="todos">Todos os anos</option>
+                )}
+                {anoSelecionado === 'custom' && (
+                  <option value="custom" disabled>
+                    Arquivo CSV manual
+                  </option>
+                )}
+              </select>
+            </div>
+          )}
+
           <div className={`status-mapa${status.ok ? ' ok' : ''}`} style={{ marginTop: 10 }}>
             {status.texto}
           </div>
+
+          <details className="upload-manual">
+            <summary>Carregar outro CSV manualmente</summary>
+            <div className="upload-box" style={{ marginTop: 8 }}>
+              <label htmlFor="csv-156">Tabela do 156 (.csv)</label>
+              <input id="csv-156" type="file" accept=".csv" onChange={aoEscolherCsv} />
+            </div>
+          </details>
         </div>
 
         <div className="painel-bloco">

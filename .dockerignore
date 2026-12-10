@@ -3,6 +3,9 @@
 venv
 data/*
 !data/gold/
+!data/bronze/
+data/bronze/*
+!data/bronze/156/
 Claude outputs
 **/__pycache__
 **/*.pyc
