@@ -981,10 +981,11 @@ def _regra(_, e: RegraViolada):
 
 
 @app.get("/")
+@app.get("/wastetrace")
 @app.get("/entrar")
 @app.get("/destino")
 def inicio():
-    """As duas páginas públicas usam o mesmo aplicativo React."""
+    """As páginas públicas usam o mesmo aplicativo React."""
     if not (WEB / "index.html").exists():
         raise HTTPException(503, "Interface ainda não montada. Execute npm run build na pasta web.")
     return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
