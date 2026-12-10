@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import Papa from 'papaparse';
+import {
+  CATEGORIAS,
+  classificarServico,
+  nivelPorVolume,
+  registrarIconesMapa,
+} from './servicos156.js';
 
 const maplibregl = window.maplibregl;
 
@@ -8,7 +14,21 @@ const ESTILOS = {
   escuro: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
 };
 
-export default function MapaWasteTrack({ tema }) {
+function IconeForma({ forma }) {
+  return (
+    <svg viewBox="0 0 20 20" width="16" height="16" className="legenda-svg" aria-hidden="true">
+      {forma === 'circulo' && <circle cx="10" cy="10" r="7" />}
+      {forma === 'quadrado' && <rect x="3.5" y="3.5" width="13" height="13" rx="2.5" />}
+      {forma === 'triangulo' && <polygon points="10,2.5 18,17 2,17" />}
+      {forma === 'losango' && <polygon points="10,2 18,10 10,18 2,10" />}
+      {forma === 'gota' && (
+        <path d="M10 2.2 C14.8 8.2 16.5 11.4 15.2 14.5 A6 6 0 0 1 4.8 14.5 C3.5 11.4 5.2 8.2 10 2.2 Z" />
+      )}
+    </svg>
+  );
+}
+
+export default function MapaWasteTrace({ tema }) {
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const baseGeoRef = useRef(null);
@@ -16,13 +36,16 @@ export default function MapaWasteTrack({ tema }) {
 
   const [mostrarBairros, setMostrarBairros] = useState(true);
   const [mostrarCanais, setMostrarCanais] = useState(true);
+  const [categoriasAtivas, setCategoriasAtivas] = useState(() => CATEGORIAS.map((c) => c.id));
   const [status, setStatus] = useState({
     ok: false,
     texto: 'Carregue um CSV do 156 (ex.: 156_2025.csv) para plotar os focos de lixo no mapa.',
   });
 
   function aplicarCamadas(map) {
-    // 1. Bairros do Recife (da API /api/mapa/base)
+    registrarIconesMapa(map, tema);
+
+    // 1. Bairros do Recife
     if (baseGeoRef.current?.bairros && !map.getSource('bairros-recife')) {
       map.addSource('bairros-recife', { type: 'geojson', data: baseGeoRef.current.bairros });
       map.addLayer({
@@ -38,7 +61,7 @@ export default function MapaWasteTrack({ tema }) {
       });
     }
 
-    // 2. Faixas marginais de canais e rios (da API /api/mapa/base)
+    // 2. Faixas marginais de canais e rios
     if (baseGeoRef.current?.faixas && !map.getSource('faixas-canais')) {
       map.addSource('faixas-canais', { type: 'geojson', data: baseGeoRef.current.faixas });
       map.addLayer({
@@ -50,33 +73,31 @@ export default function MapaWasteTrack({ tema }) {
       });
     }
 
-    // 3. Focos de lixo (CSV processado)
+    // 3. Focos de lixo com símbolos por categoria
     if (focosGeoRef.current) {
-      if (map.getLayer('camada-circulos-lixo')) map.removeLayer('camada-circulos-lixo');
+      if (map.getLayer('camada-focos-lixo')) map.removeLayer('camada-focos-lixo');
       if (map.getSource('focos-lixo')) map.removeSource('focos-lixo');
 
       map.addSource('focos-lixo', { type: 'geojson', data: focosGeoRef.current });
       map.addLayer({
-        id: 'camada-circulos-lixo',
-        type: 'circle',
+        id: 'camada-focos-lixo',
+        type: 'symbol',
         source: 'focos-lixo',
+        filter: ['in', ['get', 'categoria'], ['literal', categoriasAtivas]],
+        layout: {
+          'icon-image': ['get', 'icone'],
+          'icon-size': [
+            'interpolate', ['linear'], ['get', 'volume_estimado'],
+            1, 0.52,
+            5, 0.78,
+            15, 1.05,
+            30, 1.32,
+          ],
+          'icon-allow-overlap': true,
+          'icon-ignore-placement': true,
+        },
         paint: {
-          'circle-color': [
-            'interpolate', ['linear'], ['get', 'volume_estimado'],
-            1, '#f2df91',
-            5, '#bd6246',
-            15, '#a4422f',
-            30, '#783729',
-          ],
-          'circle-radius': [
-            'interpolate', ['linear'], ['get', 'volume_estimado'],
-            1, 6,
-            5, 12,
-            20, 26,
-          ],
-          'circle-opacity': 0.85,
-          'circle-stroke-width': 1.2,
-          'circle-stroke-color': tema === 'escuro' ? '#f8f1d9' : '#1e241f',
+          'icon-opacity': 0.9,
         },
       });
     }
@@ -106,40 +127,49 @@ export default function MapaWasteTrack({ tema }) {
       aplicarCamadas(map);
     });
 
-    map.on('click', 'camada-circulos-lixo', (e) => {
+    map.on('click', 'camada-focos-lixo', (e) => {
       const coords = e.features[0].geometry.coordinates.slice();
-      const { volume_estimado, servicos } = e.features[0].properties;
+      const { volume_estimado, categoria_rotulo, servicos } = e.features[0].properties;
       new maplibregl.Popup({ className: 'popup-foco' })
         .setLngLat(coords)
         .setHTML(
           `<div class="popup-foco-conteudo">
-            <strong>Foco identificado</strong><br/>
+            <strong>${categoria_rotulo}</strong><br/>
             <b>${volume_estimado}</b> chamado(s) agrupado(s) neste raio de ~11 m.<br/>
-            <span class="popup-foco-servicos">${servicos || 'Limpeza urbana / entulho'}</span>
+            <span class="popup-foco-servicos">${servicos}</span>
           </div>`
         )
         .addTo(map);
     });
 
-    map.on('mouseenter', 'camada-circulos-lixo', () => { map.getCanvas().style.cursor = 'pointer'; });
-    map.on('mouseleave', 'camada-circulos-lixo', () => { map.getCanvas().style.cursor = ''; });
+    map.on('mouseenter', 'camada-focos-lixo', () => { map.getCanvas().style.cursor = 'pointer'; });
+    map.on('mouseleave', 'camada-focos-lixo', () => { map.getCanvas().style.cursor = ''; });
 
     return () => { map.remove(); mapRef.current = null; };
   }, [tema]);
 
-  // Liga/desliga camadas base
+  // Liga/desliga camadas territoriais e filtros de categoria
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !map.isStyleLoaded()) return;
+
     if (map.getLayer('camada-bairros')) {
       map.setLayoutProperty('camada-bairros', 'visibility', mostrarBairros ? 'visible' : 'none');
     }
     if (map.getLayer('camada-faixas')) {
       map.setLayoutProperty('camada-faixas', 'visibility', mostrarCanais ? 'visible' : 'none');
     }
-  }, [mostrarBairros, mostrarCanais]);
+    if (map.getLayer('camada-focos-lixo')) {
+      map.setFilter('camada-focos-lixo', ['in', ['get', 'categoria'], ['literal', categoriasAtivas]]);
+    }
+  }, [mostrarBairros, mostrarCanais, categoriasAtivas]);
 
-  // Processa o CSV do 156 (mesma lógica do seu mvp.html)
+  function alternarCategoria(id) {
+    setCategoriasAtivas((atual) =>
+      atual.includes(id) ? atual.filter((item) => item !== id) : [...atual, id]
+    );
+  }
+
   function aoEscolherCsv(ev) {
     const arquivo = ev.target.files?.[0];
     if (!arquivo) return;
@@ -157,38 +187,55 @@ export default function MapaWasteTrack({ tema }) {
         data.forEach((linha) => {
           const lat = parseFloat(linha.latitude);
           const lon = parseFloat(linha.longitude);
-          const servico = linha.SERVICO_DESCRICAO ? linha.SERVICO_DESCRICAO.toUpperCase() : '';
+          if (isNaN(lat) || isNaN(lon)) return;
 
-          if (!isNaN(lat) && !isNaN(lon)) {
-            const ehLixo =
-              servico.includes('ENTULHO') ||
-              servico.includes('LIXO') ||
-              servico.includes('LIMPEZA') ||
-              servico.includes('CAPINACAO');
+          const resultado = classificarServico(linha.SERVICO_DESCRICAO);
+          if (!resultado.valido) return;
 
-            if (ehLixo) {
-              const chave = `${lat.toFixed(4)},${lon.toFixed(4)}`;
-              if (!agrupados[chave]) {
-                agrupados[chave] = { lat, lon, volume: 1, tipos: new Set([servico]) };
-              } else {
-                agrupados[chave].volume += 1;
-                if (agrupados[chave].tipos.size < 3) agrupados[chave].tipos.add(servico);
-              }
-              validos++;
-            }
+          const chave = `${lat.toFixed(4)},${lon.toFixed(4)}`;
+          if (!agrupados[chave]) {
+            agrupados[chave] = {
+              lat,
+              lon,
+              volume: 0,
+              contagemCat: {},
+              contagemServ: {},
+            };
           }
+
+          const foco = agrupados[chave];
+          foco.volume += 1;
+          foco.contagemCat[resultado.categoria] = (foco.contagemCat[resultado.categoria] || 0) + 1;
+          foco.contagemServ[resultado.nomeFormatado] =
+            (foco.contagemServ[resultado.nomeFormatado] || 0) + 1;
+          validos++;
         });
+
+        const rotulosPorId = Object.fromEntries(CATEGORIAS.map((c) => [c.id, c.rotulo]));
 
         focosGeoRef.current = {
           type: 'FeatureCollection',
-          features: Object.values(agrupados).map((f) => ({
-            type: 'Feature',
-            geometry: { type: 'Point', coordinates: [f.lon, f.lat] },
-            properties: {
-              volume_estimado: f.volume,
-              servicos: Array.from(f.tipos).join(' · '),
-            },
-          })),
+          features: Object.values(agrupados).map((f) => {
+            const categoriaPrincipal = Object.entries(f.contagemCat).sort((a, b) => b[1] - a[1])[0][0];
+            const nivel = nivelPorVolume(f.volume);
+            const servicosFormatados = Object.entries(f.contagemServ)
+              .sort((a, b) => b[1] - a[1])
+              .slice(0, 3)
+              .map(([nome, qtd]) => (qtd > 1 ? `${nome} (${qtd})` : nome))
+              .join(' · ');
+
+            return {
+              type: 'Feature',
+              geometry: { type: 'Point', coordinates: [f.lon, f.lat] },
+              properties: {
+                volume_estimado: f.volume,
+                categoria: categoriaPrincipal,
+                categoria_rotulo: rotulosPorId[categoriaPrincipal],
+                icone: `${categoriaPrincipal}-${nivel}`,
+                servicos: servicosFormatados,
+              },
+            };
+          }),
         };
 
         if (mapRef.current?.isStyleLoaded()) aplicarCamadas(mapRef.current);
@@ -216,23 +263,41 @@ export default function MapaWasteTrack({ tema }) {
         </div>
 
         <div className="painel-bloco">
-          <h2>2. Camadas do território</h2>
+          <h2>2. Tipos de serviço (símbolo)</h2>
+          <div className="camadas-lista">
+            {CATEGORIAS.map((cat) => (
+              <label key={cat.id} className="camada-toggle">
+                <input
+                  type="checkbox"
+                  checked={categoriasAtivas.includes(cat.id)}
+                  onChange={() => alternarCategoria(cat.id)}
+                />
+                <IconeForma forma={cat.forma} />
+                <span>{cat.rotulo}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <div className="painel-bloco">
+          <h2>3. Camadas do território</h2>
           <div className="camadas-lista">
             <label className="camada-toggle">
               <input type="checkbox" checked={mostrarCanais} onChange={(e) => setMostrarCanais(e.target.checked)} />
-              Faixas marginais (rios e canais)
+              <span className="legenda-linha" style={{ background: '#267f91' }} />
+              <span>Faixas marginais (rios e canais)</span>
             </label>
             <label className="camada-toggle">
               <input type="checkbox" checked={mostrarBairros} onChange={(e) => setMostrarBairros(e.target.checked)} />
-              Limites dos bairros do Recife
+              <span>Limites dos bairros do Recife</span>
             </label>
           </div>
         </div>
 
         <div className="painel-bloco">
-          <h2>3. Como ler a legenda</h2>
+          <h2>4. Recorrência (cor e tamanho)</h2>
           <p style={{ marginBottom: 10 }}>
-            Cada círculo agrupa chamados de lixo, entulho, limpeza ou capinação em um raio de ~11 metros. Quanto maior e mais escuro, mais recorrente é o foco.
+            Cada símbolo agrupa chamados em um raio de ~11 metros. Quanto maior e mais escuro, mais recorrente é o foco.
           </p>
           <div className="legenda-escala">
             <div className="legenda-item">
@@ -250,10 +315,6 @@ export default function MapaWasteTrack({ tema }) {
             <div className="legenda-item">
               <span className="legenda-bolinha" style={{ width: 22, height: 22, background: '#783729' }} />
               <span>30+ chamados — acúmulo crônico</span>
-            </div>
-            <div className="legenda-item" style={{ marginTop: 4 }}>
-              <span className="legenda-linha" style={{ background: '#267f91' }} />
-              <span>Áreas próximas a canais e rios</span>
             </div>
           </div>
         </div>

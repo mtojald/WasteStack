@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import MapaWasteTrack from './componentes/MapaWasteTrack.jsx';
+import MapaWasteTrace from './componentes/MapaWasteTrace.jsx';
 import logoWasteStack from './componentes/Logo1Transparente.svg';
 
 const CHAVE_TEMA = 'wastestack-tema';
@@ -15,7 +15,7 @@ export default function App() {
   const [tema, setTema] = useState(temaInicial);
 
   useEffect(() => {
-    document.title = 'WasteTrack · Radar de Focos de Lixo do Recife (WasteStack)';
+    document.title = 'WasteTrace · Radar de Focos de Lixo do Recife (WasteStack)';
   }, []);
 
   useEffect(() => {
@@ -25,13 +25,13 @@ export default function App() {
   const alternarTema = () => setTema((atual) => (atual === 'claro' ? 'escuro' : 'claro'));
 
   return (
-    <div className="app-wastetrack" data-tema={tema}>
+    <div className="app-wastetrace" data-tema={tema}>
       <header className="topbar">
         <div className="topbar-inner">
           <div className="marca">
             <img src={logoWasteStack} alt="Logo WasteStack" className="marca-logo-img" />
             <div className="marca-titulo">
-              <strong>WasteTrack</strong>
+              <strong>WasteTrace</strong>
               <span>MVP · WasteStack Cleantech</span>
             </div>
           </div>
@@ -46,11 +46,27 @@ export default function App() {
           <div className="topbar-acoes">
             <button
               type="button"
-              className="btn-tema-topbar"
-              aria-pressed={tema === 'escuro'}
+              role="switch"
+              aria-checked={tema === 'escuro'}
+              aria-label={tema === 'claro' ? 'Ativar modo escuro' : 'Ativar modo claro'}
+              title={tema === 'claro' ? 'Ativar modo escuro' : 'Ativar modo claro'}
+              className="toggle-tema"
               onClick={alternarTema}
             >
-              Ativar modo {tema === 'claro' ? 'escuro' : 'claro'}
+              <span className="toggle-icone toggle-sol" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+              </span>
+
+              <span className="toggle-icone toggle-lua" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              </span>
+
+              <span className="toggle-bolinha" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -70,17 +86,17 @@ export default function App() {
             </div>
           </div>
 
-          <MapaWasteTrack tema={tema} />
+          <MapaWasteTrace tema={tema} />
         </section>
 
         {/* REPERTÓRIO E TRADUÇÃO DOS DADOS */}
         <div className="secoes-repertorio">
           <section id="como-ler" className="secao-card">
             <p className="secao-tag">Tradução dos dados</p>
-            <h2>Por que criamos o WasteTrack?</h2>
+            <h2>Por que criamos o WasteTrace?</h2>
             <p className="secao-intro">
               Bases governamentais como a da Central 156 reúnem dezenas de milhares de linhas em planilhas
-              técnicas difíceis de interpretar. O WasteTrack filtra registros ligados a descarte irregular
+              técnicas difíceis de interpretar. O WasteTrace filtra registros ligados a descarte irregular
               (entulho, lixo, limpeza e capinação) e os agrupa geograficamente para revelar padrões visíveis
               a qualquer pessoa.
             </p>
@@ -177,7 +193,7 @@ export default function App() {
       </main>
 
       <footer className="rodape">
-        WasteTrack · MVP desenvolvido pela equipe WasteStack (CESAR School) · Dados públicos da Prefeitura do Recife e IBGE.
+        WasteTrace · MVP desenvolvido pela equipe WasteStack (CESAR School) · Dados públicos da Prefeitura do Recife e IBGE.
       </footer>
     </div>
   );
