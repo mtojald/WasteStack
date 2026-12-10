@@ -616,3 +616,27 @@ button { font-family: inherit; cursor: pointer; }
   stroke: var(--texto);
   stroke-width: 1.4;
 }
+
+@media (min-width: 960px) {
+  .grid-kpis-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.secao-fontes {
+  background: var(--superficie-alt);
+}
+
+.lista-fontes {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px 24px;
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.lista-fontes strong {
+  color: var(--texto);
+}

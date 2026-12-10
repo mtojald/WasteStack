@@ -37,10 +37,11 @@ export default function App() {
           </div>
 
           <nav className="nav-links" aria-label="Navegação principal">
-            <a href="#mapa">Mapa interativo</a>
-            <a href="#como-ler">Por que este mapa existe</a>
-            <a href="#dados">Dados do Recife</a>
-            <a href="#processo">Como funciona</a>
+            <a href="#mapa">Mapa</a>
+            <a href="#como-ler">Como ler</a>
+            <a href="#dados">Números</a>
+            <a href="#impacto">Para quem é</a>
+            <a href="#processo">Evolução</a>
           </nav>
 
           <div className="topbar-acoes">
@@ -79,9 +80,9 @@ export default function App() {
             <div>
               <h1>Mapa interativo de focos de lixo no Recife</h1>
               <p>
-                Traduzimos tabelas densas dos serviços públicos de limpeza urbana (Central 156 e camadas
-                territoriais) em um mapa acessível para cidadãos e gestores acompanharem onde o acúmulo de
-                resíduos se repete — especialmente perto dos canais e rios da cidade.
+                Transformamos planilhas públicas complexas da Central 156 em um mapa fácil de explorar.
+                Veja onde os pedidos de limpeza, retirada de entulho e cuidados com canais se repetem na
+                cidade — e onde o acúmulo vira risco de alagamento.
               </p>
             </div>
           </div>
@@ -91,109 +92,195 @@ export default function App() {
 
         {/* REPERTÓRIO E TRADUÇÃO DOS DADOS */}
         <div className="secoes-repertorio">
+          {/* 1. COMO LER E POR QUE EXISTE */}
           <section id="como-ler" className="secao-card">
-            <p className="secao-tag">Tradução dos dados</p>
+            <p className="secao-tag">Entenda o mapa</p>
             <h2>Por que criamos o WasteTrace?</h2>
             <p className="secao-intro">
-              Bases governamentais como a da Central 156 reúnem dezenas de milhares de linhas em planilhas
-              técnicas difíceis de interpretar. O WasteTrace filtra registros ligados a descarte irregular
-              (entulho, lixo, limpeza e capinação) e os agrupa geograficamente para revelar padrões visíveis
-              a qualquer pessoa.
+              Os dados abertos da prefeitura reúnem dezenas de milhares de chamados espalhados em tabelas
+              difíceis de ler. O WasteTrace filtra automaticamente os registros ligados a resíduos — como
+              entulho, limpeza de canais, capinação, pontos críticos e falhas de coleta — e os agrupa no
+              mapa para que qualquer pessoa enxergue padrões em segundos.
             </p>
 
             <div className="grid-duas">
               <div className="caixa-info">
-                <h3>Do modelo reativo para o preventivo</h3>
+                <h3>Agir antes da chuva, não depois do estrago</h3>
                 <p>
-                  Hoje a limpeza urbana costuma agir depois que o problema já entupiu bueiros e canais.
-                  Mapear a recorrência permite antecipar pontos críticos antes que as chuvas transformem o
-                  lixo terrestre em alagamento.
+                  Hoje a limpeza urbana costuma trabalhar no modo "apagar incêndio": limpa o canal ou o
+                  bueiro só depois que ele já entupiu. Ao mostrar onde o lixo volta a se acumular toda
+                  semana, o mapa ajuda a antecipar o problema — é o que chamamos de{' '}
+                  <strong>gestão preventiva</strong>.
                 </p>
               </div>
               <div className="caixa-info">
-                <h3>Como interpretar cada ponto</h3>
+                <h3>Como ler os símbolos em 5 segundos</h3>
                 <p>
-                  Clique em qualquer círculo no mapa para ver quantos chamados foram registrados naquele
-                  perímetro (~11 m). Quando um círculo escuro coincide com a faixa azul-petróleo, indica
-                  acúmulo crônico em área marginal de rio ou canal.
+                  No mapa, cada ponto conta duas histórias: a <strong>forma do símbolo</strong> indica o
+                  tipo de problema (gota para canais, triângulo para ponto crítico, círculo para entulho,
+                  por exemplo), enquanto o <strong>tamanho e a cor</strong> mostram quantas vezes o mesmo
+                  local (~11 metros) recebeu chamados. Clique em qualquer ícone para ver os detalhes.
                 </p>
               </div>
             </div>
           </section>
 
+          {/* 2. DADOS EM NÚMEROS (6 KPIs) */}
           <section id="dados" className="secao-card">
-            <p className="secao-tag">Contexto da pesquisa</p>
-            <h2>O cenário dos resíduos em números</h2>
+            <p className="secao-tag">O problema em números</p>
+            <h2>Por que o lixo urbano é urgente no Recife e no Brasil</h2>
             <p className="secao-intro">
-              O mapa conecta-se a um problema estrutural levantado pela equipe WasteStack a partir de dados
-              oficiais da Prefeitura do Recife (Emlurb) e do panorama nacional da ABREMA.
+              Os pontos no mapa não são casos isolados. Eles fazem parte de um desafio estrutural que
+              custa milhões por ano aos cofres públicos e trava a reciclagem no país.
             </p>
 
-            <div className="grid-kpis">
+            <div className="grid-kpis grid-kpis-3">
               <div className="kpi alerta">
                 <span className="kpi-valor">+44 mil t</span>
                 <span className="kpi-rotulo">retiradas dos 99 canais do Recife em 2025</span>
-                <span className="kpi-fonte">Fonte: Prefeitura do Recife / Emlurb</span>
+                <span className="kpi-fonte">Prefeitura do Recife / Emlurb</span>
               </div>
               <div className="kpi alerta">
                 <span className="kpi-valor">R$ 8,5 mi</span>
-                <span className="kpi-rotulo">investidos por ano na limpeza de canais</span>
-                <span className="kpi-fonte">Fonte: Prefeitura do Recife (2026)</span>
+                <span className="kpi-rotulo">gastos por ano só na limpeza de canais</span>
+                <span className="kpi-fonte">Prefeitura do Recife (2026)</span>
+              </div>
+              <div className="kpi alerta">
+                <span className="kpi-valor">Até 15 t/mês</span>
+                <span className="kpi-rotulo">de lixo recolhidas em trechos críticos do Rio Capibaribe</span>
+                <span className="kpi-fonte">Levantamento local / limpeza urbana</span>
               </div>
               <div className="kpi">
                 <span className="kpi-valor">~980 t</span>
-                <span className="kpi-rotulo">interceptadas por ecobarreiras em 2025</span>
-                <span className="kpi-fonte">Fonte: Prefeitura do Recife / Emlurb</span>
+                <span className="kpi-rotulo">retidas por ecobarreiras (redes flutuantes nos rios) em 2025</span>
+                <span className="kpi-fonte">Prefeitura do Recife / Emlurb</span>
               </div>
               <div className="kpi">
                 <span className="kpi-valor">40,3%</span>
-                <span className="kpi-rotulo">dos 81,6 mi t de resíduos no Brasil com destino inadequado</span>
-                <span className="kpi-fonte">Fonte: ABREMA (Panorama 2024)</span>
+                <span className="kpi-rotulo">dos 81,6 mi t de lixo no Brasil vão para locais inadequados</span>
+                <span className="kpi-fonte">ABREMA · Panorama 2024</span>
+              </div>
+              <div className="kpi">
+                <span className="kpi-valor">8,7%</span>
+                <span className="kpi-rotulo">é a fatia do lixo urbano reciclada de fato no país</span>
+                <span className="kpi-fonte">Panorama nacional · baixa rastreabilidade</span>
               </div>
             </div>
           </section>
 
-          <section id="processo" className="secao-card">
-            <p className="secao-tag">Visão WasteStack</p>
-            <h2>Plano de evolução: do mapa à gestão preditiva</h2>
+          {/* 3. QUEM SENTE NA PELE E PARA QUEM É */}
+          <section id="impacto" className="secao-card">
+            <p className="secao-tag">Impacto real</p>
+            <h2>Quem sente na pele — e como o WasteTrace ajuda</h2>
             <p className="secao-intro">
-              Nossa meta até 2028 é cobrir os pontos críticos de descarte irregular do Recife com
-              monitoramento contínuo, reduzindo em 15% o volume de resíduos que chega aos canais nesses pontos.
+              Recife é uma cidade plana, cortada por rios e canais. Quando o lixo fica na rua, a primeira
+              chuva forte leva tudo para a água. Nossa plataforma foi pensada para conectar quem vive o
+              problema a quem tem o poder de resolvê-lo.
+            </p>
+
+            <div className="grid-duas">
+              <div className="caixa-info">
+                <h3>Moradores e comunidades</h3>
+                <p>
+                  Lixo acumulado entope bueiros, agrava alagamentos e aumenta riscos à saúde. Com o mapa,
+                  qualquer cidadão acompanha a situação do próprio bairro de forma transparente, sem
+                  precisar decifrar planilhas técnicas.
+                </p>
+              </div>
+              <div className="caixa-info">
+                <h3>Comércio local e pesca artesanal</h3>
+                <p>
+                  Em polos movimentados (como feiras e mercados), resíduos expostos geram mau cheiro e
+                  afastam clientes. Nos estuários, o plástico acumulado danifica redes e prejudica a renda
+                  de pescadores artesanais.
+                </p>
+              </div>
+              <div className="caixa-info">
+                <h3>Prefeituras e cooperativas de reciclagem</h3>
+                <p>
+                  Em vez de caminhões rodando em rotas fixas "às cegas" ou barreiras flutuantes que se
+                  rompem na chuva, gestores públicos passam a priorizar pontos crônicos — e cooperativas
+                  ganham fluxo mais organizado de recicláveis.
+                </p>
+              </div>
+              <div className="caixa-info">
+                <h3>Empresas com metas ambientais</h3>
+                <p>
+                  Indústrias e grandes marcas precisam provar por lei que recolhem e destinam corretamente
+                  suas embalagens (a chamada <strong>logística reversa</strong>). Dados rastreáveis
+                  ajudam a comprovar metas ambientais (<strong>ESG</strong>) de verdade, sem chute.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* 4. PLANO DE EVOLUÇÃO */}
+          <section id="processo" className="secao-card">
+            <p className="secao-tag">Próximos passos da WasteStack</p>
+            <h2>Do mapa aberto à gestão inteligente da cidade</h2>
+            <p className="secao-intro">
+              O WasteTrace é o primeiro passo da nossa meta para 2028: monitorar continuamente os pontos
+              críticos de descarte irregular do Recife e reduzir em 15% o volume de resíduos que chega
+              aos canais nesses locais.
             </p>
 
             <div className="passos-grid">
               <div className="passo">
                 <span className="passo-num">1</span>
                 <h3>Mapear pontos críticos</h3>
-                <p>Identificar onde, quanto e com que frequência o descarte irregular acontece.</p>
+                <p>Identificar onde, quanto e com que frequência o descarte irregular se repete.</p>
               </div>
               <div className="passo">
                 <span className="passo-num">2</span>
-                <h3>Cruzar camadas</h3>
-                <p>Relacionar chamados do 156, faixas marginais de canais, chuvas e coleta.</p>
+                <h3>Cruzar informações</h3>
+                <p>Juntar chamados do 156, proximidade de canais, histórico de chuvas e coleta.</p>
               </div>
               <div className="passo">
                 <span className="passo-num">3</span>
-                <h3>Identificar padrões</h3>
-                <p>Priorizar focos de maior recorrência em vez de depender de rotas fixas cegas.</p>
+                <h3>Antecipar gargalos</h3>
+                <p>Trocar rotas fixas por coleta priorizada nos pontos com maior chance de acúmulo.</p>
               </div>
               <div className="passo">
                 <span className="passo-num">4</span>
-                <h3>Validar em campo</h3>
-                <p>Testar clareza e utilidade do mapa com moradores e profissionais da área.</p>
+                <h3>Validar nas ruas</h3>
+                <p>Testar clareza e utilidade do mapa com moradores, gestores e equipes de campo.</p>
               </div>
               <div className="passo">
                 <span className="passo-num">5</span>
                 <h3>Apoiar decisões</h3>
-                <p>Entregar inteligência para o poder público (B2G) e rastreabilidade ESG (B2B).</p>
+                <p>Gerar relatórios confiáveis para prefeituras economizarem e empresas comprovarem reciclagem.</p>
               </div>
             </div>
+          </section>
+
+          {/* 5. FONTES E TRANSPARÊNCIA */}
+          <section id="fontes" className="secao-card secao-fontes">
+            <p className="secao-tag">Transparência</p>
+            <h2>De onde vêm esses dados?</h2>
+            <ul className="lista-fontes">
+              <li>
+                <strong>Central 156 · Dados Abertos do Recife:</strong> registros públicos de solicitações
+                de limpeza urbana, entulho, capinação, canais e coleta (Emlurb).
+              </li>
+              <li>
+                <strong>Camadas territoriais do Recife:</strong> limites oficiais dos bairros e faixas
+                marginais de rios e canais para mostrar a proximidade da água.
+              </li>
+              <li>
+                <strong>ABREMA (Panorama dos Resíduos Sólidos 2024):</strong> dados nacionais sobre
+                geração, coleta e destinação inadequada de lixo urbano.
+              </li>
+              <li>
+                <strong>Política Nacional de Resíduos Sólidos (Lei nº 12.305/2010):</strong> marco legal
+                que define regras de rastreamento, reciclagem e responsabilidade compartilhada no Brasil.
+              </li>
+            </ul>
           </section>
         </div>
       </main>
 
       <footer className="rodape">
-        WasteTrace · MVP desenvolvido pela equipe WasteStack (CESAR School) · Dados públicos da Prefeitura do Recife e IBGE.
+        WasteTrace · MVP desenvolvido pela equipe WasteStack (CESAR School) · Dados públicos da Prefeitura do Recife e ABREMA.
       </footer>
     </div>
   );

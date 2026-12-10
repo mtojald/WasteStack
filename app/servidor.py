@@ -1000,7 +1000,7 @@ def main():
     porta = int(os.environ.get("WASTESTACK_PORTA", "8156"))
     print(f"\nWasteStack — demonstração local em http://127.0.0.1:{porta}")
     if (WEB / "index.html").exists():
-        print(f"Recife em Dados: http://127.0.0.1:{porta}/entrar  · crie uma conta de teste (Cidadão ou Gestor) e entre")
+        print(f"WasteTrace pronto em: http://127.0.0.1:{porta}")
     else:
         print("AVISO: o front (web/dist) não foi montado. Rode 'npm install' e 'npm run build' na pasta web/ (ou use o Docker).")
     if not os.environ.get("TURSO_DATABASE_URL"):

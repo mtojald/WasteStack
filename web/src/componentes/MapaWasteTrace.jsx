@@ -33,6 +33,12 @@ export default function MapaWasteTrace({ tema }) {
   const mapRef = useRef(null);
   const baseGeoRef = useRef(null);
   const focosGeoRef = useRef(null);
+  const cameraRef = useRef({
+    center: [-34.90, -8.05],
+    zoom: 11.4,
+    bearing: 0,
+    pitch: 0,
+  });
 
   const [mostrarBairros, setMostrarBairros] = useState(true);
   const [mostrarCanais, setMostrarCanais] = useState(true);
@@ -108,11 +114,14 @@ export default function MapaWasteTrace({ tema }) {
     const map = new maplibregl.Map({
       container: containerRef.current,
       style: ESTILOS[tema],
-      center: [-34.90, -8.05],
-      zoom: 11.4,
+      center: cameraRef.current.center,
+      zoom: cameraRef.current.zoom,
+      bearing: cameraRef.current.bearing,
+      pitch: cameraRef.current.pitch,
     });
 
     map.addControl(new maplibregl.NavigationControl(), 'top-right');
+    map.addControl(new maplibregl.FullscreenControl(), 'top-right');
     mapRef.current = map;
 
     map.on('load', async () => {
@@ -145,7 +154,16 @@ export default function MapaWasteTrace({ tema }) {
     map.on('mouseenter', 'camada-focos-lixo', () => { map.getCanvas().style.cursor = 'pointer'; });
     map.on('mouseleave', 'camada-focos-lixo', () => { map.getCanvas().style.cursor = ''; });
 
-    return () => { map.remove(); mapRef.current = null; };
+    return () => {
+      cameraRef.current = {
+        center: map.getCenter(),
+        zoom: map.getZoom(),
+        bearing: map.getBearing(),
+        pitch: map.getPitch(),
+      };
+      map.remove();
+      mapRef.current = null;
+    };
   }, [tema]);
 
   // Liga/desliga camadas territoriais e filtros de categoria
