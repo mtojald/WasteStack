@@ -10,10 +10,15 @@ import json
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 RAIZ = Path(__file__).resolve().parents[1]
 SILVER, GOLD = RAIZ / "data" / "silver", RAIZ / "data" / "gold"
 CONTEXTO = RAIZ / "data" / "bronze" / "contexto_externo" / "2026-11-18"
+
+# Só a Gold é versionada; os cruzamentos com a fonte Silver são pulados quando ela não está montada.
+TEM_SILVER = (SILVER / "populacao_bairro.parquet").exists()
+so_com_silver = pytest.mark.skipif(not TEM_SILVER, reason="Silver não montada (rode o pipeline); só a Gold vem versionada")
 
 
 def _tem_chave(obj, chave):
@@ -33,6 +38,7 @@ def test_api_separa_perfis(api):
     assert "entulho_10k" not in json.dumps(cid.json()["mapa"])
 
 
+@so_com_silver
 def test_bairros_sem_ponto_conferem_com_a_silver(api):
     r = api.get("/api/pagina-destino?perfil=gestor", headers=api.gestor()).json()["longe"]
     pop = pd.read_parquet(SILVER / "populacao_bairro.parquet")
@@ -46,6 +52,7 @@ def test_bairros_sem_ponto_conferem_com_a_silver(api):
     assert [x["bairro"] for x in r["lista_sem_ponto"]] == sem.sort_values("populacao", ascending=False).bairro_nome.tolist()
 
 
+@so_com_silver
 def test_pedidos_do_156_conferem_com_a_silver(api):
     r = api.get("/api/pagina-destino?perfil=cidadao").json()["leitura_156"]
     o = pd.read_parquet(SILVER / "ocorrencia_156.parquet", columns=["servico_descricao", "data_demanda"])
@@ -56,6 +63,7 @@ def test_pedidos_do_156_conferem_com_a_silver(api):
     assert all(-1 <= c["r"] <= 1 for c in r["correlacoes"])
 
 
+@so_com_silver
 def test_mapa_tem_todos_os_bairros(api):
     m = api.get("/api/pagina-destino?perfil=cidadao").json()["mapa"]
     assert len(m["bairros"]) == len(pd.read_parquet(SILVER / "populacao_bairro.parquet"))
@@ -85,8 +93,10 @@ def test_locais_publicos_por_material(api):
 
 
 def test_pagina_servida(api):
+    """As rotas públicas servem o mesmo aplicativo React (ou 503 enquanto o front não foi montado)."""
     inicio = api.get("/")
-    for url in ("/destino", "/recife/destino.html"):
+    assert inicio.status_code in (200, 503)
+    for url in ("/destino", "/wastetrace", "/entrar"):
         pagina = api.get(url)
         assert pagina.status_code == inicio.status_code
         assert pagina.content == inicio.content
