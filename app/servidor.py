@@ -1,16 +1,3 @@
-"""API e interface locais do WasteStack (demonstração; não publicar).
-
-    python -m app.servidor            # http://127.0.0.1:8156
-
-A raiz (/) serve o front "Recife em Dados" (pasta web/, React + Vite, montado em web/dist). O front não tem
-número escrito à mão: pede tudo a /api/dados-publicos, que entrega o resumo gerado pelo notebook 28.
-
-Persistência: SQLite em data/operacional/ (fora do Git). Dados de partida: tabelas Gold em data/gold/.
-Dois caminhos de dados, mantidos separados:
-  1. fontes públicas em LOTE (pipeline Bronze → Silver → Gold). Os resumos das páginas são relidos quando o
-     arquivo muda (rodar o pipeline atualiza a página sem reiniciar); as tabelas do protótipo anterior, só na partida;
-  2. EVENTOS do app e do gestor, gravados um a um quando chegam (não é streaming).
-"""
 if __name__ == "__main__":
     print("WasteStack: carregando bibliotecas (na primeira vez no Windows/OneDrive pode levar alguns minutos; não interrompa)...", flush=True)
 
@@ -44,11 +31,12 @@ from wastestack.dados_publicos import para_perfil  # noqa: E402
 from wastestack.destino import ARQUIVO as ARQUIVO_DESTINO, MATERIAIS, para_perfil_destino  # noqa: E402
 
 from . import regras  # noqa: E402
+from . import focos_156  # noqa: E402
 from .regras import RegraViolada  # noqa: E402
 
 GOLD = Path(os.environ.get("WASTESTACK_GOLD", RAIZ / "data" / "gold"))
+BRONZE = Path(os.environ.get("WASTESTACK_BRONZE", RAIZ / "data" / "bronze"))
 OPERACIONAL = Path(os.environ.get("WASTESTACK_OPERACIONAL", RAIZ / "data" / "operacional"))
-ESTATICO = Path(__file__).parent / "static"
 WEB = Path(os.environ.get("WASTESTACK_WEB", RAIZ / "web" / "dist"))  # front montado (npm run build na pasta web/)
 H3_RES = 9
 TRAVA = threading.RLock()
@@ -694,6 +682,14 @@ def mapa_base():
             "fontes": "Bairros: Área urbana (Prefeitura do Recife). Faixas marginais: Prefeitura do Recife (base legal de 2003 e 2008)."}
 
 
+@app.get("/api/mapa/focos")
+def mapa_focos(ano: str | None = None):
+    """Retorna em GeoJSON os focos agrupados a partir de data/bronze/156/."""
+    try:
+        return focos_156.obter_focos(BRONZE / "156", ano)
+    except (FileNotFoundError, ValueError) as e:
+        raise HTTPException(404, str(e))
+
 @app.get("/api/mapa/risco")
 def mapa_risco(u=Depends(usuario_atual)):
     """Cidadão recebe só o nível; gestor recebe score e motivos."""
@@ -995,24 +991,15 @@ def _regra(_, e: RegraViolada):
 
 
 @app.get("/")
+@app.get("/wastetrace")
 @app.get("/entrar")
 @app.get("/destino")
-@app.get("/recife/destino.html")
 def inicio():
-    """As duas páginas públicas usam o mesmo aplicativo React."""
+    """As páginas públicas usam o mesmo aplicativo React."""
     if not (WEB / "index.html").exists():
         raise HTTPException(503, "Interface ainda não montada. Execute npm run build na pasta web.")
     return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
 
-
-@app.get("/prototipo-anterior")
-def prototipo_anterior():
-    """Protótipo de 11/11 (reporte e confirmação), mantido só como histórico; fora do MVP atual."""
-    return FileResponse(ESTATICO / "index.html")
-
-
-app.mount("/recife", StaticFiles(directory=ESTATICO / "recife", html=True), name="recife")
-app.mount("/static", StaticFiles(directory=ESTATICO), name="static")
 # Arquivos do front montado (JS, CSS e fontes com hash no nome). check_dir=False: o servidor sobe mesmo sem o build.
 app.mount("/assets", StaticFiles(directory=WEB / "assets", check_dir=False), name="assets")
 
@@ -1024,11 +1011,9 @@ def main():
     porta = int(os.environ.get("WASTESTACK_PORTA", "8156"))
     print(f"\nWasteStack — demonstração local em http://127.0.0.1:{porta}")
     if (WEB / "index.html").exists():
-        print(f"Recife em Dados: http://127.0.0.1:{porta}/entrar  · crie uma conta de teste (Cidadão ou Gestor) e entre")
+        print(f"WasteTrace pronto em: http://127.0.0.1:{porta}")
     else:
         print("AVISO: o front (web/dist) não foi montado. Rode 'npm install' e 'npm run build' na pasta web/ (ou use o Docker).")
-    print(f"Protótipos do design (histórico, números fixos no HTML): /recife/, /recife/v2.html e /recife/v1.html")
-    print("Protótipo anterior de reporte (histórico): /prototipo-anterior")
     if not os.environ.get("TURSO_DATABASE_URL"):
         print(f"PIN local do gestor: {E.pin_gestor}\n")
     # No Docker o servidor escuta em 0.0.0.0 dentro do contêiner; o docker-compose publica a porta só em 127.0.0.1.

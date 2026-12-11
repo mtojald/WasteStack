@@ -1,123 +1,184 @@
-import { useEffect, useMemo, useState } from 'react';
-import { carregarDados, quemSou, sair } from './api.js';
-import { apagarSessao, guardarSessao, lerSessao } from './sessao.js';
-import { derivar } from './derivar.js';
-import { Perfil } from './componentes/base.jsx';
-import Topo, { Indice } from './componentes/Topo.jsx';
-import Pulso from './blocos/Pulso.jsx';
-import Orcamento from './blocos/Orcamento.jsx';
-import Atendimento from './blocos/Atendimento.jsx';
-import Recorrencia from './blocos/Recorrencia.jsx';
-import Territorio from './blocos/Territorio.jsx';
-import Relevo from './blocos/Relevo.jsx';
-import Equidade from './blocos/Equidade.jsx';
-import Descarte from './blocos/Descarte.jsx';
-import Cuidado from './blocos/Cuidado.jsx';
-import Apendice from './blocos/Apendice.jsx';
-import Destino, { secoesDestino } from './blocos/Destino.jsx';
-import Entrar from './paginas/Entrar.jsx';
+import { useEffect, useState } from 'react';
+import PaginaHub from './paginas/PaginaHub.jsx';
+import PaginaWasteTrace from './paginas/PaginaWasteTrace.jsx';
+import logoWasteStack from './componentes/Logo1Transparente.svg';
 
-const secoes = [['orcamento','Orçamento'], ['atendimento','Atendimento'], ['recorrencia','Recorrência'],
-  ['territorio','Território'], ['relevo','Morro e rio'], ['equidade','Equidade'], ['descarte','Redes de descarte'],
-  ['cuidado','Como ler'], ['apendice','Fontes']];
-const ehDestino = caminho => ['/destino', '/destino/', '/recife/destino.html'].includes(caminho);
-const VOLTAS = ['/', '/destino'];  // para onde a tela de entrada pode mandar depois do login
-const irPara = id => () => { window.location.hash = id; };
+const CHAVE_TEMA = 'wastestack-tema';
 
-function Pagina({ sessao, destino, aoSair, aoExpirar }) {
-  const perfil = sessao.usuario.perfil;
-  const [dados, setDados] = useState(null);
-  const [erro, setErro] = useState('');
-  const [tentativa, tentar] = useState(0);
-  useEffect(() => {
-    const controle = new AbortController();
-    let consultando = false;
-    const atualizar = async () => {
-      if (consultando || document.hidden) return;
-      consultando = true;
-      try {
-        const proximo = await carregarDados(perfil, destino, sessao.token, controle.signal);
-        if (!controle.signal.aborted) { setDados(proximo); setErro(''); }
-      } catch (e) {
-        if (controle.signal.aborted) return;
-        if (e.status === 401 || e.status === 403) aoExpirar();
-        else setErro(e.message);
-      } finally { consultando = false; }
-    };
-    atualizar();
-    document.addEventListener('visibilitychange', atualizar);
-    const timer = window.setInterval(atualizar, 60000);
-    return () => { controle.abort(); clearInterval(timer); document.removeEventListener('visibilitychange', atualizar); };
-  }, [perfil, destino, tentativa]);
-  const pronto = Boolean(dados);
-  useEffect(() => {
-    document.title = (destino ? 'Descarte e destino' : 'Limpeza urbana') + ' · Recife em Dados';
-    if (pronto && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
-  }, [pronto, destino]);
-  const x = useMemo(() => dados && !destino ? derivar(dados) : null, [dados, destino]);
-  return <Perfil.Provider value={{ ehGestor: perfil === 'gestor', figuras: dados?.figuras ?? {} }}>
-    <Topo usuario={sessao.usuario} aoSair={aoSair} destino={destino} gerado={dados?.gerado_em} />
-    <main className="caderno" id="principal">
-      {erro && <div className="aviso" role="alert">{dados ? 'Falha ao atualizar. Exibindo a última consulta.' : 'Não foi possível carregar os dados.'} {erro} <button onClick={() => tentar(t => t + 1)}>Tentar novamente</button></div>}
-      {!pronto && !erro && <p role="status">Consultando os dados públicos…</p>}
-      {pronto && (destino ? <Destino dados={dados} indice={<Indice secoes={secoesDestino}/>} /> : <>
-        <div id="pulso"><Pulso x={x}/></div><Indice secoes={secoes}/>
-        <div className="conteudo"><Orcamento x={x} irPara={irPara}/><Atendimento x={x}/><Recorrencia x={x}/>
-          <Territorio x={x} mapa={dados.mapa}/><Relevo x={x}/><Equidade x={x}/><Descarte x={x}/>
-          <Cuidado x={x}/><Apendice x={x} pipeline={dados.pipeline}/></div></>)}
-    </main>
-  </Perfil.Provider>;
+const LINKS_HUB = [
+  { id: 'proposito', rotulo: 'Propósito' },
+  { id: 'produtos', rotulo: 'Produtos' },
+  { id: 'equipe', rotulo: 'Quem somos' },
+  { id: 'contato', rotulo: 'Contato' },
+];
+
+const LINKS_WASTETRACE = [
+  { id: 'mapa', rotulo: 'Mapa' },
+  { id: 'como-ler', rotulo: 'Como ler' },
+  { id: 'dados', rotulo: 'Números' },
+  { id: 'impacto', rotulo: 'Para quem é' },
+  { id: 'processo', rotulo: 'Evolução' },
+];
+
+function temaInicial() {
+  const salvo = window.localStorage.getItem(CHAVE_TEMA);
+  if (salvo === 'claro' || salvo === 'escuro') return salvo;
+  const hora = new Date().getHours();
+  return hora >= 6 && hora <= 18 ? 'claro' : 'escuro';
+}
+
+function rotaInicial() {
+  return window.location.pathname.startsWith('/wastetrace') ? 'wastetrace' : 'hub';
 }
 
 export default function App() {
-  const [caminho, setCaminho] = useState(() => window.location.pathname);
-  const [sessao, setSessao] = useState(lerSessao);
-  const [conferida, setConferida] = useState(() => !lerSessao());
-  const [aviso, setAviso] = useState('');
-  const naEntrada = caminho === '/entrar' || caminho === '/entrar/';
+  const [tema, setTema] = useState(temaInicial);
+  const [pagina, setPagina] = useState(rotaInicial);
+  const [secaoAtiva, setSecaoAtiva] = useState(() =>
+    rotaInicial() === 'wastetrace' ? 'mapa' : ''
+  );
 
-  function ir(para) {
-    window.history.replaceState(null, '', para);
-    setCaminho(para.split(/[?#]/)[0]);
-  }
+  const linksAtuais = pagina === 'hub' ? LINKS_HUB : LINKS_WASTETRACE;
 
-  // Confere no servidor se a sessão guardada ainda vale (o servidor pode ter sido reiniciado com outro banco).
   useEffect(() => {
-    if (conferida) return;
-    quemSou(sessao.token)
-      .then(u => setSessao(s => ({ ...s, usuario: { id: u.id, apelido: u.apelido, perfil: u.perfil } })))
-      .catch(e => { if (e.status === 401) { apagarSessao(); setSessao(null); } })
-      .finally(() => setConferida(true));
+    document.title =
+      pagina === 'wastetrace'
+        ? 'WasteTrace · Radar de Focos de Lixo do Recife (WasteStack)'
+        : 'WasteStack · Sua Gestão de Resíduos Mais Inteligente';
+  }, [pagina]);
+
+  useEffect(() => {
+    window.localStorage.setItem(CHAVE_TEMA, tema);
+  }, [tema]);
+
+  useEffect(() => {
+    const aoMudarHistorico = () => setPagina(rotaInicial());
+    window.addEventListener('popstate', aoMudarHistorico);
+    return () => window.removeEventListener('popstate', aoMudarHistorico);
   }, []);
 
-  // Sem sessão: vai para /entrar e guarda a página pedida. Com sessão: sai de /entrar para a página certa.
   useEffect(() => {
-    if (!conferida) return;
-    if (!sessao && !naEntrada) {
-      const volta = VOLTAS.includes(caminho) && caminho !== '/' ? `?volta=${encodeURIComponent(caminho)}` : '';
-      ir('/entrar' + volta);
-    } else if (sessao && naEntrada) {
-      const volta = new URLSearchParams(window.location.search).get('volta');
-      ir(VOLTAS.includes(volta) ? volta : '/');
+    const lista = pagina === 'hub' ? LINKS_HUB : LINKS_WASTETRACE;
+    setSecaoAtiva(pagina === 'wastetrace' ? 'mapa' : '');
+
+    const secoes = lista.map(({ id }) => document.getElementById(id)).filter(Boolean);
+    if (!secoes.length) return;
+
+    const observer = new IntersectionObserver(
+      (entradas) => {
+        const visivel = entradas
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visivel) setSecaoAtiva(visivel.target.id);
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+
+    secoes.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, [pagina]);
+
+  function navegar(destino) {
+    const caminho = destino === 'wastetrace' ? '/wastetrace' : '/';
+    if (window.location.pathname !== caminho) {
+      window.history.pushState({}, '', caminho);
     }
-  }, [conferida, sessao, naEntrada]);
-
-  function aoEntrar(nova) {
-    guardarSessao(nova);
-    setAviso('');
-    setSessao(nova);
+    setPagina(destino);
+    setSecaoAtiva(destino === 'wastetrace' ? 'mapa' : '');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function encerrar(mensagem) {
-    if (sessao) sair(sessao.token).catch(() => { /* a sessão some do navegador mesmo sem resposta */ });
-    apagarSessao();
-    setAviso(mensagem);
-    setSessao(null);
-  }
+  const alternarTema = () => setTema((atual) => (atual === 'claro' ? 'escuro' : 'claro'));
 
-  if (!conferida) return <p className="carregando-acesso" role="status">Conferindo o acesso…</p>;
-  if (!sessao || naEntrada) return <Entrar aoEntrar={aoEntrar} aviso={aviso} />;
-  return <Pagina key={sessao.usuario.perfil + caminho} sessao={sessao} destino={ehDestino(caminho)}
-    aoSair={() => encerrar('Você saiu. Até a próxima.')}
-    aoExpirar={() => encerrar('Sua sessão terminou. Entre de novo para continuar.')} />;
+  return (
+    <div className="app-wastetrace" data-tema={tema}>
+      <header className="topbar">
+        <div className="topbar-inner">
+          <button
+            type="button"
+            className="marca marca-btn"
+            onClick={() => navegar('hub')}
+            aria-label="Voltar para a página inicial da WasteStack"
+          >
+            <img src={logoWasteStack} alt="Logo WasteStack" className="marca-logo-img" />
+            <div className="marca-titulo">
+              <strong>{pagina === 'wastetrace' ? 'WasteTrace' : 'WasteStack'}</strong>
+              <span>{pagina === 'wastetrace' ? 'MVP · WasteStack Cleantech' : 'Cleantech · Recife'}</span>
+            </div>
+          </button>
+
+          <nav
+            className="nav-links"
+            aria-label={pagina === 'hub' ? 'Navegação principal' : 'Navegação do WasteTrace'}
+          >
+            {linksAtuais.map(({ id, rotulo }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className={secaoAtiva === id ? 'ativo' : ''}
+                onClick={() => setSecaoAtiva(id)}
+              >
+                {rotulo}
+              </a>
+            ))}
+          </nav>
+
+          <div className="topbar-acoes">
+            {pagina === 'hub' ? (
+              <button
+                type="button"
+                className="btn-topbar-nav"
+                onClick={() => navegar('wastetrace')}
+              >
+                Abrir WasteTrace →
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn-topbar-nav"
+                onClick={() => navegar('hub')}
+              >
+                ← Sobre a WasteStack
+              </button>
+            )}
+
+            <button
+              type="button"
+              role="switch"
+              aria-checked={tema === 'escuro'}
+              aria-label={tema === 'claro' ? 'Ativar modo escuro' : 'Ativar modo claro'}
+              title={tema === 'claro' ? 'Ativar modo escuro' : 'Ativar modo claro'}
+              className="toggle-tema"
+              onClick={alternarTema}
+            >
+              <span className="toggle-icone toggle-sol" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+              </span>
+
+              <span className="toggle-icone toggle-lua" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              </span>
+
+              <span className="toggle-bolinha" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {pagina === 'hub' ? (
+        <PaginaHub tema={tema} aoAbrirWasteTrace={() => navegar('wastetrace')} />
+      ) : (
+        <PaginaWasteTrace tema={tema} aoVoltarHub={() => navegar('hub')} />
+      )}
+
+      <footer className="rodape">
+        WasteStack · Startup Cleantech desenvolvida pelo Grupo 9 (CESAR School · Recife, PE) · Dados públicos da Prefeitura do Recife e ABREMA.
+      </footer>
+    </div>
+  );
 }
