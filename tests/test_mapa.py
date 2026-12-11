@@ -1,8 +1,9 @@
-"""Endpoints do MVP WasteTrace (o front atual, web/).
+"""Endpoints públicos do MVP WasteTrace (o front atual, web/).
 
-O WasteTrace (mapa interativo) consome /api/mapa/base para desenhar bairros e faixas marginais, e o 156 que
-o cidadão carrega é classificado no próprio navegador. Aqui conferimos as rotas públicas que o front usa e as
-camadas servidas pela API, além do catálogo e do estado de saúde.
+O WasteTrace (mapa interativo) consome /api/mapa/base para desenhar bairros e faixas marginais e
+/api/mapa/focos para carregar os chamados do 156 já classificados e agrupados no servidor (ver
+test_focos_156.py), mantendo o envio manual de CSV como opção secundária no navegador. Aqui conferimos
+as rotas públicas que o front usa e as camadas servidas pela API, além do catálogo e do estado de saúde.
 """
 import sys
 from pathlib import Path

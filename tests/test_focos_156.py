@@ -1,9 +1,9 @@
 """Classificação e agrupamento dos focos do 156 no servidor (app/focos_156.py) e a rota /api/mapa/focos.
 
-Desde o commit 80405f6 o front não processa mais o CSV no navegador: o servidor lê os arquivos de
-data/bronze/156/, classifica cada chamado como resíduo (ou descarta), conserta coordenadas tortas, agrupa por
-ponto (~11 m, 4 casas decimais) e devolve GeoJSON pronto. Os testes puros usam CSVs sintéticos; dois testes de
-integração batem na API (um com dados reais já versionados, outro isolado numa pasta temporária).
+O servidor lê os arquivos de data/bronze/156/, classifica cada chamado como resíduo (ou descarta), conserta 
+coordenadas tortas, agrupa por ponto (~11 m, 4 casas decimais) e devolve GeoJSON pronto. Os testes puros 
+usam CSVs sintéticos; dois testes de integração batem na API (um com dados reais já versionados, outro 
+isolado numa pasta temporária).
 """
 import sys
 from pathlib import Path
@@ -75,6 +75,16 @@ def test_corrigir_coord_conserta_ponto_faltando():
     # coordenada sem ponto decimal: reinsere o ponto após os dígitos inteiros
     assert focos_156._corrigir_coord("-805000", 1, -8.35, -7.80) == -8.05
     assert focos_156._corrigir_coord("-3490000", 2, -35.20, -34.70) == -34.90
+
+
+@pytest.mark.parametrize("valor, dig, lo, hi, esperado", [
+    ("-80.852.089", 1, -8.35, -7.80, -8.0852089),
+    ("-349.490.991", 2, -35.20, -34.70, -34.9490991),
+    ("-8.039.676.204.295", 1, -8.35, -7.80, -8.039676204295),
+    ("-34.881.222.867.394", 2, -35.20, -34.70, -34.881222867394),
+])
+def test_corrigir_coord_conserta_multiplos_pontos(valor, dig, lo, hi, esperado):
+    assert focos_156._corrigir_coord(valor, dig, lo, hi) == pytest.approx(esperado)
 
 
 @pytest.mark.parametrize("valor, dig, lo, hi", [
@@ -158,14 +168,31 @@ def test_obter_focos_usa_cache_quando_o_arquivo_nao_muda(tmp_path):
     assert segundo is primeiro  # mesmo objeto: veio do cache
 
 
+def test_obter_focos_aceita_ponto_e_virgula_e_latin1(tmp_path):
+    pasta = tmp_path / "156"
+    pasta.mkdir()
+    conteudo = (
+        "latitude;longitude;SERVICO_DESCRICAO\n"
+        "-80.852.089;-349.490.991;REMOÇÃO DE ENTULHOS\n"
+        "-8,05;-34,90;LIMPEZA DE CANAL\n"
+    )
+    (pasta / "156_2096.csv").write_bytes(conteudo.encode("latin-1"))
+
+    r = focos_156.obter_focos(pasta, "2096")
+    assert r["chamados_validos"] == 2
+    assert r["total_focos"] == 2
+
+
 # ------------------------------------------------------------------ API /api/mapa/focos
 @pytest.mark.skipif(not TEM_156_REAL, reason="CSVs reais do 156 não presentes em data/bronze/156/")
 def test_api_focos_com_dados_reais(api):
     r = api.get("/api/mapa/focos")
     assert r.status_code == 200, r.text
     d = r.json()
-    assert d["anos_disponiveis"] == ["2026", "2025", "2024"]  # mais recente primeiro
-    assert d["ano"] == "2026"
+    anos = d["anos_disponiveis"]
+    assert {"2024", "2025", "2026"} <= set(anos)
+    assert anos == sorted(anos, reverse=True)  
+    assert d["ano"] == anos[0]
     assert d["chamados_validos"] > 0 and d["total_focos"] > 0
     assert d["geojson"]["type"] == "FeatureCollection" and d["geojson"]["features"]
     props = d["geojson"]["features"][0]["properties"]

@@ -81,13 +81,15 @@ def test_resultado_apos_conclusao():
 
 def test_reabertura_de_resolvido():
     assert regras.gatilho_da_confirmacao("resolvido", "ainda", False, 0) == "comunidade_reabre"
-    with pytest.raises(RegraViolada):
+    with pytest.raises(RegraViolada) as e:
         regras.gatilho_da_confirmacao("resolvido", "limpo", False, 0)
+    assert e.value.codigo == 409
 
 
 def test_em_atendimento_nao_aceita_confirmacao():
-    with pytest.raises(RegraViolada):
+    with pytest.raises(RegraViolada) as e:
         regras.gatilho_da_confirmacao("em_atendimento", "limpo", False, 0)
+    assert e.value.codigo == 409
 
 
 def test_reaberto_de_terceiro_so_registra():
@@ -95,14 +97,15 @@ def test_reaberto_de_terceiro_so_registra():
 
 
 def test_estado_desconhecido_levanta():
-    with pytest.raises(RegraViolada):
+    with pytest.raises(RegraViolada) as e:
         regras.gatilho_da_confirmacao("inexistente", "ainda", False, 0)
+    assert e.value.codigo == 409
 
 
 # ------------------------------------------------------------------ constantes coerentes
 def test_catalogo_de_estados_e_rotulos_coerente():
     # todo estado alcançável por uma transição tem rótulo, e os volumes/categorias não estão vazios
-    alcancaveis = {e for par in regras.TRANSICOES.values() for e in (par,)} | {"recebido"}
+    alcancaveis = set(regras.TRANSICOES.values()) | {"recebido"}
     assert alcancaveis <= set(regras.ROTULO_ESTADO)
     assert regras.CATEGORIAS and set(regras.VOLUMES) == {"saco", "carrinho", "cacamba"}
     assert regras.BAIXAS_PARA_ENCERRAR == 2 and regras.DEDUP_METROS > 0

@@ -9,8 +9,6 @@ A API o entrega inteiro ao gestor e sem a referência técnica ao cidadão. Aqui
 3. os textos de interpretação continuam verdadeiros com os dados atuais;
 4. o resumo é só agregado: nenhuma rua do 156 vaza para a resposta pública.
 
-A antiga página React "Recife em Dados" e os protótipos HTML foram removidos do front (o MVP agora é o
-WasteTrace, ver test_mapa.py); por isso os testes que liam web/src e app/static/ saíram.
 """
 import json
 from pathlib import Path
@@ -42,7 +40,7 @@ def dados(api):
 
 
 def test_resumo_servido_e_estruturado(dados):
-    """O resumo chega inteiro, com os 10 temas e o mapa por RPA."""
+    """O resumo chega inteiro, com os 9 temas e o mapa por RPA."""
     assert set(dados["temas"]) == {"territorio", "central156", "agua", "morros", "coleta", "descarte", "feiras",
                                    "orcamento", "cobertura"}
     assert len(dados["mapa"]["rpas"]) == 6

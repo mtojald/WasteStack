@@ -2,15 +2,15 @@
 
 Confere, sem erros de JavaScript, o front atual (pasta web/):
 0. Página inicial da WasteStack (hub, rota /): marca, tese e o botão que abre o WasteTrace.
-1. WasteTrace (rota /wastetrace): o mapa monta, a API /api/mapa/base é consultada para as camadas
-   territoriais (bairros e faixas marginais), a legenda das 5 categorias aparece e o repertório de dados
-   (números e fontes) é renderizado.
+1. WasteTrace (rota /wastetrace): o mapa monta, /api/mapa/base e /api/mapa/focos respondem HTTP 200 com
+   dados válidos (mais de 0 chamados/focos), o painel exibe a contagem, a legenda das 5 categorias
+   aparece e o repertório de dados (números e fontes) é renderizado.
 2. Tema claro/escuro: o botão alterna o atributo data-tema e o front guarda a escolha.
 3. Navegação de volta para o hub.
 
-Diferente da versão anterior (que testava a página "Recife em Dados" e os protótipos /recife/, já removidos),
-este fluxo NÃO bloqueia requisições externas: o mapa usa o MapLibre (unpkg), as fontes do Google e os mapas-base
-do CARTO, todos carregados da internet. O teste apenas registra os domínios externos acessados, para o relatório.
+Este fluxo NÃO bloqueia requisições externas: o mapa usa o MapLibre (unpkg), as fontes do Google e os
+mapas-base do CARTO, todos carregados da internet. O teste apenas registra os domínios externos acessados,
+para o relatório.
 
 Uso (com o servidor já rodando em outro terminal e o front montado com "npm run build" na pasta web/):
     python tests/e2e_interface.py http://127.0.0.1:8156
@@ -20,6 +20,7 @@ Chrome/Edge instalado) e acesso à internet (mapas-base). Capturas e resultado e
 """
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
@@ -53,23 +54,41 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: erros.append(str(e)))
     page.on("request", anotar_externo)
 
-    pedidos_api = []
-    page.on("request", lambda r: pedidos_api.append(r.url) if "/api/mapa/" in r.url else None)
-
     # 0. Hub da WasteStack (rota /)
     page.goto(URL + "/")
     expect(page.get_by_role("heading", level=1)).to_contain_text("WASTESTACK")
-    ok(page.get_by_role("button", name="Explorar o WasteTrace (MVP) →").count() >= 1, "hub mostra o botão do MVP")
+    botao_mvp = page.get_by_role("button", name="Explorar o WasteTrace")
+    ok(botao_mvp.count() >= 1, "hub mostra o botão do WasteTrace")
     page.screenshot(path=str(OUT / "00_hub.png"), full_page=True)
 
-    # 1. WasteTrace: o mapa e o repertório
-    page.get_by_role("button", name="Explorar o WasteTrace (MVP) →").first.click()
+    # 1. WasteTrace: o mapa, respostas HTTP 200 das APIs e repertório
+    with (
+        page.expect_response(lambda r: "/api/mapa/base" in r.url, timeout=60000) as resp_base_info,
+        page.expect_response(lambda r: "/api/mapa/focos" in r.url, timeout=60000) as resp_focos_info,
+    ):
+        botao_mvp.first.click()
+
+    resp_base = resp_base_info.value
+    resp_focos = resp_focos_info.value
+    ok(resp_base.status == 200, f"/api/mapa/base respondeu HTTP {resp_base.status}")
+    ok(resp_focos.status == 200, f"/api/mapa/focos respondeu HTTP {resp_focos.status}")
+
+    dados_focos = resp_focos.json()
+    chamados = dados_focos.get("chamados_validos", 0)
+    focos = dados_focos.get("total_focos", 0)
+    ok(chamados > 0 and focos > 0, f"/api/mapa/focos retornou {chamados} chamados em {focos} focos")
+
     expect(page.get_by_role("heading", level=1)).to_contain_text("Mapa interativo de focos de lixo no Recife")
     ok("/wastetrace" in page.url, "o botão leva à rota /wastetrace")
     page.wait_for_selector("#mapa .maplibregl-map", timeout=60000)
-    ok(any("/api/mapa/base" in u for u in pedidos_api), "o mapa consulta /api/mapa/base para as camadas territoriais")
-    ok(any("/api/mapa/focos" in u for u in pedidos_api),
-       "o mapa carrega os focos do 156 automaticamente pela API (/api/mapa/focos)")
+
+    page.wait_for_selector(".status-mapa.ok", timeout=60000)
+    status_texto = page.locator(".status-mapa.ok").inner_text()
+    ok(
+        bool(re.search(r"\b[1-9][\d.]*\s+chamados", status_texto)),
+        f"painel exibe contagem válida de chamados ({status_texto})",
+    )
+
     ok(page.locator(".legenda-svg").count() >= 1, "a legenda das categorias aparece")
     corpo = page.inner_text("body")
     ok("Central 156" in corpo and "ABREMA" in corpo, "o repertório cita as fontes dos dados")
@@ -91,7 +110,17 @@ with sync_playwright() as p:
     nav.close()
 
 Path(OUT / "resultado.json").write_text(
-    json.dumps({"aprovado": True, "passos": log, "dominios_externos": sorted(externos)}, ensure_ascii=False, indent=1),
+    json.dumps(
+        {
+            "aprovado": True,
+            "chamados_validos": chamados,
+            "total_focos": focos,
+            "passos": log,
+            "dominios_externos": sorted(externos),
+        },
+        ensure_ascii=False,
+        indent=1,
+    ),
     encoding="utf-8",
 )
 print("dominios externos usados pelo mapa:", ", ".join(sorted(externos)) or "nenhum")
